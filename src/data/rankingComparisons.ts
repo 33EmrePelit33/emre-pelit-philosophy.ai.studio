@@ -137,7 +137,7 @@ function createUserMetricRow(
   const compositeScore = Number(((contentScore + designScore + seoScore) / 3).toFixed(2));
   return {
     rank,
-    domain: 'emrepelit-sciphi.ai.studio',
+    domain: 'philosophy-emrepelit.ai.studio',
     name: 'Emre Pelit — Sci-Phil Ana Hub & 10 Sitelik 301 Akademik Ağı',
     isUserWebsite: true,
     launchDateLabel: '24 Nis / 20 May 2026',

@@ -1220,7 +1220,7 @@ export const ControlAndCloudPanel: React.FC<ControlAndCloudPanelProps> = ({
           {/* Left Column: Summary Declaration, Cryptographic Metrics & 9 Security Protocols */}
           <div className="space-y-4">
             <p className="text-xs text-stone-700 leading-relaxed">
-              Tek Kanonik Ana Hub (<strong>emrepelit-sciphi.ai.studio</strong>), canlı kaynak <strong>emrepelit7337.blogspot.com</strong> ve sunucu taraflı <strong>HTTP 301</strong> ile Ana Hub&apos;a yönlendirilen yayından kaldırılmış 8 eski uydu alan adı (toplam 10 resmi kayıt düğümü), <strong>TLS 1.3 HSTS Preload</strong>, <strong>Content-Security-Policy (CSP Level 3)</strong>, <strong>Zero-Trust WAF</strong>, <strong>Strict Origin/CSRF Durum-Mutasyon Kilidi</strong>, <strong>SHA-256 Merkle Root Bütünlük Mührü</strong> ve <strong>Münhasır Kurucu Ayar Kilidi (Sadece Emre Pelit — emrepelit39@gmail.com)</strong> ile dış müdahalelere karşı %100 kilitlenmiştir.
+              Tek Kanonik Ana Hub (<strong>philosophy-emrepelit.ai.studio</strong>), canlı kaynak <strong>emrepelit7337.blogspot.com</strong> ve sunucu taraflı <strong>HTTP 301</strong> ile Ana Hub&apos;a yönlendirilen yayından kaldırılmış 8 eski uydu alan adı (toplam 10 resmi kayıt düğümü), <strong>TLS 1.3 HSTS Preload</strong>, <strong>Content-Security-Policy (CSP Level 3)</strong>, <strong>Zero-Trust WAF</strong>, <strong>Strict Origin/CSRF Durum-Mutasyon Kilidi</strong>, <strong>SHA-256 Merkle Root Bütünlük Mührü</strong> ve <strong>Münhasır Kurucu Ayar Kilidi (Sadece Emre Pelit — emrepelit39@gmail.com)</strong> ile dış müdahalelere karşı %100 kilitlenmiştir.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs font-mono">
@@ -1289,7 +1289,7 @@ export const ControlAndCloudPanel: React.FC<ControlAndCloudPanelProps> = ({
               <div className="grid grid-cols-1 gap-1.5 text-stone-800">
                 {nodes.map((n) => {
                   const auditSite = securityAudit?.sites?.find((s) => s.domain === n.domain);
-                  const isLive = n.isLiveWebsite ?? (n.domain === 'emrepelit-sciphi.ai.studio' || n.domain === 'emrepelit7337.blogspot.com');
+                  const isLive = n.isLiveWebsite ?? (n.domain === 'philosophy-emrepelit.ai.studio' || n.domain === 'emrepelit7337.blogspot.com');
                   const isPassiveGithub = n.domain === 'emrepelit.github.io/science-philosophy';
                   return (
                     <div

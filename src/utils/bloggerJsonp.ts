@@ -1,7 +1,7 @@
 /**
  * CORS-Free Browser JSONP Client for Blogger Feeds (`alt=json-in-script`)
  * Eliminates browser CORS failures and false "Çevrimdışı Mod" fallbacks when syncing
- * emrepelit7337.blogspot.com directly from the browser on emrepelit-sciphi.ai.studio.
+ * emrepelit7337.blogspot.com directly from the browser on philosophy-emrepelit.ai.studio.
  */
 
 export interface JsonpBloggerEntry {

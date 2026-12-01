@@ -561,8 +561,8 @@ export const GovernanceLegalModal: React.FC<GovernanceLegalModalProps> = ({
               </p>
               <p>
                 {isTurkish
-                  ? 'Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (emrepelit-sciphi.ai.studio), "Tasarım ve Varsayılan Olarak Gizlilik" (Privacy by Design & by Default — GDPR Madde 25) ilkesiyle geliştirilmiştir. Reklam ağı, üçüncü taraf veri simsarlığı veya izinsiz davranışsal profilleme bulunmamaktadır.'
-                  : 'Emre Pelit — Sci-Phil Science, Philosophy & Simulation Archive (emrepelit-sciphi.ai.studio) is engineered under Privacy by Design & by Default (GDPR Art. 25). Zero advertising trackers, data brokers, or unauthorized profiling scripts exist on this platform.'}
+                  ? 'Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (philosophy-emrepelit.ai.studio), "Tasarım ve Varsayılan Olarak Gizlilik" (Privacy by Design & by Default — GDPR Madde 25) ilkesiyle geliştirilmiştir. Reklam ağı, üçüncü taraf veri simsarlığı veya izinsiz davranışsal profilleme bulunmamaktadır.'
+                  : 'Emre Pelit — Sci-Phil Science, Philosophy & Simulation Archive (philosophy-emrepelit.ai.studio) is engineered under Privacy by Design & by Default (GDPR Art. 25). Zero advertising trackers, data brokers, or unauthorized profiling scripts exist on this platform.'}
               </p>
               <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
                 <li>
@@ -608,15 +608,15 @@ export const GovernanceLegalModal: React.FC<GovernanceLegalModalProps> = ({
               </h3>
               <p>
                 {isTurkish
-                  ? 'emrepelit-sciphi.ai.studio adresinde sunulan tüm özgün bilim ve felsefe makaleleri, çok dilli edisyonlar, görsel simülasyon plakaları ve etkileşimli analiz araçları bağımsız yazar Emre Pelit tarafından oluşturulmuştur.'
-                  : 'All original science and philosophy essays, multilingual editions, mathematical simulation plates, and interactive analysis tools hosted on emrepelit-sciphi.ai.studio are created by independent author Emre Pelit.'}
+                  ? 'philosophy-emrepelit.ai.studio adresinde sunulan tüm özgün bilim ve felsefe makaleleri, çok dilli edisyonlar, görsel simülasyon plakaları ve etkileşimli analiz araçları bağımsız yazar Emre Pelit tarafından oluşturulmuştur.'
+                  : 'All original science and philosophy essays, multilingual editions, mathematical simulation plates, and interactive analysis tools hosted on philosophy-emrepelit.ai.studio are created by independent author Emre Pelit.'}
               </p>
               <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
                 <li>
                   <strong>{isTurkish ? 'Akademik Atıf & Okuma Hakkı:' : 'Scholarly Citation & Reading Rights:'}</strong>{' '}
                   {isTurkish
-                    ? 'Tüm içerikler açık erişimlidir; yazar adı (Emre Pelit) ve kanonik kaynak URL (emrepelit-sciphi.ai.studio) açıkça belirtilerek akademik çalışmalarda, kaynakçalarda ve bilimsel tartışmalarda serbestçe atıf yapılabilir.'
-                    : 'All content is open access and may be freely read, cited, and referenced in scholarly work provided Emre Pelit and the canonical URL (emrepelit-sciphi.ai.studio) are attributed.'}
+                    ? 'Tüm içerikler açık erişimlidir; yazar adı (Emre Pelit) ve kanonik kaynak URL (philosophy-emrepelit.ai.studio) açıkça belirtilerek akademik çalışmalarda, kaynakçalarda ve bilimsel tartışmalarda serbestçe atıf yapılabilir.'
+                    : 'All content is open access and may be freely read, cited, and referenced in scholarly work provided Emre Pelit and the canonical URL (philosophy-emrepelit.ai.studio) are attributed.'}
                 </li>
                 <li>
                   <strong>{isTurkish ? 'Ticari Çoğaltma & Değişiklik Yasağı:' : 'Prohibition on Unattributed Alteration:'}</strong>{' '}
@@ -644,7 +644,7 @@ export const GovernanceLegalModal: React.FC<GovernanceLegalModalProps> = ({
                 <div><strong>{isTurkish ? 'Münhasır Yazar & Veri Sorumlusu:' : 'Sole Author & Data Controller:'}</strong> Emre Pelit (Mersin Üniversitesi &amp; Anadolu Üniversitesi AÖF)</div>
                 <div><strong>{isTurkish ? 'Konum:' : 'Location:'}</strong> Mersin, Türkiye</div>
                 <div><strong>{isTurkish ? 'KVKK & GDPR İletişim E-Postası:' : 'KVKK & GDPR Contact Email:'}</strong> emrepelit39@gmail.com</div>
-                <div><strong>{isTurkish ? 'Kanonik Ana Hub (HTTP 200):' : 'Canonical Main Hub (HTTP 200):'}</strong> https://emrepelit-sciphi.ai.studio</div>
+                <div><strong>{isTurkish ? 'Kanonik Ana Hub (HTTP 200):' : 'Canonical Main Hub (HTTP 200):'}</strong> https://philosophy-emrepelit.ai.studio</div>
                 <div><strong>{isTurkish ? 'Kaynak Blog Arşivi:' : 'Source CMS Archive:'}</strong> https://emrepelit7337.blogspot.com ({totalArticlesCount} Makale)</div>
                 <div><strong>GitHub:</strong> https://github.com/emrepelit109 (Pasif Arşiv: emrepelit.github.io/science-philosophy)</div>
                 <div><strong>YouTube &amp; LinkedIn:</strong> https://www.youtube.com/@science_only · https://www.linkedin.com/in/emrepelit109</div>
@@ -666,8 +666,8 @@ export const GovernanceLegalModal: React.FC<GovernanceLegalModalProps> = ({
               </h3>
               <p className="text-xs font-mono bg-stone-100 border border-stone-300 p-3">
                 {isTurkish
-                  ? 'Veri Sorumlusu: Emre Pelit | Resmi İletişim: emrepelit39@gmail.com | Konum: Mersin, Türkiye | Resmi Alan Adı: https://emrepelit-sciphi.ai.studio'
-                  : 'Data Controller: Emre Pelit | Official Contact: emrepelit39@gmail.com | Location: Mersin, Türkiye | Canonical Domain: https://emrepelit-sciphi.ai.studio'}
+                  ? 'Veri Sorumlusu: Emre Pelit | Resmi İletişim: emrepelit39@gmail.com | Konum: Mersin, Türkiye | Resmi Alan Adı: https://philosophy-emrepelit.ai.studio'
+                  : 'Data Controller: Emre Pelit | Official Contact: emrepelit39@gmail.com | Location: Mersin, Türkiye | Canonical Domain: https://philosophy-emrepelit.ai.studio'}
               </p>
               <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
                 <li>
@@ -753,8 +753,8 @@ export const GovernanceLegalModal: React.FC<GovernanceLegalModalProps> = ({
                 <li>
                   <strong>{isTurkish ? 'Cloud Run, Özel Alan Adı ve Gerçek HTTP 301:' : 'Cloud Run, Custom Domains & HTTP 301 Consolidation:'}</strong>{' '}
                   {isTurkish
-                    ? 'Bu portal (#8 emrepelit-sciphi.ai.studio) kanonik Ana Hub olarak HTTP 200 OK yanıtı verir. Aynı sunucu içindeki ?article=... ve eski yol varyantları 1:1 HTTP 301 kalıcı yönlendirme döndürür. Kardeş *.ai.studio alt alan adlarının harici DNS düzeyinde tam 301 birleşimi ise faturalandırmalı Google Cloud Run özel alan adı eşlemesi (Custom Domain) ve Cloudflare Page/Redirect Rules ile tamamlanır.'
-                    : 'This portal (#8 emrepelit-sciphi.ai.studio) serves HTTP 200 OK as Canonical Main Hub. Legacy query/path routes return 1:1 HTTP 301 internally, while external *.ai.studio host consolidation is designed for Cloud Run Custom Domain / Cloudflare 301 Edge Rules.'}
+                    ? 'Bu portal (#8 philosophy-emrepelit.ai.studio) kanonik Ana Hub olarak HTTP 200 OK yanıtı verir. Aynı sunucu içindeki ?article=... ve eski yol varyantları 1:1 HTTP 301 kalıcı yönlendirme döndürür. Kardeş *.ai.studio alt alan adlarının harici DNS düzeyinde tam 301 birleşimi ise faturalandırmalı Google Cloud Run özel alan adı eşlemesi (Custom Domain) ve Cloudflare Page/Redirect Rules ile tamamlanır.'
+                    : 'This portal (#8 philosophy-emrepelit.ai.studio) serves HTTP 200 OK as Canonical Main Hub. Legacy query/path routes return 1:1 HTTP 301 internally, while external *.ai.studio host consolidation is designed for Cloud Run Custom Domain / Cloudflare 301 Edge Rules.'}
                 </li>
               </ul>
             </div>

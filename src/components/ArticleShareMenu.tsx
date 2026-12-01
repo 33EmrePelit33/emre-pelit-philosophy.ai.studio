@@ -37,7 +37,7 @@ export const ArticleShareMenu: React.FC<ArticleShareMenuProps> = ({
       getLocalizedText(article.title, 'tr'),
       getLocalizedText(article.abstract, 'tr')
     );
-  const canonicalUrl = `https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(
+  const canonicalUrl = `https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(
     sourceLang,
     article.slug
   )}`;

@@ -179,7 +179,7 @@ const DEFAULT_TR_CHROME = {
   thLegalStatus: 'Hukuki ve Etik Durum',
   thProjectScope: 'Proje Kapsamı',
   sec22Title: '2.2. Kavramsal Omurga (Arşivdeki 5 Çekirdek Çalışma)',
-  sec22Lead: 'Projenin mimari bileşenleri, emrepelit-sciphi.ai.studio arşivindeki beş çekirdek çalışmanın doğrudan mühendislik uyarlamasıdır.',
+  sec22Lead: 'Projenin mimari bileşenleri, philosophy-emrepelit.ai.studio arşivindeki beş çekirdek çalışmanın doğrudan mühendislik uyarlamasıdır.',
   thSourceWork: 'Kaynak Çalışma',
   thCoreThesis: 'Temel Kavramsal Tez',
   thEngineering: 'SciPhi-Clone Mühendislik Karşılığı',
@@ -1516,7 +1516,7 @@ export const ProjectsShowcaseSection: React.FC<ProjectsShowcaseSectionProps> = (
                   rel="noopener noreferrer"
                   className="hover:underline"
                 >
-                  emrepelit-sciphi.ai.studio
+                  philosophy-emrepelit.ai.studio
                 </a>
               </dd>
             </div>

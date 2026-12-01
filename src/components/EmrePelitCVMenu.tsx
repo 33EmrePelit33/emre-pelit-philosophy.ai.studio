@@ -110,7 +110,7 @@ export const EmrePelitCVMenu: React.FC<EmrePelitCVMenuProps> = ({
       openBtn: 'Abrir Menú de CV',
       closeBtn: 'Cerrar Menú de CV',
       ownershipTitle: 'Declaración de Autoría Exclusiva (100% Emre Pelit)',
-      ownershipDesc: `La totalidad de los ${safeArticlesCount} artículos en este Hub Central (emrepelit-sciphi.ai.studio) pertenecen exclusivamente a Emre Pelit.`,
+      ownershipDesc: `La totalidad de los ${safeArticlesCount} artículos en este Hub Central (philosophy-emrepelit.ai.studio) pertenecen exclusivamente a Emre Pelit.`,
       cvDocumentTitle: 'Documento CV Oficial (PDF) — Emre Pelit',
       personalTitle: 'Contacto y Perfiles',
       achievementsTitle: 'Logros, Becas y Premios',
@@ -130,7 +130,7 @@ export const EmrePelitCVMenu: React.FC<EmrePelitCVMenuProps> = ({
       openBtn: 'Lebenslauf (CV) öffnen',
       closeBtn: 'Lebenslauf (CV) schließen',
       ownershipTitle: 'Erklärung der Exklusiven Urheberschaft (100 % Emre Pelit)',
-      ownershipDesc: `Alle ${safeArticlesCount} Artikel auf emrepelit-sciphi.ai.studio sind ausschließliches geistiges Eigentum von Emre Pelit.`,
+      ownershipDesc: `Alle ${safeArticlesCount} Artikel auf philosophy-emrepelit.ai.studio sind ausschließliches geistiges Eigentum von Emre Pelit.`,
       cvDocumentTitle: 'Aktueller Lebenslauf (PDF) — Emre Pelit',
       personalTitle: 'Kontakt & Profile',
       achievementsTitle: 'Erfolge, Stipendien & Auszeichnungen',
@@ -150,7 +150,7 @@ export const EmrePelitCVMenu: React.FC<EmrePelitCVMenuProps> = ({
       openBtn: 'Ouvrir le Menu CV',
       closeBtn: 'Fermer le Menu CV',
       ownershipTitle: 'Déclaration de Propriété Intellectuelle Exclusive (100 % Emre Pelit)',
-      ownershipDesc: `L'intégralité des ${safeArticlesCount} articles publiés sur emrepelit-sciphi.ai.studio appartient exclusivement à Emre Pelit.`,
+      ownershipDesc: `L'intégralité des ${safeArticlesCount} articles publiés sur philosophy-emrepelit.ai.studio appartient exclusivement à Emre Pelit.`,
       cvDocumentTitle: 'Document CV Officiel (PDF) — Emre Pelit',
       personalTitle: 'Contact & Profils',
       achievementsTitle: 'Réalisations, Bourses & Prix',
@@ -494,10 +494,10 @@ export const EmrePelitCVMenu: React.FC<EmrePelitCVMenuProps> = ({
                         <dt className="sr-only">Web</dt>
                         <dd className="font-mono text-[#1E3A8A]">
                           <a
-                            href="https://emrepelit-sciphi.ai.studio/"
+                            href="https://philosophy-emrepelit.ai.studio/"
                             className="hover:underline"
                           >
-                            emrepelit-sciphi.ai.studio
+                            philosophy-emrepelit.ai.studio
                           </a>
                         </dd>
                       </div>

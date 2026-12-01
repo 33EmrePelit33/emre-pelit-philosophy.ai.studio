@@ -112,7 +112,7 @@ export const ReaderNotesDrawer: React.FC<ReaderNotesDrawerProps> = ({
     if (format === 'json') {
       content = JSON.stringify(
         {
-          platform: 'emrepelit-sciphi.ai.studio',
+          platform: 'philosophy-emrepelit.ai.studio',
           storageScope: 'local-browser-only',
           exportedAt: new Date().toISOString(),
           notes: targetNotes,

@@ -1934,8 +1934,8 @@ export const ArticleAnalysisModal: React.FC<ArticleAnalysisModalProps> = ({
                     </div>
                     <p className="text-xs text-slate-300 max-w-4xl">
                       {isTr
-                        ? `Bu makale ve analizi (${effectiveReport.averageReadingTime.formattedShort}) canlı Ana Hub (emrepelit-sciphi.ai.studio) ve canlı Blogger kaynağı (emrepelit7337.blogspot.com) üzerinde HTTP 200 ile yayındadır; 8 eski alan adı HTTP 301 ile tek merkeze yönlendirilmiştir.`
-                        : `This article and analysis (${effectiveReport.averageReadingTime.formattedShort}) are served live HTTP 200 on emrepelit-sciphi.ai.studio and emrepelit7337.blogspot.com; 8 legacy domains redirect via HTTP 301 to the sole canonical hub.`}
+                        ? `Bu makale ve analizi (${effectiveReport.averageReadingTime.formattedShort}) canlı Ana Hub (philosophy-emrepelit.ai.studio) ve canlı Blogger kaynağı (emrepelit7337.blogspot.com) üzerinde HTTP 200 ile yayındadır; 8 eski alan adı HTTP 301 ile tek merkeze yönlendirilmiştir.`
+                        : `This article and analysis (${effectiveReport.averageReadingTime.formattedShort}) are served live HTTP 200 on philosophy-emrepelit.ai.studio and emrepelit7337.blogspot.com; 8 legacy domains redirect via HTTP 301 to the sole canonical hub.`}
                     </p>
                   </div>
 
@@ -1964,14 +1964,14 @@ export const ArticleAnalysisModal: React.FC<ArticleAnalysisModalProps> = ({
                       ✓ {propagated301Receipt.syndicationToken}: 2 Canlı Site + 8 Emekli 301 Doğrulandı ({propagated301Receipt.totalArticlesPublishedPerSite} {isTr ? 'makale' : 'articles'})
                     </span>
                     <span className="text-amber-300 font-bold">
-                      {isTr ? 'Tek Kanonik Merkez: emrepelit-sciphi.ai.studio' : 'Sole Canonical Hub: emrepelit-sciphi.ai.studio'}
+                      {isTr ? 'Tek Kanonik Merkez: philosophy-emrepelit.ai.studio' : 'Sole Canonical Hub: philosophy-emrepelit.ai.studio'}
                     </span>
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 font-mono text-[11px]">
                   {OFFICIAL_10_WEBSITES.map((domain, idx) => {
-                    const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+                    const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
                     const isBloggerLive = domain === 'emrepelit7337.blogspot.com';
                     const isLiveSite = LIVE_SET.has(domain);
                     const canonicalPath = getLocalizedArticlePath(analysisLang, article.slug || article.id);

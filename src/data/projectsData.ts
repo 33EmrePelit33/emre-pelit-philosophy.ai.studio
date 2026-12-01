@@ -150,7 +150,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       'Sıfırdan Bir İnsan İnşa Etmek Tezinden Ölçülebilir Bilişsel-Robotik Dijital Klonlamaya',
     author: 'Emre Pelit',
     email: 'emrepelit39@gmail.com',
-    website: 'https://emrepelit-sciphi.ai.studio',
+    website: 'https://philosophy-emrepelit.ai.studio',
     github: 'https://github.com/emrepelit109',
     fields: [
       'Yapay Zekâ',
@@ -165,7 +165,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     statusLabel: 'Aktif Ar-Ge Taslağı · Faz 1 Hazır',
     summaryParagraphs: [
       'SciPhi-Clone, biyolojik üreme klonlamasının hukuki ve etik yasakları ile yıkıcı tam beyin emülasyonunun (zihin yükleme) mevcut bilimsel ve donanımsal imkânsızlıklarını bütünüyle kapsam dışında bırakan; bunun yerine açık rızalı, yasal, etik, ölçülebilir ve 2026 teknolojileriyle doğrudan uygulanabilir bir "Bilişsel-Davranışsal ve Hibrit CPU–QPU Robotik Dijital Klonlama" mimarisi oluşturmayı hedefleyen bağımsız bir Ar-Ge ve yazılım projesidir.',
-      'Proje, emrepelit-sciphi.ai.studio arşivindeki (316+ makale, 214 konu kümesi) özgün kuramsal çerçeveyi doğrudan test edilebilir bir mühendislik tasarımına dönüştürür. Geliştirilecek dört katmanlı platform; öncelikli güvenlik ve akıl yürütme görevlerini üstlenen Kafa CPU katmanını, açık rızalı bireyin yapılandırılmış mülakat ve metin külliyatından üretilen LightRAG + Neo4j 5 Gövde Davranış Diskini, oda sıcaklığında çalışan elmas NV-merkezi kuantum işlemcilerle donanım uyumlu OpenQASM tabanlı QPU olasılık örnekleyicisini ve tarayıcı içi MuJoCo WASM + Three.js simülasyonundan yerel EEG-BCI destekli fiziksel Hugging Face LeRobot + ROS 2 yardımcı robotik koluna uzanan motor icra katmanını tek bir bütünleşik sistemde toplar.',
+      'Proje, philosophy-emrepelit.ai.studio arşivindeki (316+ makale, 214 konu kümesi) özgün kuramsal çerçeveyi doğrudan test edilebilir bir mühendislik tasarımına dönüştürür. Geliştirilecek dört katmanlı platform; öncelikli güvenlik ve akıl yürütme görevlerini üstlenen Kafa CPU katmanını, açık rızalı bireyin yapılandırılmış mülakat ve metin külliyatından üretilen LightRAG + Neo4j 5 Gövde Davranış Diskini, oda sıcaklığında çalışan elmas NV-merkezi kuantum işlemcilerle donanım uyumlu OpenQASM tabanlı QPU olasılık örnekleyicisini ve tarayıcı içi MuJoCo WASM + Three.js simülasyonundan yerel EEG-BCI destekli fiziksel Hugging Face LeRobot + ROS 2 yardımcı robotik koluna uzanan motor icra katmanını tek bir bütünleşik sistemde toplar.',
       'Sistem ayrıca yerleşik "Bilinç vs. Taklit Denetim Modülü" aracılığıyla yapay zekâ çıktılarının insan bilinci veya özgür iradesi olarak algılanmasını önler; her etkileşimde hem davranışsal tutarlılık oranını hem de fenomenal bilinç yokluğunu şeffaf biçimde raporlar.',
     ],
     problemStatementIntro:
@@ -548,7 +548,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       },
     ],
     webLabIntro:
-      'SciPhi-Clone, mevcut React + Node.js (Google AI Studio Build / Cloud Run) mimarisine sahip emrepelit-sciphi.ai.studio platformuna ?tab=sciphi-clone sekmesi olarak entegre edilecek şekilde tasarlanır. Güvenlik gereği GEMINI_API_KEY yalnızca sunucu tarafında saklanır. Sıfır mahremiyet riski taşıyan pilot uygulama olarak yazarın kendi kamuya açık külliyatıyla beslenmiş SciPhi Yazar Dijital İkizi kullanılır.',
+      'SciPhi-Clone, mevcut React + Node.js (Google AI Studio Build / Cloud Run) mimarisine sahip philosophy-emrepelit.ai.studio platformuna ?tab=sciphi-clone sekmesi olarak entegre edilecek şekilde tasarlanır. Güvenlik gereği GEMINI_API_KEY yalnızca sunucu tarafında saklanır. Sıfır mahremiyet riski taşıyan pilot uygulama olarak yazarın kendi kamuya açık külliyatıyla beslenmiş SciPhi Yazar Dijital İkizi kullanılır.',
     demoSteps: [
       {
         timeframe: '0:00–0:45',
@@ -581,7 +581,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
         months: 'Ay 1–3',
         title: 'Yazılım MVP ve Açık Bilim Altyapısı',
         deliverables:
-          'Gemini 3.8/4 API geçişi; LightRAG + Neo4j 5 davranış diski; Qiskit v2.x ve Quirk-E (WASM) üzerinde OpenQASM 2.0/3.0 karar modülü; MuJoCo WASM 3B sahnesi; emrepelit-sciphi.ai.studio laboratuvar sekmesi; GitHub–Zenodo kalıcı DataCite DOI kaydı.',
+          'Gemini 3.8/4 API geçişi; LightRAG + Neo4j 5 davranış diski; Qiskit v2.x ve Quirk-E (WASM) üzerinde OpenQASM 2.0/3.0 karar modülü; MuJoCo WASM 3B sahnesi; philosophy-emrepelit.ai.studio laboratuvar sekmesi; GitHub–Zenodo kalıcı DataCite DOI kaydı.',
         verificationCriteria:
           '316+ makalenin %100 graf indekslemesi; karar döngüsünde <350 ms gecikme; tarayıcıda ≥30 FPS fizik simülasyonu.',
       },
@@ -655,7 +655,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       'Kuantum Dolanıklılık, Holografik Veri Adresleme ve Kapalı Devre Madde–Enerji Dönüşümü Temelli Bütünleşik Proje Taslağı',
     author: 'Emre Pelit',
     email: 'emrepelit39@gmail.com',
-    website: 'https://emrepelit-sciphi.ai.studio',
+    website: 'https://philosophy-emrepelit.ai.studio',
     github: 'https://github.com/emrepelit109',
     fields: [
       'Kuantum Dolanıklılık',
@@ -752,7 +752,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       { labelKey: 'flow5', formulaText: 'Ĥ|Ψ⟩ = 0 · Ayrık Sentez', highlight: 'dark' },
     ],
     summaryParagraphs: [
-      'Klasik bilimkurgu yaklaşımları ışınlanmayı, bir nesnenin atomlarını parçalayıp ışık hızına yakın hızlarda uzay boyunca fırlatma işlemi olarak kurgular. emrepelit-sciphi.ai.studio arşivindeki makale kümesinin çizdiği bilim–felsefe–simülasyon ekseni ise kökten farklı bir mimari önerir: Uzay-zaman salt fiziksel bir mesafe değil, holografik bir arayüz ve algısal illüzyondur [2], [6]; madde ise bu "Evren Yazılımı" içinde Higgs etkileşimiyle kütlesel özellik kazanmış bir enerji ve bilgi formudur [4], [7].',
+      'Klasik bilimkurgu yaklaşımları ışınlanmayı, bir nesnenin atomlarını parçalayıp ışık hızına yakın hızlarda uzay boyunca fırlatma işlemi olarak kurgular. philosophy-emrepelit.ai.studio arşivindeki makale kümesinin çizdiği bilim–felsefe–simülasyon ekseni ise kökten farklı bir mimari önerir: Uzay-zaman salt fiziksel bir mesafe değil, holografik bir arayüz ve algısal illüzyondur [2], [6]; madde ise bu "Evren Yazılımı" içinde Higgs etkileşimiyle kütlesel özellik kazanmış bir enerji ve bilgi formudur [4], [7].',
       'HOLO-KAPU v1.0 protokolü bu kavramsal temelden hareketle ışınlanmayı bir fiziksel kütlesel taşıma problemi yerine, dört ana aşamadan oluşan bir bilgi–enerji adres güncellemesi olarak tasarlar: (1) Higgs–Enerji Çözümlemesi, (2) Dolanıklık Köprüsü (ER = EPR Kanalı), (3) Gözlemci İzolasyonu ve Entropik Dengeleme ve (4) Holografik Yeniden Derleme.',
       'Bilimsel Kapsam ve Epistemolojik Çerçeve: Bu belge, bugün mevcut yazılım ve bulut kuantum bilgisayarları üzerinde doğrudan uygulanabilecek simülasyon ve kuantum bilgi aktarımı aşamaları ile uzun vadeli spekülatif fizik yaklaşımlarını birbirinden kesin çizgilerle ayırır. Arşivdeki özdeşlik ve bilinç tartışmaları doğrultusunda canlı ve bilinçli sistemler deneysel kapsamın tamamen dışında tutulur; protokol yalnızca kuantum bilgi durumları ile cansız madde modellerini hedefler.',
     ],
@@ -1044,7 +1044,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
         {
           name: '5.2 Kriyojenik Kuantum İşlemci Çekirdeği & 5.3 Holografik Telemetri Merkezi',
           description:
-            'Yüksek kübitli kontrol çekirdeği Bell çiftlerinin dağıtımını ve gerçek zamanlı QEC kodlarını yürütür [12]; emrepelit-sciphi.ai.studio dijital ikiz konsolları enerji sapmalarını, Landauer eşiklerini ve güvenlik kesicilerini anlık izler.',
+            'Yüksek kübitli kontrol çekirdeği Bell çiftlerinin dağıtımını ve gerçek zamanlı QEC kodlarını yürütür [12]; philosophy-emrepelit.ai.studio dijital ikiz konsolları enerji sapmalarını, Landauer eşiklerini ve güvenlik kesicilerini anlık izler.',
         },
       ],
       dualTransparencyOutput:

@@ -11,12 +11,10 @@ export const DEFAULT_CANONICAL_ORIGIN = (
   (typeof import.meta !== 'undefined' &&
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env
       ?.VITE_CANONICAL_DOMAIN) ||
-  (typeof window !== 'undefined' && window.location?.origin
-    ? window.location.origin
-    : 'https://emrepelit.org')
+  'https://philosophy-emrepelit.ai.studio'
 ).replace(/\/+$/, '');
 
-export const RECOMMENDED_CUSTOM_DOMAIN = 'https://emrepelit.org';
+export const RECOMMENDED_CUSTOM_DOMAIN = 'https://philosophy-emrepelit.ai.studio';
 
 export function getCanonicalOrigin(): string {
   return DEFAULT_CANONICAL_ORIGIN;

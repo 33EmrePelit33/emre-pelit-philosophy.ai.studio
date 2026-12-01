@@ -157,15 +157,15 @@ const BASE_TR: UITranslations = {
     kicker: 'EMRE PELİT • SCI-PHİL BİLİM & FELSEFE ARŞİVİ (TEKİL KANONİK MERKEZ · 12 DİLDE KANONİK · CANLI BLOGGER SENKRONU)',
     title: 'Bilim ve Felsefe Kavşağında Bağımsız Çok Dilli Araştırma & Simülasyon Arşivi',
     subtitle:
-      'emrepelit-sciphi.ai.studio üzerinde bağımsız yazar Emre Pelit tarafından yayımlanan 316+ özgün bilim ve felsefe makalesi, 12 dünya dilinin tamamında kendi kanonik URL dizinlerinde (/tr/makale/, /en/article/, /es/articulo/, /de/artikel/, /fr/article/, /ru/statya/, /ar/maqal/, /zh/wenzhang/, /ja/ronbun/, /pt/artigo/, /it/articolo/, /ko/nonmun/) ve emrepelit7337.blogspot.com canlı senkronuyla sunulur.',
+      'philosophy-emrepelit.ai.studio üzerinde bağımsız yazar Emre Pelit tarafından yayımlanan 316+ özgün bilim ve felsefe makalesi, 12 dünya dilinin tamamında kendi kanonik URL dizinlerinde (/tr/makale/, /en/article/, /es/articulo/, /de/artikel/, /fr/article/, /ru/statya/, /ar/maqal/, /zh/wenzhang/, /ja/ronbun/, /pt/artigo/, /it/articolo/, /ko/nonmun/) ve emrepelit7337.blogspot.com canlı senkronuyla sunulur.',
     exclusiveNoticeTitle: 'MÜNHASIR FİKRİ MÜLKİYET VE TEKİL KANONİK ANA HUB BEYANI (%100 EMRE PELİT)',
     exclusiveNoticeBody:
-      'Bu arşivdeki tüm özgün bilim ve felsefe makaleleri, 12 dildeki sürümler, önceki literatür derlemeleri ve interaktif simülasyon modelleri bağımsız yazar Emre Pelit’e aittir. 301 ağındaki eski 8 uydu site yayından kaldırılmış olup yalnızca emrepelit-sciphi.ai.studio ve emrepelit7337.blogspot.com yayındadır.',
+      'Bu arşivdeki tüm özgün bilim ve felsefe makaleleri, 12 dildeki sürümler, önceki literatür derlemeleri ve interaktif simülasyon modelleri bağımsız yazar Emre Pelit’e aittir. 301 ağındaki eski 8 uydu site yayından kaldırılmış olup yalnızca philosophy-emrepelit.ai.studio ve emrepelit7337.blogspot.com yayındadır.',
     exploreBtn: 'Akademik Külliyatı İncele',
     cvBtn: 'Emre Pelit Özgeçmiş (CV) Açılır Menüsü',
     networkBtn: 'Analitik & Ağa Bakış',
     inheritedBadge: 'Tek Kanonik Ana Hub (HTTP 200 OK) • 12 Dil Kanonik URL & Hreflang',
-    bloggerBadge: 'Canlı Çift Yönlü Senkron: emrepelit7337.blogspot.com ↔ emrepelit-sciphi.ai.studio',
+    bloggerBadge: 'Canlı Çift Yönlü Senkron: emrepelit7337.blogspot.com ↔ philosophy-emrepelit.ai.studio',
   },
   article: {
     abstractTitle: 'Makaleye Özel Yönetici Özeti (Abstract)',
@@ -196,7 +196,7 @@ const BASE_TR: UITranslations = {
   network: {
     sectionTitle: '2 Canlı Web Sitesi (Ana Hub & Blogger) ile Yayından Kaldırılan 8 Eski 301 Düğümünün Açılıştan Bugüne Nihai İstatistikleri',
     sectionSubtitle:
-      'Yayındaki 2 aktif web sitesinin (emrepelit-sciphi.ai.studio & emrepelit7337.blogspot.com) canlı senkron ölçümleri ve yayından kaldırılan 8 eski 301 sitesinin dondurulmuş tarihsel toplamları üzerinden Kümülatif İstatistikler.',
+      'Yayındaki 2 aktif web sitesinin (philosophy-emrepelit.ai.studio & emrepelit7337.blogspot.com) canlı senkron ölçümleri ve yayından kaldırılan 8 eski 301 sitesinin dondurulmuş tarihsel toplamları üzerinden Kümülatif İstatistikler.',
     bannerHeader: '2 CANLI SİTE + YAYINDAN KALDIRILMIŞ 8 ESKİ 301 DÜĞÜMÜNÜN AÇILIŞTAN BERİ TOPLAM İSTATİSTİKLERİ',
     bannerFormula: 'Σ (2 CANLI SİTE ANLIK VERİSİ + 8 ARŞİVLENMİŞ 301 DÜĞÜM TARİHSEL VERİSİ) = KÜMÜLATİF GENEL TOPLAM',
     colWebsite: 'WEB SİTESİ & DURUM / AÇILIŞ',
@@ -209,7 +209,7 @@ const BASE_TR: UITranslations = {
     cumulativeRowLabel: 'KÜMÜLATİF GENEL TOPLAM (2 CANLI SİTE + 8 YAYINDAN KALDIRILMIŞ 301 TARİHSEL TABAN)',
     publicationsBacklinkTitle: 'Tek Kanonik Merkez Konsolidasyonu ve 301 Yönlendirme Mimarisi',
     backlinkGuaranteedNote:
-      'Eski 8 uydu web sitesi yayından kaldırılarak HTTP 301 ile yalnızca emrepelit-sciphi.ai.studio ana merkezine yönlendirilmiştir; içerik yalnızca emrepelit-sciphi.ai.studio ve emrepelit7337.blogspot.com üzerinde yayındadır.',
+      'Eski 8 uydu web sitesi yayından kaldırılarak HTTP 301 ile yalnızca philosophy-emrepelit.ai.studio ana merkezine yönlendirilmiştir; içerik yalnızca philosophy-emrepelit.ai.studio ve emrepelit7337.blogspot.com üzerinde yayındadır.',
     exportCsv: 'Kümülatif CSV İndir',
     exportJson: '301 Topolojisi (JSON)',
     verifyRedirect: '301 Bağlantısını Test Et',
@@ -256,15 +256,15 @@ const BASE_EN: UITranslations = {
     kicker: 'EMRE PELIT • SCI-PHIL SCIENCE & PHILOSOPHY ARCHIVE (SOLE CANONICAL HUB · 12-LANGUAGE CANONICAL · LIVE BLOGGER SYNC)',
     title: 'Independent Multilingual Archive at the Intersection of Science & Philosophy',
     subtitle:
-      'Hosted canonically at emrepelit-sciphi.ai.studio, this archive publishes Emre Pelit’s 316+ original essays across all 12 world languages in clean canonical URL paths (/en/article/, /tr/makale/, /es/articulo/, /de/artikel/, /fr/article/, /ru/statya/, /ar/maqal/, /zh/wenzhang/, /ja/ronbun/, /pt/artigo/, /it/articolo/, /ko/nonmun/) with live emrepelit7337.blogspot.com synchronization.',
+      'Hosted canonically at philosophy-emrepelit.ai.studio, this archive publishes Emre Pelit’s 316+ original essays across all 12 world languages in clean canonical URL paths (/en/article/, /tr/makale/, /es/articulo/, /de/artikel/, /fr/article/, /ru/statya/, /ar/maqal/, /zh/wenzhang/, /ja/ronbun/, /pt/artigo/, /it/articolo/, /ko/nonmun/) with live emrepelit7337.blogspot.com synchronization.',
     exclusiveNoticeTitle: 'SOLE CANONICAL HUB & EXCLUSIVE AUTHORSHIP DECLARATION (EMRE PELIT)',
     exclusiveNoticeBody:
-      'All original science and philosophy essays, 12-language editions, prior-research reviews, and simulations belong exclusively to Emre Pelit. All 8 legacy satellite sites are retired with HTTP 301 to emrepelit-sciphi.ai.studio; only the Main Hub and emrepelit7337.blogspot.com remain live.',
+      'All original science and philosophy essays, 12-language editions, prior-research reviews, and simulations belong exclusively to Emre Pelit. All 8 legacy satellite sites are retired with HTTP 301 to philosophy-emrepelit.ai.studio; only the Main Hub and emrepelit7337.blogspot.com remain live.',
     exploreBtn: 'Explore Archive',
     cvBtn: 'Emre Pelit CV Dropdown Menu',
     networkBtn: 'Analytics & Architecture',
     inheritedBadge: 'Sole Canonical Main Hub (HTTP 200 OK) • 12-Language Canonical Paths & Hreflang',
-    bloggerBadge: 'Live Real-Time Sync: emrepelit7337.blogspot.com ↔ emrepelit-sciphi.ai.studio',
+    bloggerBadge: 'Live Real-Time Sync: emrepelit7337.blogspot.com ↔ philosophy-emrepelit.ai.studio',
   },
   article: {
     abstractTitle: 'Article-Specific Executive Abstract',
@@ -295,7 +295,7 @@ const BASE_EN: UITranslations = {
   network: {
     sectionTitle: 'Final Statistics Since Launch: 2 Live Websites (Main Hub & Blogger) & 8 Retired 301 Nodes',
     sectionSubtitle:
-      'Live synchronized metrics from the 2 active websites (emrepelit-sciphi.ai.studio & emrepelit7337.blogspot.com) combined with frozen historical launch-to-retirement baselines of the 8 decommissioned 301 satellite domains.',
+      'Live synchronized metrics from the 2 active websites (philosophy-emrepelit.ai.studio & emrepelit7337.blogspot.com) combined with frozen historical launch-to-retirement baselines of the 8 decommissioned 301 satellite domains.',
     bannerHeader: '2 LIVE WEBSITES + 8 RETIRED 301 DOMAINS: CUMULATIVE LAUNCH-TO-DATE TOTALS',
     bannerFormula: 'Σ (2 LIVE SITES REAL-TIME + 8 RETIRED 301 HISTORICAL BASELINES) = CUMULATIVE GRAND TOTAL',
     colWebsite: 'WEBSITE & STATUS / LAUNCH',
@@ -308,7 +308,7 @@ const BASE_EN: UITranslations = {
     cumulativeRowLabel: 'CUMULATIVE GRAND TOTAL (2 LIVE WEBSITES + 8 RETIRED 301 HISTORICAL FLOOR)',
     publicationsBacklinkTitle: 'Sole Canonical Main Hub Consolidation & Single-Hop HTTP 301 Architecture',
     backlinkGuaranteedNote:
-      'All 8 legacy satellite sites are decommissioned and consolidate via HTTP 301 solely into emrepelit-sciphi.ai.studio; only this Main Hub and emrepelit7337.blogspot.com remain live.',
+      'All 8 legacy satellite sites are decommissioned and consolidate via HTTP 301 solely into philosophy-emrepelit.ai.studio; only this Main Hub and emrepelit7337.blogspot.com remain live.',
     exportCsv: 'Export Cumulative CSV',
     exportJson: '301 Topology (JSON)',
     verifyRedirect: 'Test 301 Link',
@@ -358,10 +358,10 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • ARCHIVO DE CIENCIA Y FILOSOFÍA (HUB CANÓNICO ÚNICO · 12 IDIOMAS CANÓNICOS)',
       title: 'Archivo Independiente Multilingüe en la Intersección de Ciencia y Filosofía',
       subtitle:
-        'Alojado canónicamente en emrepelit-sciphi.ai.studio en sincronización en vivo con emrepelit7337.blogspot.com, con rutas canónicas en 12 idiomas, estudios científicos previos, simulaciones matemáticas y narración multilingüe.',
+        'Alojado canónicamente en philosophy-emrepelit.ai.studio en sincronización en vivo con emrepelit7337.blogspot.com, con rutas canónicas en 12 idiomas, estudios científicos previos, simulaciones matemáticas y narración multilingüe.',
       exclusiveNoticeTitle: 'DECLARACIÓN DE HUB CANÓNICO ÚNICO Y AUTORÍA EXCLUSIVA (EMRE PELİT)',
       exclusiveNoticeBody:
-        'Todos los ensayos originales, ediciones en 12 idiomas y simulaciones pertenecen exclusivamente a Emre Pelit. Los 8 sitios satélite antiguos fueron retirados con HTTP 301; solo emrepelit-sciphi.ai.studio y emrepelit7337.blogspot.com permanecen en línea.',
+        'Todos los ensayos originales, ediciones en 12 idiomas y simulaciones pertenecen exclusivamente a Emre Pelit. Los 8 sitios satélite antiguos fueron retirados con HTTP 301; solo philosophy-emrepelit.ai.studio y emrepelit7337.blogspot.com permanecen en línea.',
       exploreBtn: 'Explorar Archivo',
       cvBtn: 'Menú Desplegable de CV de Emre Pelit',
       networkBtn: 'Tráfico y Analítica',
@@ -397,7 +397,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'Estadísticas Finales desde la Apertura: 2 Sitios en Vivo y 8 Nodos 301 Retirados',
       sectionSubtitle:
-        'Métricas en vivo de los 2 sitios web activos (emrepelit-sciphi.ai.studio y emrepelit7337.blogspot.com) sumadas a la base histórica congelada de los 8 dominios 301 retirados.',
+        'Métricas en vivo de los 2 sitios web activos (philosophy-emrepelit.ai.studio y emrepelit7337.blogspot.com) sumadas a la base histórica congelada de los 8 dominios 301 retirados.',
       bannerHeader: '2 SITIOS ACTIVOS + 8 DOMINIOS 301 RETIRADOS: TOTALES ACUMULADOS DESDE APERTURA',
       bannerFormula: 'Σ (2 SITIOS EN VIVO + 8 NODOS 301 HISTÓRICOS) = TOTAL GENERAL ACUMULADO',
       colWebsite: 'SITIO WEB Y ESTADO / APERTURA',
@@ -409,7 +409,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'SIMULADOR',
       cumulativeRowLabel: 'TOTAL GENERAL ACUMULADO (2 SITIOS EN VIVO + 8 BASES HISTÓRICAS 301)',
       publicationsBacklinkTitle: 'Consolidación en el Hub Canónico Único mediante Redirección 301',
-      backlinkGuaranteedNote: 'Los 8 sitios satélite antiguos fueron dados de baja con HTTP 301 directo a emrepelit-sciphi.ai.studio; solo este Hub y emrepelit7337.blogspot.com están en línea.',
+      backlinkGuaranteedNote: 'Los 8 sitios satélite antiguos fueron dados de baja con HTTP 301 directo a philosophy-emrepelit.ai.studio; solo este Hub y emrepelit7337.blogspot.com están en línea.',
       exportCsv: 'Exportar CSV Acumulado',
       exportJson: 'Topología 301 (JSON)',
       verifyRedirect: 'Probar Enlace 301',
@@ -453,10 +453,10 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • SCI-PHIL WISSENSCHAFTS- & PHILOSOPHIEARCHIV (EINZIGER KANONISCHER HUB · 12 SPRACHEN)',
       title: 'Unabhängiges Mehrsprachiges Archiv für Wissenschaft & Philosophie',
       subtitle:
-        'Kanonisches Hauptarchiv auf emrepelit-sciphi.ai.studio mit Echtzeit-Synchronisation zu emrepelit7337.blogspot.com, eigenständigen kanonischen Pfaden in 12 Weltsprachen, früherer Forschung, mathematischen Simulationen und Sprachausgabe.',
+        'Kanonisches Hauptarchiv auf philosophy-emrepelit.ai.studio mit Echtzeit-Synchronisation zu emrepelit7337.blogspot.com, eigenständigen kanonischen Pfaden in 12 Weltsprachen, früherer Forschung, mathematischen Simulationen und Sprachausgabe.',
       exclusiveNoticeTitle: 'ERKLÄRUNG DES EINZIGEN KANONISCHEN HUBS & EXKLUSIVER URHEBERSCHAFT',
       exclusiveNoticeBody:
-        'Alle Originalessays, 12-sprachigen Ausgaben und Simulationen stammen von Emre Pelit. Alle 8 früheren Satelliten-Domains wurden per HTTP 301 stillgelegt; nur emrepelit-sciphi.ai.studio und emrepelit7337.blogspot.com sind aktiv.',
+        'Alle Originalessays, 12-sprachigen Ausgaben und Simulationen stammen von Emre Pelit. Alle 8 früheren Satelliten-Domains wurden per HTTP 301 stillgelegt; nur philosophy-emrepelit.ai.studio und emrepelit7337.blogspot.com sind aktiv.',
       exploreBtn: 'Archiv erkunden',
       cvBtn: 'Emre Pelit Lebenslauf (CV) Menü',
       networkBtn: 'Traffic & Analytik',
@@ -492,7 +492,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'Gesamtstatistiken seit Start: 2 Live-Websites & 8 stillgelegte 301-Domains',
       sectionSubtitle:
-        'Live-Messwerte der 2 aktiven Websites (emrepelit-sciphi.ai.studio & emrepelit7337.blogspot.com) zuzüglich der eingefrorenen historischen Basiswerte der 8 stillgelegten 301-Domains.',
+        'Live-Messwerte der 2 aktiven Websites (philosophy-emrepelit.ai.studio & emrepelit7337.blogspot.com) zuzüglich der eingefrorenen historischen Basiswerte der 8 stillgelegten 301-Domains.',
       bannerHeader: '2 AKTIVE WEBSITES + 8 STILLGELEGTE 301-DOMAINS: KUMULIERTE STATISTIKEN SEIT START',
       bannerFormula: 'Σ (2 AKTIVE SITES ECHTZEIT + 8 HISTORISCHE 301-BASISWERTE) = KUMULIERTE GESAMTSUMME',
       colWebsite: 'WEBSITE & STATUS / START',
@@ -504,7 +504,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'SIMULATOR',
       cumulativeRowLabel: 'KUMULIERTE GESAMTSUMME (2 LIVE-SITES + 8 EINGEFRORENE 301-BASISWERTE)',
       publicationsBacklinkTitle: 'Konsolidierung auf den einzigen kanonischen Haupt-Hub per HTTP 301',
-      backlinkGuaranteedNote: 'Die 8 früheren Satellitenseiten wurden abgeschaltet und leiten per HTTP 301 dauerhaft auf emrepelit-sciphi.ai.studio weiter.',
+      backlinkGuaranteedNote: 'Die 8 früheren Satellitenseiten wurden abgeschaltet und leiten per HTTP 301 dauerhaft auf philosophy-emrepelit.ai.studio weiter.',
       exportCsv: 'Kumulierte CSV exportieren',
       exportJson: '301-Topologie (JSON)',
       verifyRedirect: '301-Link testen',
@@ -548,7 +548,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • ARCHIVE SCIENCE & PHILOSOPHIE (HUB CANONIQUE UNIQUE · 12 LANGUES CANONIQUES)',
       title: 'Archive Indépendante Multilingue à la Croisée de la Science et de la Philosophie',
       subtitle:
-        'Archive canonique unique sur emrepelit-sciphi.ai.studio en synchronisation temps réel avec emrepelit7337.blogspot.com, dotée d’URL canoniques dans les 12 langues mondiales, d’études antérieures, de simulations mathématiques et de narration vocale.',
+        'Archive canonique unique sur philosophy-emrepelit.ai.studio en synchronisation temps réel avec emrepelit7337.blogspot.com, dotée d’URL canoniques dans les 12 langues mondiales, d’études antérieures, de simulations mathématiques et de narration vocale.',
       exclusiveNoticeTitle: 'DÉCLARATION DE HUB CANONIQUE UNIQUE ET DE PATERNITÉ EXCLUSIVE',
       exclusiveNoticeBody:
         'Tous les essais originaux, éditions en 12 langues et simulations appartiennent exclusivement à Emre Pelit. Les 8 anciens sites satellites ont été retirés avec redirection HTTP 301 ; seuls le Hub Principal et emrepelit7337.blogspot.com restent en ligne.',
@@ -587,7 +587,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'Statistiques Complètes depuis l’Ouverture : 2 Sites en Ligne et 8 Nœuds 301 Retirés',
       sectionSubtitle:
-        'Mesures en direct des 2 sites actifs (emrepelit-sciphi.ai.studio et emrepelit7337.blogspot.com) cumulées aux bases historiques figées des 8 anciens domaines 301 retirés.',
+        'Mesures en direct des 2 sites actifs (philosophy-emrepelit.ai.studio et emrepelit7337.blogspot.com) cumulées aux bases historiques figées des 8 anciens domaines 301 retirés.',
       bannerHeader: '2 SITES ACTIFS + 8 DOMAINES 301 RETIRÉS : TOTAUX CUMULÉS DEPUIS L’OUVERTURE',
       bannerFormula: 'Σ (2 SITES EN DIRECT + 8 BASES HISTORIQUES 301) = TOTAL GÉNÉRAL CUMULÉ',
       colWebsite: 'SITE WEB & STATUT / LANCEMENT',
@@ -599,7 +599,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'SIMULATEUR',
       cumulativeRowLabel: 'TOTAL GÉNÉRAL CUMULÉ (2 SITES ACTIFS + 8 BASES HISTORIQUES 301)',
       publicationsBacklinkTitle: 'Consolidation vers le Hub Canonique Unique par Redirection 301',
-      backlinkGuaranteedNote: 'Les 8 anciens sites satellites sont hors ligne et redirigés par HTTP 301 exclusivement vers emrepelit-sciphi.ai.studio.',
+      backlinkGuaranteedNote: 'Les 8 anciens sites satellites sont hors ligne et redirigés par HTTP 301 exclusivement vers philosophy-emrepelit.ai.studio.',
       exportCsv: 'Exporter CSV Cumulé',
       exportJson: 'Topologie 301 (JSON)',
       verifyRedirect: 'Tester le lien 301',
@@ -643,7 +643,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'ЭМРЕ ПЕЛИТ • АРХИВ НАУКИ И ФИЛОСОФИИ SCI-PHIL (ЕДИНЫЙ КАНОНИЧЕСКИЙ ХАБ · 12 ЯЗЫКОВ)',
       title: 'Независимый многоязычный архив на пересечении науки и философии',
       subtitle:
-        'Единый канонический архив Эмре Пелита на emrepelit-sciphi.ai.studio с прямой синхронизацией с emrepelit7337.blogspot.com, каноническими маршрутами на 12 языках мира, анализом предшествующих исследований и симуляциями.',
+        'Единый канонический архив Эмре Пелита на philosophy-emrepelit.ai.studio с прямой синхронизацией с emrepelit7337.blogspot.com, каноническими маршрутами на 12 языках мира, анализом предшествующих исследований и симуляциями.',
       exclusiveNoticeTitle: 'ДЕКЛАРАЦИЯ ЕДИНОГО КАНОНИЧЕСКОГО ХАБА И АВТОРСТВА',
       exclusiveNoticeBody:
         'Все оригинальные научные и философские статьи, издания на 12 языках и модели симуляции принадлежат исключительно Эмре Пелиту. 8 прежних сателлитов отключены через HTTP 301; работают только Главный Хаб и emrepelit7337.blogspot.com.',
@@ -682,7 +682,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'Полная статистика с момента запуска: 2 активных сайта и 8 отключённых 301-узлов',
       sectionSubtitle:
-        'Живые показатели 2 работающих сайтов (emrepelit-sciphi.ai.studio и emrepelit7337.blogspot.com) вместе с замороженными историческими базами 8 снятых с публикации доменов 301.',
+        'Живые показатели 2 работающих сайтов (philosophy-emrepelit.ai.studio и emrepelit7337.blogspot.com) вместе с замороженными историческими базами 8 снятых с публикации доменов 301.',
       bannerHeader: '2 АКТИВНЫХ САЙТА + 8 ОТКЛЮЧЁННЫХ 301-ДОМЕНОВ: НАКОПЛЕННАЯ СТАТИСТИКА С ЗАПУСКА',
       bannerFormula: 'Σ (2 АКТИВНЫХ САЙТА В РЕАЛЬНОМ ВРЕМЕНИ + 8 ИСТОРИЧЕСКИХ 301-БАЗ) = ОБЩИЙ ИТОГ',
       colWebsite: 'ВЕБ-САЙТ И СТАТУС / ЗАПУСК',
@@ -694,7 +694,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'СИМУЛЯТОР',
       cumulativeRowLabel: 'ОБЩИЙ НАКОПЛЕННЫЙ ИТОГ (2 АКТИВНЫХ САЙТА + 8 ИСТОРИЧЕСКИХ 301-УЗЛОВ)',
       publicationsBacklinkTitle: 'Консолидация на Единый Канонический Хаб через HTTP 301',
-      backlinkGuaranteedNote: 'Все 8 устаревших сайтов-сателлитов сняты с публикации и перенаправлены по HTTP 301 строго на emrepelit-sciphi.ai.studio.',
+      backlinkGuaranteedNote: 'Все 8 устаревших сайтов-сателлитов сняты с публикации и перенаправлены по HTTP 301 строго на philosophy-emrepelit.ai.studio.',
       exportCsv: 'Экспорт CSV',
       exportJson: 'Топология 301 (JSON)',
       verifyRedirect: 'Проверить 301-ссылку',
@@ -738,7 +738,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'إمره بيليت • أرشيف العلوم والفلسفة SCI-PHIL (المركز الأساسي الوحيد · 12 لغة أساسية)',
       title: 'أرشيف مستقل متعدد اللغات عند تقاطع العلوم والفلسفة',
       subtitle:
-        'المركز الأساسي الوحيد للمؤلف إمره بيليت على emrepelit-sciphi.ai.studio بمزامنة فورية مع emrepelit7337.blogspot.com، مع مسارات أساسية في 12 لغة عالمية والدراسات العلمية السابقة والمحاكاة الرياضية.',
+        'المركز الأساسي الوحيد للمؤلف إمره بيليت على philosophy-emrepelit.ai.studio بمزامنة فورية مع emrepelit7337.blogspot.com، مع مسارات أساسية في 12 لغة عالمية والدراسات العلمية السابقة والمحاكاة الرياضية.',
       exclusiveNoticeTitle: 'إعلان المركز الأساسي الوحيد والملكية الفكرية الحصرية',
       exclusiveNoticeBody:
         'جميع المقالات الأصلية والإصدارات باللغات الـ 12 والمحاكاة تعود ملكيتها حصرياً لإمره بيليت. تم إيقاف المواقع الفرعية الـ 8 القديمة مع تحويل HTTP 301 إلى المركز الرئيسي؛ ويبقى هذا الموقع ومدونة emrepelit7337.blogspot.com فقط في الخدمة.',
@@ -777,7 +777,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'الإحصائيات النهائية منذ الإطلاق: موقعان نشطان و8 نطاقات 301 متوقفة',
       sectionSubtitle:
-        'القياسات الحية للموقعين النشطين (emrepelit-sciphi.ai.studio وemrepelit7337.blogspot.com) مضافة إلى الأرصدة التاريخية المجمدة للنطاقات الـ 8 المتوقفة.',
+        'القياسات الحية للموقعين النشطين (philosophy-emrepelit.ai.studio وemrepelit7337.blogspot.com) مضافة إلى الأرصدة التاريخية المجمدة للنطاقات الـ 8 المتوقفة.',
       bannerHeader: 'موقعان نشطان + 8 نطاقات 301 متوقفة: الإجمالي التراكمي منذ الإطلاق',
       bannerFormula: 'Σ (الموقعان النشطان مباشرة + الأرصدة التاريخية لـ 8 نطاقات 301) = الإجمالي التراكمي العام',
       colWebsite: 'الموقع والحالة / تاريخ الإطلاق',
@@ -789,7 +789,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'المحاكاة',
       cumulativeRowLabel: 'الإجمالي التراكمي العام (الموقعان النشطان + السجل التاريخي لـ 8 عقد 301)',
       publicationsBacklinkTitle: 'التوحيد في المركز الأساسي الوحيد عبر إعادة التوجيه HTTP 301',
-      backlinkGuaranteedNote: 'تم إيقاف المواقع الـ 8 القديمة وتحويلها عبر HTTP 301 حصرياً إلى emrepelit-sciphi.ai.studio.',
+      backlinkGuaranteedNote: 'تم إيقاف المواقع الـ 8 القديمة وتحويلها عبر HTTP 301 حصرياً إلى philosophy-emrepelit.ai.studio.',
       exportCsv: 'تصدير CSV التراكمي',
       exportJson: 'بنية 301 (JSON)',
       verifyRedirect: 'اختبار رابط 301',
@@ -833,7 +833,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • SCI-PHIL 科学与哲学档案 (唯一规范主枢纽 · 12种语言规范收录)',
       title: '科学与哲学交汇处的独立多语言研究与模拟档案',
       subtitle:
-        '独立作者 Emre Pelit 的唯一规范主枢纽档案库 (emrepelit-sciphi.ai.studio)，与 emrepelit7337.blogspot.com 实时同步，按12种世界语言独立路径规范发布原创论文、先行研究分析与数学模拟。',
+        '独立作者 Emre Pelit 的唯一规范主枢纽档案库 (philosophy-emrepelit.ai.studio)，与 emrepelit7337.blogspot.com 实时同步，按12种世界语言独立路径规范发布原创论文、先行研究分析与数学模拟。',
       exclusiveNoticeTitle: '唯一规范主枢纽与独立著作权声明（EMRE PELİT）',
       exclusiveNoticeBody:
         '本档案库所有科学与哲学原创论文、12种语言版本及模拟模型均归 Emre Pelit 独家所有。其余8个旧版分支站点已下线并通过 HTTP 301 重定向至本主枢纽，目前仅本主枢纽与 emrepelit7337.blogspot.com 在线运行。',
@@ -872,7 +872,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: '上线以来最终统计：2个在线站点与8个已下线301节点的累计总和',
       sectionSubtitle:
-        '整合2个在线站点（emrepelit-sciphi.ai.studio 与 emrepelit7337.blogspot.com）的实时测量数据及8个已退役301站点冻结的历史累计基准。',
+        '整合2个在线站点（philosophy-emrepelit.ai.studio 与 emrepelit7337.blogspot.com）的实时测量数据及8个已退役301站点冻结的历史累计基准。',
       bannerHeader: '2个在线站点 + 8个已下线301域名：自开站以来累计总统计',
       bannerFormula: 'Σ (2个在线站点实时数据 + 8个已退役301历史基准) = 累计总计',
       colWebsite: '网站与状态 / 上线日期',
@@ -884,7 +884,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: '模拟运行次数',
       cumulativeRowLabel: '累计总计（2个在线站点 + 8个已下线301历史固定基准）',
       publicationsBacklinkTitle: '通过单跳 HTTP 301 汇入唯一规范主枢纽',
-      backlinkGuaranteedNote: '8个旧版辅助站点已全面下线，并通过永久 HTTP 301 集中跳转至 emrepelit-sciphi.ai.studio；目前仅本主枢纽与 emrepelit7337.blogspot.com 保持在线。',
+      backlinkGuaranteedNote: '8个旧版辅助站点已全面下线，并通过永久 HTTP 301 集中跳转至 philosophy-emrepelit.ai.studio；目前仅本主枢纽与 emrepelit7337.blogspot.com 保持在线。',
       exportCsv: '导出累计 CSV',
       exportJson: '301 拓扑 (JSON)',
       verifyRedirect: '测试 301 重定向',
@@ -928,7 +928,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • SCI-PHIL 科学＆哲学アーカイブ (単一正規メインハブ · 12言語正規登録)',
       title: '科学と哲学が交差する独立多言語アーカイブプラットフォーム',
       subtitle:
-        'emrepelit-sciphi.ai.studio を唯一の正規ハブとして emrepelit7337.blogspot.com とリアルタイム同期し、世界12言語すべての正規URLパス、先行研究レビュー、数理シミュレーション、音声朗読を提供します。',
+        'philosophy-emrepelit.ai.studio を唯一の正規ハブとして emrepelit7337.blogspot.com とリアルタイム同期し、世界12言語すべての正規URLパス、先行研究レビュー、数理シミュレーション、音声朗読を提供します。',
       exclusiveNoticeTitle: '単一正規ハブおよび独占著作権宣言（EMRE PELİT）',
       exclusiveNoticeBody:
         '本アーカイブのすべての独自論文・12言語版・数理モデルは Emre Pelit の独占著作物です。旧来の衛星8サイトは廃止され HTTP 301 により本ハブへ統合されており、現在は本サイトと emrepelit7337.blogspot.com のみ稼働しています。',
@@ -967,7 +967,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: '開設以来の最終統計：稼働中2サイト＆廃止済み301ノード8サイトの累計',
       sectionSubtitle:
-        '現在稼働中の2サイト（emrepelit-sciphi.ai.studio・emrepelit7337.blogspot.com）のリアルタイム計測値と、廃止済み8サイトの凍結履歴ベースラインを合算した累計統計です。',
+        '現在稼働中の2サイト（philosophy-emrepelit.ai.studio・emrepelit7337.blogspot.com）のリアルタイム計測値と、廃止済み8サイトの凍結履歴ベースラインを合算した累計統計です。',
       bannerHeader: '稼働2サイト＋廃止301ドメイン8サイト：開設以来の累計統計',
       bannerFormula: 'Σ (稼働2サイトのリアルタイム計測 + 廃止301ノード8サイトの履歴基盤) = 累計総計',
       colWebsite: 'ウェブサイト＆状態 / 開設日',
@@ -979,7 +979,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'シミュレーター',
       cumulativeRowLabel: '累計総計（稼働2サイト＋廃止済み301ノード8サイトの履歴基盤）',
       publicationsBacklinkTitle: '単一ホップ HTTP 301 による単一正規ハブへの統合',
-      backlinkGuaranteedNote: '旧衛星8サイトは公開を終了し、HTTP 301 で emrepelit-sciphi.ai.studio へ完全統合されています。稼働サイトは本ハブと emrepelit7337.blogspot.com のみです。',
+      backlinkGuaranteedNote: '旧衛星8サイトは公開を終了し、HTTP 301 で philosophy-emrepelit.ai.studio へ完全統合されています。稼働サイトは本ハブと emrepelit7337.blogspot.com のみです。',
       exportCsv: '累計CSVを出力',
       exportJson: '301トポロジー (JSON)',
       verifyRedirect: '301リンクを確認',
@@ -1023,7 +1023,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • ARQUIVO DE CIÊNCIA E FILOSOFIA SCI-PHIL (HUB CANÔNICO ÚNICO · 12 IDIOMAS CANÔNICOS)',
       title: 'Arquivo Independente Multilíngue na Interseção entre Ciência e Filosofia',
       subtitle:
-        'Hub canônico único em emrepelit-sciphi.ai.studio em sincronização ao vivo com emrepelit7337.blogspot.com, com rotas canônicas em 12 idiomas, pesquisas científicas prévias, simulações matemáticas e narração multilíngue.',
+        'Hub canônico único em philosophy-emrepelit.ai.studio em sincronização ao vivo com emrepelit7337.blogspot.com, com rotas canônicas em 12 idiomas, pesquisas científicas prévias, simulações matemáticas e narração multilíngue.',
       exclusiveNoticeTitle: 'DECLARAÇÃO DE HUB CANÔNICO ÚNICO E AUTORIA EXCLUSIVA',
       exclusiveNoticeBody:
         'Todos os ensaios originais, edições nos 12 idiomas e simulações pertencem exclusivamente a Emre Pelit. Os 8 sites satélite antigos foram desativados com HTTP 301 para o Hub Principal; apenas este Hub e emrepelit7337.blogspot.com permanecem no ar.',
@@ -1062,7 +1062,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'Estatísticas Finais desde a Abertura: 2 Sites no Ar e 8 Domínios 301 Desativados',
       sectionSubtitle:
-        'Métricas ao vivo dos 2 sites ativos (emrepelit-sciphi.ai.studio e emrepelit7337.blogspot.com) somadas à base histórica congelada dos 8 domínios 301 desativados.',
+        'Métricas ao vivo dos 2 sites ativos (philosophy-emrepelit.ai.studio e emrepelit7337.blogspot.com) somadas à base histórica congelada dos 8 domínios 301 desativados.',
       bannerHeader: '2 SITES ATIVOS + 8 DOMÍNIOS 301 DESATIVADOS: TOTAIS ACUMULADOS DESDE A ABERTURA',
       bannerFormula: 'Σ (2 SITES AO VIVO + 8 BASES HISTÓRICAS 301) = TOTAL GERAL ACUMULADO',
       colWebsite: 'SITE E STATUS / ABERTURA',
@@ -1074,7 +1074,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'SIMULADOR',
       cumulativeRowLabel: 'TOTAL GERAL ACUMULADO (2 SITES ATIVOS + 8 BASES HISTÓRICAS 301)',
       publicationsBacklinkTitle: 'Consolidação no Hub Canônico Único via Redirecionamento 301',
-      backlinkGuaranteedNote: 'Os 8 sites auxiliares antigos foram retirados do ar e direcionam por HTTP 301 exclusivamente para emrepelit-sciphi.ai.studio.',
+      backlinkGuaranteedNote: 'Os 8 sites auxiliares antigos foram retirados do ar e direcionam por HTTP 301 exclusivamente para philosophy-emrepelit.ai.studio.',
       exportCsv: 'Exportar CSV Acumulado',
       exportJson: 'Topologia 301 (JSON)',
       verifyRedirect: 'Testar Link 301',
@@ -1118,7 +1118,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • ARCHIVIO DI SCIENZA E FILOSOFIA SCI-PHIL (UNICO HUB CANONICO · 12 LINGUE CANONICHE)',
       title: 'Archivio Indipendente Multilingue tra Scienza e Filosofia',
       subtitle:
-        'Unico hub canonico su emrepelit-sciphi.ai.studio sincronizzato in tempo reale con emrepelit7337.blogspot.com, con percorsi canonici in tutte le 12 lingue mondiali, ricerche scientifiche precedenti, simulazioni matematiche e narrazione vocale.',
+        'Unico hub canonico su philosophy-emrepelit.ai.studio sincronizzato in tempo reale con emrepelit7337.blogspot.com, con percorsi canonici in tutte le 12 lingue mondiali, ricerche scientifiche precedenti, simulazioni matematiche e narrazione vocale.',
       exclusiveNoticeTitle: 'DICHIARAZIONE DI UNICO HUB CANONICO E PATERNITÀ ESCLUSIVA',
       exclusiveNoticeBody:
         'Tutti i saggi originali, le edizioni in 12 lingue e i modelli di simulazione appartengono esclusivamente a Emre Pelit. Gli 8 vecchi domini satellite sono stati ritirati con HTTP 301 verso l’Hub Principale; solo questo Hub ed emrepelit7337.blogspot.com restano online.',
@@ -1157,7 +1157,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: 'Statistiche Finali dal Lancio: 2 Siti Attivi e 8 Domini 301 Ritirati',
       sectionSubtitle:
-        'Misurazioni dal vivo dei 2 siti attivi (emrepelit-sciphi.ai.studio ed emrepelit7337.blogspot.com) sommate ai valori storici congelati degli 8 domini 301 ritirati.',
+        'Misurazioni dal vivo dei 2 siti attivi (philosophy-emrepelit.ai.studio ed emrepelit7337.blogspot.com) sommate ai valori storici congelati degli 8 domini 301 ritirati.',
       bannerHeader: '2 SITI ATTIVI + 8 DOMINI 301 RITIRATI: TOTALI CUMULATIVI DAL LANCIO',
       bannerFormula: 'Σ (2 SITI LIVE + 8 BASI STORICHE 301) = TOTALE GENERALE CUMULATIVO',
       colWebsite: 'SITO WEB & STATO / LANCIO',
@@ -1169,7 +1169,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: 'SIMULATORE',
       cumulativeRowLabel: 'TOTALE GENERALE CUMULATIVO (2 SITI LIVE + 8 BASI STORICHE 301)',
       publicationsBacklinkTitle: 'Consolidamento sull’Unico Hub Canonico tramite HTTP 301',
-      backlinkGuaranteedNote: 'Gli 8 siti satellite precedenti sono stati dismessi con redirect HTTP 301 esclusivo verso emrepelit-sciphi.ai.studio.',
+      backlinkGuaranteedNote: 'Gli 8 siti satellite precedenti sono stati dismessi con redirect HTTP 301 esclusivo verso philosophy-emrepelit.ai.studio.',
       exportCsv: 'Esporta CSV Cumulativo',
       exportJson: 'Topologia 301 (JSON)',
       verifyRedirect: 'Verifica Link 301',
@@ -1213,7 +1213,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       kicker: 'EMRE PELİT • SCI-PHIL 과학 및 철학 아카이브 (단일 정규 메인 허브 · 12개 언어 정규 등록)',
       title: '과학과 철학의 교차점에 선 독립 다국어 아카이브',
       subtitle:
-        'emrepelit-sciphi.ai.studio 단일 정규 허브에서 emrepelit7337.blogspot.com 과 실시간 동기화되어 12개 세계 언어별 정규 경로, 선행 연구 검토, 수학 시뮬레이션 및 다국어 음성 낭독을 제공합니다.',
+        'philosophy-emrepelit.ai.studio 단일 정규 허브에서 emrepelit7337.blogspot.com 과 실시간 동기화되어 12개 세계 언어별 정규 경로, 선행 연구 검토, 수학 시뮬레이션 및 다국어 음성 낭독을 제공합니다.',
       exclusiveNoticeTitle: '단일 정규 허브 및 독점 저작권 선언 (EMRE PELİT)',
       exclusiveNoticeBody:
         '본 아카이브의 모든 독창적 논문, 12개 언어 판본 및 시뮬레이션 모델은 전적으로 Emre Pelit 의 저작물입니다. 기존 8개 보조 사이트는 HTTP 301 로 본 허브에 통합 후 종료되었으며 현재 이 사이트와 emrepelit7337.blogspot.com 만 운영됩니다.',
@@ -1252,7 +1252,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
     network: {
       sectionTitle: '개설 이후 누적 통계: 운영 중인 2개 사이트 및 종료된 8개 301 도메인',
       sectionSubtitle:
-        '현재 운영 중인 2개 웹사이트(emrepelit-sciphi.ai.studio 및 emrepelit7337.blogspot.com)의 실시간 측정치와 서비스 종료된 8개 301 노드의 동결된 누적 기록을 합산합니다.',
+        '현재 운영 중인 2개 웹사이트(philosophy-emrepelit.ai.studio 및 emrepelit7337.blogspot.com)의 실시간 측정치와 서비스 종료된 8개 301 노드의 동결된 누적 기록을 합산합니다.',
       bannerHeader: '운영 2개 사이트 + 종료된 8개 301 도메인: 개설 이후 전체 누적 통계',
       bannerFormula: 'Σ (운영 2개 사이트 실시간 + 종료 8개 301 역사적 기준) = 누적 전체 합계',
       colWebsite: '웹사이트 및 상태 / 개설일',
@@ -1264,7 +1264,7 @@ export const UI_TEXT: Record<LanguageCode, UITranslations> = {
       colSimulator: '시뮬레이터',
       cumulativeRowLabel: '누적 전체 합계 (운영 2개 사이트 + 종료된 8개 301 역사적 기준선)',
       publicationsBacklinkTitle: '단일 홉 HTTP 301 을 통한 단일 정규 허브 통합',
-      backlinkGuaranteedNote: '기존 8개 보조 사이트는 모두 서비스를 종료하고 HTTP 301 로 emrepelit-sciphi.ai.studio 에만 영구 리디렉션됩니다.',
+      backlinkGuaranteedNote: '기존 8개 보조 사이트는 모두 서비스를 종료하고 HTTP 301 로 philosophy-emrepelit.ai.studio 에만 영구 리디렉션됩니다.',
       exportCsv: '누적 CSV 내보내기',
       exportJson: '301 토폴로지 (JSON)',
       verifyRedirect: '301 링크 확인',

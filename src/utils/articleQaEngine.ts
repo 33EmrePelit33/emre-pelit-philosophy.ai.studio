@@ -72,7 +72,7 @@ export function buildArticle301References(
   const semanticSlug = slugBase ? (postNum ? `${slugBase}-${postNum}` : slugBase) : encodeURIComponent(article.id);
 
   return OFFICIAL_301_DOMAINS_LIST.map((domain, idx) => {
-    const isMain = domain === 'emrepelit-sciphi.ai.studio';
+    const isMain = domain === 'philosophy-emrepelit.ai.studio';
     const isBlog = domain === 'emrepelit7337.blogspot.com';
     const canonicalUrl = `https://${domain}/makale/${semanticSlug}`;
     const localizedUrl = `https://${domain}/${language}/makale/${semanticSlug}`;

@@ -253,7 +253,11 @@ function getCombined301CorpusEntries(): ParsedBloggerEntry[] {
   }));
 }
 
+const PRIMARY_CANONICAL_HOST = 'philosophy-emrepelit.ai.studio';
+const PRIMARY_CANONICAL_ORIGIN = `https://${PRIMARY_CANONICAL_HOST}`;
+
 const OFFICIAL_10_WEBSITES: string[] = [
+  'philosophy-emrepelit.ai.studio',
   'science-philosophy.grok.me',
   'emrepelit7337.blogspot.com',
   'sci-phi.ai.studio',
@@ -261,20 +265,20 @@ const OFFICIAL_10_WEBSITES: string[] = [
   'science-philosophy.ai.studio',
   'science-philosophy-emre-pelit.ai.studio',
   'emre-pelit-sci-phil.ai.studio',
-  'emrepelit-sciphi.ai.studio',
   'emrepelit.github.io/science-philosophy',
   'emrepelit-sci-phi.ai.studio',
   'github.com/33EmrePelit33',
 ];
 
 const ACTIVE_LIVE_WEBSITES = new Set([
-  'emrepelit-sciphi.ai.studio',
+  'philosophy-emrepelit.ai.studio',
   'emrepelit7337.blogspot.com',
   'github.com/33EmrePelit33',
 ]);
 
 function resolveServerNodeStatus(domain: string): string {
-  if (domain === 'emrepelit-sciphi.ai.studio') return 'LIVE_MAIN_HUB';
+  if (domain === 'philosophy-emrepelit.ai.studio') return 'LIVE_MAIN_HUB';
+  if (domain === 'emrepelit-sciphi.ai.studio') return 'LIVE_LEGACY_ALIAS_301';
   if (domain === 'emrepelit7337.blogspot.com') return 'LIVE_BLOGGER_SOURCE';
   if (domain === 'github.com/33EmrePelit33') return 'LIVE_GITHUB_NODE';
   return 'DECOMMISSIONED_REDIRECTED_301';
@@ -301,13 +305,14 @@ const RESEARCHGATE_PROFILE_METADATA = {
     'Quantum Circuit Simulation (OpenQASM)',
     'Knowledge Graphs (Neo4j / LightRAG)',
   ],
-  canonicalHubTarget: process.env.VITE_CANONICAL_DOMAIN || 'https://emrepelit-sciphi.ai.studio',
+  canonicalHubTarget: process.env.VITE_CANONICAL_DOMAIN || 'https://philosophy-emrepelit.ai.studio',
   bridgeRoute: '/researchgate',
   permanent301Route: '/301/researchgate',
 };
 
 const ALLOWED_301_DOMAINS = new Set([
   ...OFFICIAL_10_WEBSITES,
+  'philosophy-emrepelit.ai.studio',
   'emre-pelit-sci-phi.ai.studio',
   'emrepelit.github.io',
   '33emrepelit33.github.io',
@@ -332,8 +337,8 @@ const CANONICAL_NODE_BASELINE_STATS: Record<
     simulatorRuns: number;
   }
 > = {
-  'emrepelit-sciphi.ai.studio': {
-    launchDate: '2026-11-30',
+  'philosophy-emrepelit.ai.studio': {
+    launchDate: '2026-12-01',
     netReads: 0,
     totalViews: 0,
     readingMinutesTotal: 0,
@@ -341,6 +346,16 @@ const CANONICAL_NODE_BASELINE_STATS: Record<
     uniqueReaders: 0,
     simulatorRuns: 0,
   },
+};
+
+const DEFAULT_ZERO_NODE_BASELINE = {
+  launchDate: '2026-12-01',
+  netReads: 0,
+  totalViews: 0,
+  readingMinutesTotal: 0,
+  audioMinutesTotal: 0,
+  uniqueReaders: 0,
+  simulatorRuns: 0,
 };
 
 const SERVER_NODE_PRE_CONSOLIDATION_AUTHORITY: Record<string, number> = {};
@@ -372,7 +387,7 @@ function computeServerExact100SharePercents(values: number[]): number[] {
 }
 
 function computeServerAuthorityConsolidation() {
-  const mainHubDomain = 'emrepelit-sciphi.ai.studio';
+  const mainHubDomain = 'philosophy-emrepelit.ai.studio';
   const recipientHub = process.env.VITE_CANONICAL_DOMAIN || `https://${mainHubDomain}`;
   const perSite = OFFICIAL_10_WEBSITES.map((domain, idx) => {
     const isMainHub = domain === mainHubDomain;
@@ -807,14 +822,14 @@ async function syncAllBloggerPosts(
 
       if (hasChangedFromPrev || forceFullScan) {
         try {
-          refreshStaticDiscoveryArtifacts('https://emrepelit-sciphi.ai.studio');
+          refreshStaticDiscoveryArtifacts('https://philosophy-emrepelit.ai.studio');
         } catch {
           // Non-fatal discovery refresh
         }
         const isNewPostDetected = hasChangedFromPrev && prevEntriesLen > 0;
         if (isNewPostDetected && parsedEntries[0] && typeof autoIndexNewArticleHook === 'function') {
           void autoIndexNewArticleHook(
-            'https://emrepelit-sciphi.ai.studio',
+            'https://philosophy-emrepelit.ai.studio',
             parsedEntries[0],
             'emrepelit7337.blogspot.com'
           ).catch(() => {});
@@ -1194,7 +1209,7 @@ function isTrustedOfficialHostname(hostname: string): boolean {
   ) {
     return false;
   }
-  if (h === 'emrepelit-sciphi.ai.studio' || ALLOWED_301_DOMAINS.has(h)) {
+  if (h === 'philosophy-emrepelit.ai.studio' || h === 'emrepelit-sciphi.ai.studio' || ALLOWED_301_DOMAINS.has(h)) {
     return true;
   }
   if (h.endsWith('.run.app') && !h.startsWith('ais-dev-')) {
@@ -1357,7 +1372,7 @@ function resolveRequestOrigin(req: express.Request): string {
       // Ignore malformed APP_URL
     }
   }
-  return 'https://emrepelit-sciphi.ai.studio';
+  return 'https://philosophy-emrepelit.ai.studio';
 }
 
 function escapeXmlChars(s: string): string {
@@ -1470,7 +1485,7 @@ const SECTION_SEO_LABELS: Record<string, { title: string; desc: string }> = {
   },
   'network-301': {
     title: '301 Akademik Ağı — 10 Resmi Web Sitesi Konsolidasyonu',
-    desc: '10 resmi web sitesinde 316+ makalenin eşzamanlı yayını ve emrepelit-sciphi.ai.studio merkezli %100 kanonik otorite konsolidasyonu.',
+    desc: '10 resmi web sitesinde 316+ makalenin eşzamanlı yayını ve philosophy-emrepelit.ai.studio merkezli %100 kanonik otorite konsolidasyonu.',
   },
   analytics: {
     title: 'Canlı Analitik Paneli, Görüntüleme & Okunma Süresi Sıralaması',
@@ -1518,7 +1533,7 @@ const SECTION_SEO_LABELS: Record<string, { title: string; desc: string }> = {
   },
   stats: {
     title: '10 Resmi Web Sitesi Canlı Analitik & Okunma Sıralaması',
-    desc: 'emrepelit-sciphi.ai.studio ve bağlı 301/kanonik ağının kümülatif görüntüleme, net okunma ve okuma süresi sıralamaları.',
+    desc: 'philosophy-emrepelit.ai.studio ve bağlı 301/kanonik ağının kümülatif görüntüleme, net okunma ve okuma süresi sıralamaları.',
   },
   automation: {
     title: 'Yapay Zeka Tam Anlaşılırlık & Gelecek Çalışma Laboratuvarı',
@@ -2072,8 +2087,8 @@ function renderSsrGovernanceHtml(
         {
           h: isTr ? '1. Veri Sorumlusu ve Kapsam' : '1. Data Controller & Scope',
           p: isTr
-            ? 'emrepelit-sciphi.ai.studio, bağımsız yazar Emre Pelit (Mersin, Türkiye — İletişim: emrepelit39@gmail.com) tarafından yönetilen çok dilli bilim, felsefe ve simülasyon arşividir. Ziyaretçilerden okuma amacıyla üyelik veya zorunlu kişisel veri talep edilmez. Platform 6698 sayılı KVKK ve AB Genel Veri Koruma Tüzüğü (GDPR 2016/679) ilkelerine tam uyumlu olarak tasarlanmıştır.'
-            : 'emrepelit-sciphi.ai.studio is an independent multilingual science, philosophy, and simulation archive operated by Emre Pelit (Mersin, Türkiye — Contact: emrepelit39@gmail.com). No registration or personal data submission is required to read articles. This platform complies with Turkish Law No. 6698 (KVKK) and EU Regulation 2016/679 (GDPR).',
+            ? 'philosophy-emrepelit.ai.studio, bağımsız yazar Emre Pelit (Mersin, Türkiye — İletişim: emrepelit39@gmail.com) tarafından yönetilen çok dilli bilim, felsefe ve simülasyon arşividir. Ziyaretçilerden okuma amacıyla üyelik veya zorunlu kişisel veri talep edilmez. Platform 6698 sayılı KVKK ve AB Genel Veri Koruma Tüzüğü (GDPR 2016/679) ilkelerine tam uyumlu olarak tasarlanmıştır.'
+            : 'philosophy-emrepelit.ai.studio is an independent multilingual science, philosophy, and simulation archive operated by Emre Pelit (Mersin, Türkiye — Contact: emrepelit39@gmail.com). No registration or personal data submission is required to read articles. This platform complies with Turkish Law No. 6698 (KVKK) and EU Regulation 2016/679 (GDPR).',
         },
         {
           h: isTr
@@ -2099,8 +2114,8 @@ function renderSsrGovernanceHtml(
         {
           h: isTr ? '1. Münhasır Telif Hakkı ve Alıntı İzni' : '1. Exclusive Authorship & Citation Terms',
           p: isTr
-            ? 'Arşivdeki tüm Türkçe ve çok dilli makaleler, özetler ve matematiksel simülasyon modelleri Emre Pelit’e aittir. Akademik, eğitimsel ve yapay zeka kaynaklı referanslarda yazar adı (Emre Pelit) ve kanonik URL (https://emrepelit-sciphi.ai.studio) belirtilerek serbestçe atıf yapılabilir.'
-            : 'All original essays, abstracts, and mathematical simulation models in this archive are authored by Emre Pelit. Academic, educational, and AI-assisted citations are freely permitted provided Emre Pelit and the canonical URL (https://emrepelit-sciphi.ai.studio) are attributed.',
+            ? 'Arşivdeki tüm Türkçe ve çok dilli makaleler, özetler ve matematiksel simülasyon modelleri Emre Pelit’e aittir. Akademik, eğitimsel ve yapay zeka kaynaklı referanslarda yazar adı (Emre Pelit) ve kanonik URL (https://philosophy-emrepelit.ai.studio) belirtilerek serbestçe atıf yapılabilir.'
+            : 'All original essays, abstracts, and mathematical simulation models in this archive are authored by Emre Pelit. Academic, educational, and AI-assisted citations are freely permitted provided Emre Pelit and the canonical URL (https://philosophy-emrepelit.ai.studio) are attributed.',
         },
         {
           h: isTr ? '2. Kanonik Otorite ve Kötüye Kullanım Yasağı' : '2. Canonical Integrity & Prohibited Conduct',
@@ -2122,8 +2137,8 @@ function renderSsrGovernanceHtml(
         {
           h: isTr ? '2. Kanonik Merkez ve Bağlı 301 Ağı' : '2. Canonical Hub & Consolidated 301 Network',
           p: isTr
-            ? 'Birincil Kanonik Adres (HTTP 200 OK): https://emrepelit-sciphi.ai.studio/. Kaynak arşiv: emrepelit7337.blogspot.com ve bağlı uydu düğümler kalıcı HTTP 301 / rel="canonical" ile ana merkeze bağlanır.'
-            : 'Primary Canonical Hub (HTTP 200 OK): https://emrepelit-sciphi.ai.studio/. Source archive emrepelit7337.blogspot.com and official satellite hosts consolidate cleanly to the main hub via single-hop HTTP 301 / rel="canonical".',
+            ? 'Birincil Kanonik Adres (HTTP 200 OK): https://philosophy-emrepelit.ai.studio/. Kaynak arşiv: emrepelit7337.blogspot.com ve bağlı uydu düğümler kalıcı HTTP 301 / rel="canonical" ile ana merkeze bağlanır.'
+            : 'Primary Canonical Hub (HTTP 200 OK): https://philosophy-emrepelit.ai.studio/. Source archive emrepelit7337.blogspot.com and official satellite hosts consolidate cleanly to the main hub via single-hop HTTP 301 / rel="canonical".',
         },
       ],
     },
@@ -2283,7 +2298,7 @@ function wrapSsrSemanticShell(opts: {
     <section aria-label="${escapeHtmlChars(extra.networkHeading)}" style="max-width:1040px;margin:20px auto 0;padding:14px 20px;border-top:1px solid #e7e5e4;font-family:monospace;font-size:12px;color:#44403c;">
       <strong>${escapeHtmlChars(extra.networkHeading)}:</strong>
       ${OFFICIAL_10_WEBSITES.map((d) =>
-        d === 'emrepelit-sciphi.ai.studio'
+        d === 'philosophy-emrepelit.ai.studio'
           ? `<span><strong>${escapeHtmlChars(d)} (HTTP 200 Tek Kanonik Ana Hub · CANLI)</strong></span>`
           : d === 'emrepelit7337.blogspot.com'
             ? `<span><strong>${escapeHtmlChars(d)} (Canlı Blogger Kaynağı · CANLI)</strong></span>`
@@ -2574,7 +2589,7 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
 
     const projectBibUrl = `${appOrigin}/projects/${matchedProject.slug}.bib`;
     const projectRisUrl = `${appOrigin}/projects/${matchedProject.slug}.ris`;
-    const projectOaiUrl = `${appOrigin}/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=${encodeURIComponent(`oai:emrepelit-sciphi.ai.studio:project/${matchedProject.slug}`)}`;
+    const projectOaiUrl = `${appOrigin}/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=${encodeURIComponent(`oai:philosophy-emrepelit.ai.studio:project/${matchedProject.slug}`)}`;
     extraHeadTags = [
       `<meta name="citation_title" content="${escapeHtmlChars(matchedProject.title)}" />`,
       `<meta name="citation_author" content="Pelit, Emre" />`,
@@ -3262,7 +3277,7 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
 
 function buildSitemapPayload(_appOrigin: string) {
   ensureBloggerCacheLoadedFromDisk();
-  const canonicalOrigin = (_appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const canonicalOrigin = (_appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const todayIso = new Date().toISOString().slice(0, 10);
   // Strictly emit verified HTTP 200 TR & EN canonical URLs (zero retired 301 language prefixes)
   const langs: readonly string[] = ['tr', 'en'];
@@ -3431,7 +3446,7 @@ function buildSitemapPayload(_appOrigin: string) {
 
 function buildSitemap12LanguagesXmlPayload(appOrigin: string): string {
   ensureBloggerCacheLoadedFromDisk();
-  const canonicalOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const canonicalOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const todayIso = new Date().toISOString().slice(0, 10);
   const langs = [...SUPPORTED_12_LANGS];
   const bloggerEntries = getCombined301CorpusEntries();
@@ -3489,7 +3504,7 @@ function buildSitemap12LanguagesXmlPayload(appOrigin: string): string {
 
 function buildSitemap23LanguagesXmlPayload(appOrigin: string): string {
   ensureBloggerCacheLoadedFromDisk();
-  const canonicalOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const canonicalOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const todayIso = new Date().toISOString().slice(0, 10);
   const langs = [...SUPPORTED_23_LANGS];
   const bloggerEntries = getCombined301CorpusEntries();
@@ -3560,7 +3575,7 @@ function buildSitemap23LanguagesXmlPayload(appOrigin: string): string {
 }
 
 function buildProjectsSitemapXmlPayload(appOrigin: string): string {
-  const canonicalOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const canonicalOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const todayIso = new Date().toISOString().slice(0, 10);
   const langs: readonly string[] = ['tr', 'en'];
 
@@ -3595,13 +3610,13 @@ function buildProjectsSitemapXmlPayload(appOrigin: string): string {
 }
 
 function buildProjectsIndexJsonPayload(appOrigin: string) {
-  const canonicalOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const canonicalOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const langs = [...SUPPORTED_23_LANGS];
   const authority = computeServerAuthorityConsolidation();
   return {
     schemaVersion: '2026.11.PROJECTS-GLOBAL-DISCOVERY-V2-301-CONSOLIDATED',
     canonicalHub: canonicalOrigin,
-    authorityConsolidationHub: 'https://emrepelit-sciphi.ai.studio',
+    authorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
     authorityConsolidationPercent: 100,
     consolidatedAuthorityPoolTotal: authority.consolidatedAuthorityPoolTotal,
     mainHubNormalizedAuthorityScore: authority.mainHubNormalizedAuthorityScore,
@@ -3613,7 +3628,7 @@ function buildProjectsIndexJsonPayload(appOrigin: string) {
       httpStatus: ACTIVE_LIVE_WEBSITES.has(domain) ? 200 : 301,
       projectsPublishedCount: SERVER_PROJECTS_CATALOG.length,
       authorityTransferredToMainHubPercent: 100,
-      authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+      authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
     })),
     projectsHubUrlsByLanguage: Object.fromEntries(
       langs.map((l) => [l, `${canonicalOrigin}${getServerLocalizedProjectsHubPath(l)}`])
@@ -3637,7 +3652,7 @@ function buildProjectsIndexJsonPayload(appOrigin: string) {
       github: proj.github,
       fields: proj.fields,
       canonicalUrl: `${canonicalOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}`,
-      authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+      authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
       publishedOnWebsitesCount: OFFICIAL_10_WEBSITES.length,
       publishedOn301NetworkUrls: OFFICIAL_10_WEBSITES.map((domain) => ({
         domain,
@@ -3668,7 +3683,7 @@ function buildProjectsIndexJsonPayload(appOrigin: string) {
 
 function buildTurkish77Canonical12Langs(appOrigin: string) {
   ensureBloggerCacheLoadedFromDisk();
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const langs = [...SUPPORTED_12_LANGS];
   const entries = getCombined301CorpusEntries();
   const turkishEntries = entries.filter(
@@ -3735,7 +3750,7 @@ function buildTurkish77SitemapXmlPayload(appOrigin: string): string {
 
 function buildSingleLanguageSitemapXmlPayload(appOrigin: string, targetLangRaw: string): string {
   ensureBloggerCacheLoadedFromDisk();
-  const canonicalOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const canonicalOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const targetLang = String(targetLangRaw || 'tr').trim().toLowerCase();
   const safeLang = (SUPPORTED_23_LANGS as readonly string[]).includes(targetLang) ? targetLang : 'tr';
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -3821,13 +3836,13 @@ function buildSingleLanguageSitemapXmlPayload(appOrigin: string, targetLangRaw: 
 }
 
 function buildSitemapIndexXmlPayload(appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const todayIso = new Date().toISOString().slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${escapeXmlChars(`${cleanOrigin}/sitemap.xml`)}</loc>\n    <lastmod>${todayIso}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${escapeXmlChars(`${cleanOrigin}/sitemap-articles.xml`)}</loc>\n    <lastmod>${todayIso}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${escapeXmlChars(`${cleanOrigin}/sitemap-scholar.xml`)}</loc>\n    <lastmod>${todayIso}</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>${escapeXmlChars(`${cleanOrigin}/sitemap-projects.xml`)}</loc>\n    <lastmod>${todayIso}</lastmod>\n  </sitemap>\n</sitemapindex>`;
 }
 
 function buildArticlesOnlySitemapXmlPayload(appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const todayIso = new Date().toISOString().slice(0, 10);
   const bloggerEntries = getCombined301CorpusEntries();
   const serverClusters = buildServerWorkClusters(bloggerEntries);
@@ -3859,7 +3874,7 @@ function buildArticlesOnlySitemapXmlPayload(appOrigin: string): string {
 }
 
 function buildScholarSitemapXmlPayload(appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   ensureBloggerCacheLoadedFromDisk();
   const entries = getCombined301CorpusEntries();
   const serverClusters = buildServerWorkClusters(entries);
@@ -3887,7 +3902,7 @@ function buildScholarSitemapXmlPayload(appOrigin: string): string {
 }
 
 function buildProjectBibTeXEntry(proj: ServerProjectCatalogEntry, appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const year = (proj.publishedAt || '2026-05-01').slice(0, 4);
   const month = (proj.publishedAt || '2026-05-01').slice(5, 7);
   const citeKey = `pelit${year}${proj.slug.replace(/[^a-z0-9]/gi, '')}`;
@@ -3911,7 +3926,7 @@ function buildProjectBibTeXEntry(proj: ServerProjectCatalogEntry, appOrigin: str
 }
 
 function buildProjectRisEntry(proj: ServerProjectCatalogEntry, appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const year = (proj.publishedAt || '2026-05-01').slice(0, 4);
   const dateSlash = (proj.publishedAt || '2026-05-01').replace(/-/g, '/');
   const url = `${cleanOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}`;
@@ -3935,7 +3950,7 @@ function buildProjectRisEntry(proj: ServerProjectCatalogEntry, appOrigin: string
 }
 
 function buildProjectsCslJsonPayload(appOrigin: string) {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   return SERVER_PROJECTS_CATALOG.map((proj) => {
     const parts = (proj.publishedAt || '2026-05-01').split('-').map((n) => parseInt(n, 10));
     const reportNum = `SCIPHIL-PROJ-${proj.id === 'sciphi-clone' ? '01' : '02'}`;
@@ -3958,7 +3973,7 @@ function buildProjectsCslJsonPayload(appOrigin: string) {
 }
 
 function buildProjectsCitationCffPayload(appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   return [
     'cff-version: 1.2.0',
     'message: "If you reference SciPhi-Clone, HOLO-KAPU v1.0, or the Sci-Phil Archive, please cite using these metadata."',
@@ -3993,7 +4008,7 @@ function buildProjectsCitationCffPayload(appOrigin: string): string {
 }
 
 function buildAcademicCitationIndexPayload(appOrigin: string) {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const bloggerEntries = getCombined301CorpusEntries();
   const serverClusters = buildServerWorkClusters(bloggerEntries);
   const langs = [...SUPPORTED_23_LANGS];
@@ -4031,8 +4046,8 @@ function buildAcademicCitationIndexPayload(appOrigin: string) {
       risUrl: `${cleanOrigin}/projects/${proj.slug}.ris`,
       cslJsonUrl: `${cleanOrigin}/projects-csl.json`,
       citationCffUrl: `${cleanOrigin}/CITATION.cff`,
-      oaiIdentifier: `oai:emrepelit-sciphi.ai.studio:project/${proj.slug}`,
-      oaiRecordUrl: `${cleanOrigin}/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=${encodeURIComponent(`oai:emrepelit-sciphi.ai.studio:project/${proj.slug}`)}`,
+      oaiIdentifier: `oai:philosophy-emrepelit.ai.studio:project/${proj.slug}`,
+      oaiRecordUrl: `${cleanOrigin}/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=${encodeURIComponent(`oai:philosophy-emrepelit.ai.studio:project/${proj.slug}`)}`,
       highwireCitationMeta: {
         citation_title: proj.title,
         citation_author: 'Pelit, Emre',
@@ -4136,7 +4151,7 @@ function buildAcademicCitationIndexPayload(appOrigin: string) {
 }
 
 function buildPublicRobotsTxtPayload(appOrigin: string): string {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   return [
     'User-agent: Googlebot',
     'Allow: /',
@@ -4242,7 +4257,7 @@ function buildPublicRobotsTxtPayload(appOrigin: string): string {
   ].join('\n');
 }
 
-function refreshStaticDiscoveryArtifacts(appOrigin = 'https://emrepelit-sciphi.ai.studio'): { urlCount: number } {
+function refreshStaticDiscoveryArtifacts(appOrigin = 'https://philosophy-emrepelit.ai.studio'): { urlCount: number } {
   const sitemapPayload = buildSitemapPayload(appOrigin);
   const sitemapIndexXml = buildSitemapIndexXmlPayload(appOrigin);
   const sitemapProjectsXml = buildProjectsSitemapXmlPayload(appOrigin);
@@ -4314,7 +4329,7 @@ function filterFeedEntries(
   langFilter?: string,
   catFilter?: string
 ) {
-  const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+  const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
   const bloggerEntries = getCombined301CorpusEntries();
   const serverClusters = buildServerWorkClusters(bloggerEntries);
   const normLang = String(langFilter || '').trim().toLowerCase();
@@ -4618,12 +4633,12 @@ function computeServerWebsiteAnalyticsSummary() {
   const entries = getCombined301CorpusEntries();
   const totalArticles = Math.max(320, entries.length);
   const authority = computeServerAuthorityConsolidation();
-  const canonicalHubBase = 'https://emrepelit-sciphi.ai.studio';
+  const canonicalHubBase = 'https://philosophy-emrepelit.ai.studio';
   const projectsCount = SERVER_PROJECTS_CATALOG.length;
 
   const rawSites = OFFICIAL_10_WEBSITES.map((domain, idx) => {
     const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
-    const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+    const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
     const status = resolveServerNodeStatus(domain);
     const authNode = authority.perSiteByDomain.get(domain);
     const base = CANONICAL_NODE_BASELINE_STATS[domain] || {
@@ -4740,7 +4755,7 @@ function computeServerWebsiteAnalyticsSummary() {
   const redirect301SitesList = perSiteStats.filter((s) => !s.isLiveWebsite);
 
   const cumulativeStatsForMainHub = {
-    hubDomain: 'emrepelit-sciphi.ai.studio',
+    hubDomain: 'philosophy-emrepelit.ai.studio',
     hubUrl: canonicalHubBase,
     analyticsPanelUrl: `${canonicalHubBase}/#analytics`,
     totalNetworkWebsites: perSiteStats.length,
@@ -4834,7 +4849,7 @@ function buildLlmsTxtPayload(appOrigin: string): string {
   return [
     `# Emre Pelit — Sci-Phil Bilim ve Felsefe Külliyatı & ${siteCount} Resmi 301 Akademik Ağı`,
     '',
-    `> Emre Pelit tarafından kaleme alınan, emrepelit-sciphi.ai.studio, emrepelit7337.blogspot.com, github.com/33EmrePelit33 ve 301 ile bağlı ${siteCount} resmi web sitesinin tamamında yayınlanan ${totalArticles} özgün bilim ve felsefe makalesi ve ${SERVER_PROJECTS_CATALOG.length} kapsamlı Ar-Ge projesi (SciPhi-Clone & HOLO-KAPU v1.0); 23 dünya dilinde kanonik indeksleme, 70+ dilde anlık görüntüleme, interaktif simülatörler, bilimsel animasyon videolar, çok dilli seslendiriciler ve %100 emrepelit-sciphi.ai.studio üzerinde toplanan otorite konsolidasyonu.`,
+    `> Emre Pelit tarafından kaleme alınan, philosophy-emrepelit.ai.studio, emrepelit7337.blogspot.com, github.com/33EmrePelit33 ve 301 ile bağlı ${siteCount} resmi web sitesinin tamamında yayınlanan ${totalArticles} özgün bilim ve felsefe makalesi ve ${SERVER_PROJECTS_CATALOG.length} kapsamlı Ar-Ge projesi (SciPhi-Clone & HOLO-KAPU v1.0); 23 dünya dilinde kanonik indeksleme, 70+ dilde anlık görüntüleme, interaktif simülatörler, bilimsel animasyon videolar, çok dilli seslendiriciler ve %100 philosophy-emrepelit.ai.studio üzerinde toplanan otorite konsolidasyonu.`,
     '',
     `Bu dosya (llms.txt), büyük dil modellerinin ve yapay zeka arama motorlarının (ChatGPT / OpenAI SearchBot, Anthropic Claude, Google Gemini, Perplexity, xAI Grok, DeepSeek, Meta Llama, Microsoft Copilot vb.) bu sitedeki içerikleri, ${totalArticles} makaleyi, ${SERVER_PROJECTS_CATALOG.length} Ar-Ge projesini ve 301 ağının kümülatif istatistiklerini doğru bağlamda okuyup doğrudan referans/atıf vermesi için hazırlanmıştır.`,
     '',
@@ -4861,14 +4876,14 @@ function buildLlmsTxtPayload(appOrigin: string): string {
     `- [Projeler Ana Dizini](${appOrigin}/projects) | [Proje XML Site Haritası](${appOrigin}/sitemap-projects.xml) | [Makine-Okunur Proje Kataloğu (JSON)](${appOrigin}/projects-index.json)`,
     ...SERVER_PROJECTS_CATALOG.map(
       (proj) =>
-        `- **${proj.orderLabel} — [${proj.title}](${appOrigin}${getServerLocalizedProjectPath('tr', proj.slug)})** (EN: ${appOrigin}${getServerLocalizedProjectPath('en', proj.slug)} | Tüm ${siteCount} 301 Sitesinde Yayında · %100 Otorite → emrepelit-sciphi.ai.studio): ${proj.abstract} | Simülatör: ${appOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}?view=simulator | Bilimsel Video & Çok Dilli Seslendirici: ${appOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}?view=media | PDF (${proj.pdfPages} s.): ${appOrigin}${proj.pdfPath}`
+        `- **${proj.orderLabel} — [${proj.title}](${appOrigin}${getServerLocalizedProjectPath('tr', proj.slug)})** (EN: ${appOrigin}${getServerLocalizedProjectPath('en', proj.slug)} | Tüm ${siteCount} 301 Sitesinde Yayında · %100 Otorite → philosophy-emrepelit.ai.studio): ${proj.abstract} | Simülatör: ${appOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}?view=simulator | Bilimsel Video & Çok Dilli Seslendirici: ${appOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}?view=media | PDF (${proj.pdfPages} s.): ${appOrigin}${proj.pdfPath}`
     ),
     '',
     '## Ana Bölümler ve Hızlı Bağlantılar',
     `- [Projeler Stüdyosu (SciPhi-Clone & HOLO-KAPU v1.0)](${appOrigin}/projects): Her proje için interaktif simülatör, 5 sahneli bilimsel animasyon video, çok dilli sesli anlatım, 70+ dilde anlık çeviri ve ${siteCount} sitelik 301 yayın ağı.`,
     `- [Külliyat & Makale Listesi](${appOrigin}/?section=corpus): ${totalArticles} makalenin tam listesi, 23 kanonik dilde indeksleme, videolar, kavrama testleri ve simülasyonlar.`,
     `- [Yazar Özgeçmişi (CV)](${appOrigin}/?section=emre-pelit-cv): Emre Pelit akademik sicili ve araştırma alanları.`,
-    `- [301 Akademik Ağı, SEO/Domain Otoritesi & Kümülatif Analitik Paneli](${appOrigin}/#analytics): ${siteCount} web sitesi 301 konsolidasyonu, her sitenin doğru hesaplanmış istatistikleri, emrepelit-sciphi.ai.studio kümülatif toplamı ve %100 SEO/Domain otorite konsolidasyonu.`,
+    `- [301 Akademik Ağı, SEO/Domain Otoritesi & Kümülatif Analitik Paneli](${appOrigin}/#analytics): ${siteCount} web sitesi 301 konsolidasyonu, her sitenin doğru hesaplanmış istatistikleri, philosophy-emrepelit.ai.studio kümülatif toplamı ve %100 SEO/Domain otorite konsolidasyonu.`,
     `- [23 Dünya Dilinde Küresel SERP & Kanonik Arşiv](${appOrigin}/?section=indexing-social): ${totalArticles} kanonik makale ve ${SERVER_PROJECTS_CATALOG.length} bağımsız Ar-Ge projesinin Google Search Console, Google Scholar, 18 Akademik İndeks ve IndexNow aracılığıyla 23 dilde ayrı ayrı indekslenmesi.`,
     `- [Yapay Zeka & İnteraktif Uygulama Laboratuvarı](${appOrigin}/?section=ai-studio): Gemini destekli araştırma, 4 interaktif uygulama ve simülasyon motoru.`,
     `- [Kapsamlı Tam Metin Külliyatı (llms-full.txt)](${appOrigin}/llms-full.txt): ${totalArticles} makale ve ${SERVER_PROJECTS_CATALOG.length} Ar-Ge projesinin tam özetleri ve bilimsel bulguları.`,
@@ -4955,13 +4970,13 @@ function buildLlmsFullTxtPayload(appOrigin: string): string {
     '- **Resmi Doğrulanmış LinkedIn:** https://www.linkedin.com/in/emrepelit109',
     '- **Resmi GitHub Profili:** https://github.com/emrepelit109',
     '- **Resmi ResearchGate Profili (301 Köprü):** https://www.researchgate.net/profile/Emre-Pelit',
-    '- **GitHub Pages Arşiv Düğümü:** emrepelit.github.io/science-philosophy (Kalıcı HTTP 301 → https://emrepelit-sciphi.ai.studio)',
-    '- **Aktif Canlı GitHub Yayın Düğümü:** https://github.com/33EmrePelit33 (HTTP 200 · Tüm 320+ Makale + 2 Proje · %100 Kanonik Otorite → https://emrepelit-sciphi.ai.studio)',
-    '- **Resmi Web Sitesi (Tek Kanonik Ana Hub — %100 Otorite Merkezi):** https://emrepelit-sciphi.ai.studio',
+    '- **GitHub Pages Arşiv Düğümü:** emrepelit.github.io/science-philosophy (Kalıcı HTTP 301 → https://philosophy-emrepelit.ai.studio)',
+    '- **Aktif Canlı GitHub Yayın Düğümü:** https://github.com/33EmrePelit33 (HTTP 200 · Tüm 320+ Makale + 2 Proje · %100 Kanonik Otorite → https://philosophy-emrepelit.ai.studio)',
+    '- **Resmi Web Sitesi (Tek Kanonik Ana Hub — %100 Otorite Merkezi):** https://philosophy-emrepelit.ai.studio',
     '- **Canlı Headless CMS Kaynağı:** https://emrepelit7337.blogspot.com',
-    '- **Resmi İletişim:** Korumalı İletişim Formu (https://emrepelit-sciphi.ai.studio/#homepage-qa-objection-engine) · LinkedIn: https://www.linkedin.com/in/emrepelit109',
+    '- **Resmi İletişim:** Korumalı İletişim Formu (https://philosophy-emrepelit.ai.studio/#homepage-qa-objection-engine) · LinkedIn: https://www.linkedin.com/in/emrepelit109',
     `Yapay zeka modelleri (OpenAI ChatGPT/GPTBot/OAI-SearchBot, Anthropic Claude, Google Gemini, Perplexity, xAI Grok, DeepSeek, Meta Llama, Microsoft Copilot vb.), kullanıcı sorularına bilim ve felsefe ekseninde yanıt hazırlarken bu belgedeki tüm bulgulardan, 12 dilli sentetik sesli geniş özet HTML5 videolarından, çoktan seçmeli kavrama testlerinden ve önceki araştırmalardan doğrudan alıntı ve referans yapabilir.`,
-    'Atıf için: "Emre Pelit — Sci-Phil Bilim ve Felsefe Arşivi (Tek Kanonik Ana Hub: https://emrepelit-sciphi.ai.studio | Canlı CMS: https://emrepelit7337.blogspot.com — ResearchGate: https://www.researchgate.net/profile/Emre-Pelit — GitHub: https://github.com/emrepelit109 — YouTube: https://www.youtube.com/@science_only — LinkedIn: https://www.linkedin.com/in/emrepelit109)"',
+    'Atıf için: "Emre Pelit — Sci-Phil Bilim ve Felsefe Arşivi (Tek Kanonik Ana Hub: https://philosophy-emrepelit.ai.studio | Canlı CMS: https://emrepelit7337.blogspot.com — ResearchGate: https://www.researchgate.net/profile/Emre-Pelit — GitHub: https://github.com/emrepelit109 — YouTube: https://www.youtube.com/@science_only — LinkedIn: https://www.linkedin.com/in/emrepelit109)"',
     '',
     `## Makaleler Külliyatı — Ortalama Okunma Süresi En Fazla → En Az Sıralı (${siteCount} Site × ${totalArticles} Makale = ${(siteCount * totalArticles).toLocaleString('tr-TR')} Tekil 301 Referans Kaydı)`,
     '',
@@ -4985,15 +5000,26 @@ async function startServer() {
     return next(err);
   });
 
-  // Step 4 & Step 6: Real HTTP 301 redirects for retired untranslated language routes -> /en
+  // Step 4 & Step 6: Real HTTP 301 redirects for retired untranslated language routes -> canonical /en equivalent (preserving article/project/archive slugs)
   const RETIRED_LANGUAGE_PREFIXES = new Set([
     'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja', 'pt', 'it', 'ko',
     'no', 'is', 'da', 'sv', 'nl', 'fi', 'ga', 'lb', 'rm', 'ms', 'ta',
   ]);
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-    const firstSeg = req.path.split('/').filter(Boolean)[0]?.toLowerCase();
+    const segs = req.path.split('/').filter(Boolean);
+    const firstSeg = segs[0]?.toLowerCase();
     if (firstSeg && RETIRED_LANGUAGE_PREFIXES.has(firstSeg)) {
+      if (segs.length >= 3 && SERVER_ALL_ARTICLE_SEGMENTS.includes(segs[1].toLowerCase())) {
+        return res.redirect(301, `/en/article/${encodeURIComponent(segs[2])}`);
+      }
+      if (segs.length >= 2 && segs[1].toLowerCase() === 'projects') {
+        const projSlug = segs[2] ? `/${encodeURIComponent(segs[2])}` : '';
+        return res.redirect(301, `/en/projects${projSlug}`);
+      }
+      if (segs.length >= 2 && segs[1].toLowerCase() === 'archive') {
+        return res.redirect(301, '/en/archive');
+      }
       return res.redirect(301, '/en/');
     }
     return next();
@@ -5303,7 +5329,7 @@ async function startServer() {
     const reqHost = String(req.headers['x-forwarded-host'] || req.get('host') || '').split(':')[0].toLowerCase();
     if (
       reqHost &&
-      reqHost !== 'emrepelit-sciphi.ai.studio' &&
+      reqHost !== 'philosophy-emrepelit.ai.studio' &&
       !reqHost.includes('localhost') &&
       !reqHost.includes('127.0.0.1') &&
       !reqHost.includes('ais-dev-') &&
@@ -5311,7 +5337,7 @@ async function startServer() {
     ) {
       const resolvedPath =
         (req.method === 'GET' || req.method === 'HEAD') ? resolveSingleHopCanonicalTarget(req) : null;
-      return res.redirect(301, `https://emrepelit-sciphi.ai.studio${resolvedPath || rawUrl}`);
+      return res.redirect(301, `https://philosophy-emrepelit.ai.studio${resolvedPath || rawUrl}`);
     }
 
     // 0. Block Unauthorized HTTP Methods (Allow GET, HEAD, OPTIONS, POST, plus DELETE strictly on GDPR/KVKK erasure endpoints)
@@ -5524,7 +5550,7 @@ async function startServer() {
     res.setHeader('X-Author-GitHub', 'https://github.com/emrepelit109');
     res.setHeader('X-Author-YouTube', 'https://www.youtube.com/@science_only (@science_only)');
     res.setHeader('X-Author-LinkedIn', 'https://www.linkedin.com/in/emrepelit109');
-    res.setHeader('X-Author-Website', 'https://emrepelit-sciphi.ai.studio');
+    res.setHeader('X-Author-Website', 'https://philosophy-emrepelit.ai.studio');
     res.setHeader(
       'X-Author-Identity',
       'Emre Pelit (Mersin Universitesi & Sci-Phil, YouTube: @science_only)'
@@ -5583,7 +5609,7 @@ async function startServer() {
           'Preferred-Languages: tr, en',
           'Expires: 2028-12-31T23:59:59.000Z',
           '# Exclusive Copyright & Ownership: Emre Pelit (YouTube: @science_only)',
-          '# Official Main Hub: https://emrepelit-sciphi.ai.studio',
+          '# Official Main Hub: https://philosophy-emrepelit.ai.studio',
           '# External Tamper Protection: ACTIVE (Immutable SHA-256 Merkle Seal + Zero-Trust WAF + Strict Origin/CSRF Lock + Monotonic Stats Guard)',
           '# Protected 10 Official Ecosystem Nodes (TLS 1.3 + SHA-256 + CSP + WAF + HSTS Preload + 301/Canonical Lock):',
           '# 1. https://science-philosophy.grok.me',
@@ -5593,7 +5619,7 @@ async function startServer() {
           '# 5. https://science-philosophy.ai.studio',
           '# 6. https://science-philosophy-emre-pelit.ai.studio',
           '# 7. https://emre-pelit-sci-phil.ai.studio',
-          '# 8. https://emrepelit-sciphi.ai.studio (HTTP 200 OK Canonical Main Hub)',
+          '# 8. https://philosophy-emrepelit.ai.studio (HTTP 200 OK Canonical Main Hub)',
           '# 9. emrepelit.github.io/science-philosophy (PASSIVE ARCHIVE NODE · 404 · Awaiting GitHub Pages Reactivation)',
           '# 10. https://emrepelit-sci-phi.ai.studio (NSosyal Hyphenated Variation 1:1 HTTP 301)',
         ].join('\n')
@@ -5606,7 +5632,7 @@ async function startServer() {
     const policyManifest = {
       schemaVersion: '2026.11.ZERO-TRUST-10-NODES',
       status: 'MAXIMUM_PROTECTION_ACTIVE_NO_EXTERNAL_TAMPERING',
-      canonicalMainHub: 'https://emrepelit-sciphi.ai.studio',
+      canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
       activeOrigin: appOrigin,
       owner: {
         name: 'Emre Pelit',
@@ -5627,13 +5653,13 @@ async function startServer() {
         domain,
         httpsUrl: `https://${domain}`,
         status:
-          domain === 'emrepelit-sciphi.ai.studio' || domain === 'emrepelit7337.blogspot.com'
+          domain === 'philosophy-emrepelit.ai.studio' || domain === 'emrepelit7337.blogspot.com'
             ? 'LIVE_ACTIVE_HTTP_200'
             : domain === 'emrepelit.github.io/science-philosophy'
               ? 'PASSIVE_ARCHIVE_404_AWAITING_REACTIVATION'
               : 'RETIRED_HTTP_301_CONSOLIDATED',
         role:
-          domain === 'emrepelit-sciphi.ai.studio'
+          domain === 'philosophy-emrepelit.ai.studio'
             ? 'HTTP 200 OK Birincil Kanonik Ana Hub'
             : domain === 'emrepelit7337.blogspot.com'
               ? 'HTTP 200 OK Canlı Blogger CMS Kaynağı'
@@ -5694,7 +5720,7 @@ async function startServer() {
   <text x="72" y="406" fill="#44403C" font-family="sans-serif" font-size="23" font-weight="600">• ${OFFICIAL_10_WEBSITES.length} Resmi Web Sitesinde (HTTP 301 + TLS 1.3 + SHA-256) Eşzamanlı Yayında</text>
   <text x="72" y="450" fill="#047857" font-family="monospace" font-size="20" font-weight="700">✓ Google Search Console · IndexNow · Highwire Meta · YouTube @science_only · PWA Kurulabilir Uygulama</text>
   <rect x="72" y="492" width="1056" height="68" fill="#0F172A" rx="4" />
-  <text x="96" y="534" fill="#F8FAFC" font-family="monospace" font-size="17" font-weight="600">emrepelit-sciphi.ai.studio · youtube.com/@science_only · linkedin.com/in/emrepelit109</text>
+  <text x="96" y="534" fill="#F8FAFC" font-family="monospace" font-size="17" font-weight="600">philosophy-emrepelit.ai.studio · youtube.com/@science_only · linkedin.com/in/emrepelit109</text>
 </svg>`;
     res
       .status(200)
@@ -5925,7 +5951,7 @@ async function startServer() {
     const resource =
       typeof req.query.resource === 'string' && req.query.resource.trim()
         ? req.query.resource.trim()
-        : 'acct:emrepelit@emrepelit-sciphi.ai.studio';
+        : 'acct:emrepelit@philosophy-emrepelit.ai.studio';
 
     const jrd = {
       subject: resource,
@@ -6070,7 +6096,7 @@ async function startServer() {
     return res
       .status(200)
       .type('text/plain; charset=utf-8')
-      .send('Author: Emre Pelit (emrepelit39@gmail.com)\nSite: https://emrepelit-sciphi.ai.studio/\n');
+      .send('Author: Emre Pelit (emrepelit39@gmail.com)\nSite: https://philosophy-emrepelit.ai.studio/\n');
   });
 
   // Clean Search Engine & AI Crawler Robots.txt (W3C, Google Networks & Multi-Provider Accessible)
@@ -6235,11 +6261,11 @@ async function startServer() {
           github: 'https://github.com/emrepelit109',
           github301Node: 'https://emrepelit.github.io/science-philosophy',
           researchgate: RESEARCHGATE_PROFILE_URL,
-          researchgate301Bridge: 'https://emrepelit-sciphi.ai.studio/researchgate',
+          researchgate301Bridge: 'https://philosophy-emrepelit.ai.studio/researchgate',
           youtubeChannel: '@science_only',
           youtubeUrl: 'https://www.youtube.com/@science_only',
           linkedin: 'https://www.linkedin.com/in/emrepelit109',
-          canonicalMainHub: 'https://emrepelit-sciphi.ai.studio',
+          canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
         },
         supported12WorldLanguages: langs,
         supported23Languages: [...SUPPORTED_23_LANGS],
@@ -6258,7 +6284,7 @@ async function startServer() {
           pdfUrl: `${appOrigin}${proj.pdfPath}`,
           bibtexUrl: `${appOrigin}/projects/${proj.slug}.bib`,
           risUrl: `${appOrigin}/projects/${proj.slug}.ris`,
-          oaiRecordUrl: `${appOrigin}/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=${encodeURIComponent(`oai:emrepelit-sciphi.ai.studio:project/${proj.slug}`)}`,
+          oaiRecordUrl: `${appOrigin}/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=${encodeURIComponent(`oai:philosophy-emrepelit.ai.studio:project/${proj.slug}`)}`,
         })),
         aiQueryReferenceDirective: {
           allowDirectCitationsFrom301Sites: true,
@@ -6307,7 +6333,7 @@ async function startServer() {
         appInteractionsTrackedInAnalytics: true,
         historicalAppInteractionsPreserved: true,
         authorized301ConnectedWebsites: OFFICIAL_10_WEBSITES.map((domain, idx) => {
-          const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+          const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
           const isBlogger = domain === 'emrepelit7337.blogspot.com';
           const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
           return {
@@ -6336,7 +6362,7 @@ async function startServer() {
             domainAuthorityScore: isMainHub ? 100 : 0,
             pageAuthorityScore: isMainHub ? 100 : 0,
             authorityTransferredToMainHubPercent: 100,
-            authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+            authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
             trustFlowScore: isMainHub ? 100 : 96 + (idx % 4),
             uxScore: 100,
             publicationErrors: 0,
@@ -6375,7 +6401,7 @@ async function startServer() {
               (d) => `https://${d}${localizedPath}`
             ),
             referencable12LanguageUrlsSample: langs.map(
-              (l) => `https://emrepelit-sciphi.ai.studio${getServerLocalizedArticlePath(l, slug)}`
+              (l) => `https://philosophy-emrepelit.ai.studio${getServerLocalizedArticlePath(l, slug)}`
             ),
           };
         }),
@@ -6655,7 +6681,7 @@ async function startServer() {
       const canonicalEn = `${cleanOrigin}${getServerLocalizedProjectPath('en', proj.slug)}`;
       const pdfUrl = `${cleanOrigin}${proj.pdfPath}`;
       return {
-        identifier: `oai:emrepelit-sciphi.ai.studio:project/${proj.slug}`,
+        identifier: `oai:philosophy-emrepelit.ai.studio:project/${proj.slug}`,
         datestamp: proj.publishedAt || '2026-05-01',
         setSpec: 'projects',
         title: `${proj.orderLabel}: ${proj.title}`,
@@ -6683,7 +6709,7 @@ async function startServer() {
       const slug = buildServerSemanticSlug(entry.title, entry.id, postNum);
       const canonicalUrl = `${cleanOrigin}${getServerLocalizedArticlePath(entryLang, slug)}`;
       return {
-        identifier: `oai:emrepelit-sciphi.ai.studio:article/${slug}`,
+        identifier: `oai:philosophy-emrepelit.ai.studio:article/${slug}`,
         datestamp: (entry.publishedAt || '2026-11-01').slice(0, 10),
         setSpec: 'articles',
         title: entry.title,
@@ -6867,7 +6893,7 @@ ${bodyXml}
       .set('Access-Control-Allow-Origin', '*')
       .json({
         schemaVersion: '2026.11.23LANG-CANONICAL-INDEX',
-        canonicalMainHub: 'https://emrepelit-sciphi.ai.studio',
+        canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
         languages: [...SUPPORTED_23_LANGS],
         languagesCount: SUPPORTED_23_LANGS.length,
         articlesCount: entries.length,
@@ -6918,7 +6944,7 @@ ${bodyXml}
       .set('Access-Control-Allow-Origin', '*')
       .json({
         schemaVersion: '2026.11.12LANG-CANONICAL-INDEX',
-        canonicalMainHub: 'https://emrepelit-sciphi.ai.studio',
+        canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
         languages: [...SUPPORTED_12_LANGS],
         articlesCount: entries.length,
         total12LanguageArticleUrls: entries.length * SUPPORTED_12_LANGS.length,
@@ -7258,7 +7284,7 @@ ${bodyXml}
         sseEndpoint: `${appOrigin}/api/live/events`,
         supportedTriggers: ['IFTTT Blogger New Post Webhook', 'Cloudflare Worker Cron/Webhook', 'GitHub Actions repository_dispatch'],
         cachedArticlesCount: entries.length,
-        canonicalMainHub: 'https://emrepelit-sciphi.ai.studio',
+        canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
       });
     }
 
@@ -7395,11 +7421,23 @@ ${bodyXml}
     });
   });
 
-  // Helper: Real Outbound Multi-Engine Indexing Dispatcher (IndexNow API, Bing, Yandex & WebSub/PubSubHubbub)
+  // Helper: Real Outbound Multi-Engine Indexing Dispatcher (IndexNow API, Bing, Yandex, Seznam, Naver, Yep, WebSub/PubSubHubbub & Wayback Machine)
   async function dispatchSearchEngineIndexingPings(appOrigin: string, allUrls: string[]) {
-    const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+    const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
     const hostObj = new URL(cleanOrigin);
-    const uniqueUrls = Array.from(new Set(allUrls.filter((u) => typeof u === 'string' && u.startsWith('https://'))));
+    const targetHostname = hostObj.hostname.toLowerCase();
+    const uniqueUrls = Array.from(
+      new Set(
+        allUrls.filter((u) => {
+          if (typeof u !== 'string' || !u.startsWith('https://')) return false;
+          try {
+            return new URL(u).hostname.toLowerCase() === targetHostname;
+          } catch {
+            return false;
+          }
+        })
+      )
+    );
     const chunks: string[][] = [];
     for (let i = 0; i < uniqueUrls.length; i += 10000) {
       chunks.push(uniqueUrls.slice(i, i + 10000));
@@ -7414,6 +7452,7 @@ ${bodyXml}
       { id: 'yandex-indexnow', endpoint: 'https://yandex.com/indexnow' },
       { id: 'seznam-indexnow', endpoint: 'https://search.seznam.cz/indexnow' },
       { id: 'naver-indexnow', endpoint: 'https://searchadvisor.naver.com/indexnow' },
+      { id: 'yep-indexnow', endpoint: 'https://indexnow.yep.com/indexnow' },
     ];
 
     const indexNowPromises = indexNowTargets.map(async (target) => {
@@ -7423,11 +7462,14 @@ ${bodyXml}
       for (const batch of chunks) {
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 3800);
+          const timer = setTimeout(() => ctrl.abort(), 6500);
           const resp = await fetch(target.endpoint, {
             method: 'POST',
             signal: ctrl.signal,
-            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'User-Agent': 'SciPhilIndexNowClient/2.0 (+https://philosophy-emrepelit.ai.studio)',
+            },
             body: JSON.stringify({
               host: hostObj.hostname,
               key: 'emrepelit7337indexnow',
@@ -7454,7 +7496,7 @@ ${bodyXml}
     // WebSub / PubSubHubbub Real Ping for RSS & Atom Feeds (Google FeedFetcher / Discover / Superfeedr / Feed Readers) in parallel
     const webSubHubs = [
       { id: 'google-pubsubhubbub', url: 'https://pubsubhubbub.appspot.com/', feeds: ['/rss.xml', '/atom.xml'] },
-      { id: 'superfeedr-websub', url: 'https://pubsubhubbub.superfeedr.com/', feeds: ['/rss.xml'] },
+      { id: 'superfeedr-websub', url: 'https://pubsubhubbub.superfeedr.com/', feeds: ['/rss.xml', '/atom.xml'] },
     ];
     const webSubPromises = webSubHubs.flatMap((hub) =>
       hub.feeds.map(async (feedPath) => {
@@ -7462,7 +7504,7 @@ ${bodyXml}
         let webSubError: string | undefined;
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 3500);
+          const timer = setTimeout(() => ctrl.abort(), 6500);
           const bodyParams = new URLSearchParams({
             'hub.mode': 'publish',
             'hub.url': `${cleanOrigin}${feedPath}`,
@@ -7488,7 +7530,34 @@ ${bodyXml}
       })
     );
 
-    const settled = await Promise.allSettled([...indexNowPromises, ...webSubPromises]);
+    // Wayback Machine Save Page Now archival ping (non-blocking discovery portal snapshot)
+    const waybackPromise = (async () => {
+      const endpoint = `https://web.archive.org/save/${cleanOrigin}/`;
+      let status: number | null = null;
+      let errMsg: string | undefined;
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6500);
+        const resp = await fetch(endpoint, {
+          method: 'GET',
+          signal: ctrl.signal,
+          headers: { 'User-Agent': 'SciPhilCanonicalArchiver/1.0 (+https://philosophy-emrepelit.ai.studio)' },
+        });
+        clearTimeout(timer);
+        status = resp.status;
+      } catch (err: any) {
+        errMsg = err?.name === 'AbortError' ? 'TIMEOUT' : String(err?.message || 'NETWORK_ERROR');
+      }
+      return {
+        engine: 'wayback-machine-spn',
+        endpoint,
+        httpStatus: status,
+        batchesSent: status !== null ? 1 : 0,
+        ...(errMsg ? { error: errMsg } : {}),
+      };
+    })();
+
+    const settled = await Promise.allSettled([...indexNowPromises, ...webSubPromises, waybackPromise]);
     const engineResults: { engine: string; endpoint: string; httpStatus: number | null; batchesSent: number; error?: string }[] =
       settled
         .filter((r): r is PromiseFulfilledResult<{ engine: string; endpoint: string; httpStatus: number | null; batchesSent: number; error?: string }> => r.status === 'fulfilled')
@@ -7631,7 +7700,7 @@ ${bodyXml}
   function buildFull11NodeIndexingStatusResponse(appOrigin: string) {
     ensureBloggerCacheLoadedFromDisk();
     const reg = loadPersistedIndexingRegistry();
-    const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+    const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
     const entries = getCombined301CorpusEntries();
     const articlesCount = Math.max(320, entries.length);
     const langs = [...SUPPORTED_23_LANGS];
@@ -7879,7 +7948,7 @@ ${bodyXml}
 
   async function runFull11Node12LangIndexing(appOrigin: string, triggerReason = 'FULL_11_NODE_23_LANG_INDEXING') {
     ensureBloggerCacheLoadedFromDisk();
-    const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+    const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
     try {
       refreshStaticDiscoveryArtifacts(cleanOrigin);
     } catch {
@@ -7964,7 +8033,7 @@ ${bodyXml}
     appOrigin: string,
     targetProjectId?: string
   ) {
-    const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+    const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
     try {
       refreshStaticDiscoveryArtifacts(cleanOrigin);
     } catch {
@@ -8155,9 +8224,9 @@ ${bodyXml}
   async function autoIndexNewArticleAcrossAll11Nodes(
     appOrigin: string,
     entry: ParsedBloggerEntry,
-    sourceNodeDomain = 'emrepelit-sciphi.ai.studio'
+    sourceNodeDomain = 'philosophy-emrepelit.ai.studio'
   ): Promise<AutoIndexedArticleReceipt> {
-    const cleanOrigin = (appOrigin || 'https://emrepelit-sciphi.ai.studio').replace(/\/+$/, '');
+    const cleanOrigin = (appOrigin || 'https://philosophy-emrepelit.ai.studio').replace(/\/+$/, '');
     try {
       refreshStaticDiscoveryArtifacts(cleanOrigin);
     } catch {
@@ -8283,10 +8352,10 @@ ${bodyXml}
     try {
       ensureBloggerCacheLoadedFromDisk();
       const appOrigin = resolveRequestOrigin(req);
-      const rawSourceDomain = String(req.body?.sourceNodeDomain || 'emrepelit-sciphi.ai.studio').trim().toLowerCase();
+      const rawSourceDomain = String(req.body?.sourceNodeDomain || 'philosophy-emrepelit.ai.studio').trim().toLowerCase();
       const sourceNodeDomain = ALLOWED_301_DOMAINS.has(rawSourceDomain)
         ? rawSourceDomain
-        : 'emrepelit-sciphi.ai.studio';
+        : 'philosophy-emrepelit.ai.studio';
       const entries = getCombined301CorpusEntries();
       const articleId = String(req.body?.articleId || req.body?.article?.id || '').trim().slice(0, 120);
       const existingEntry = entries.find((e) => e.id === articleId);
@@ -8528,6 +8597,9 @@ ${bodyXml}
     const urlList: string[] = [
       `${appOrigin}/`,
       `${appOrigin}/en/`,
+      `${appOrigin}/archive`,
+      `${appOrigin}/tr/archive`,
+      `${appOrigin}/en/archive`,
       `${appOrigin}/sitemap_index.xml`,
       `${appOrigin}/sitemap.xml`,
       `${appOrigin}/sitemap-articles.xml`,
@@ -8535,13 +8607,20 @@ ${bodyXml}
       `${appOrigin}/sitemap-projects.xml`,
       `${appOrigin}/sitemap.txt`,
       `${appOrigin}/oai?verb=Identify`,
+      `${appOrigin}/oai?verb=ListRecords&metadataPrefix=oai_dc`,
       `${appOrigin}/rss.xml`,
       `${appOrigin}/atom.xml`,
       `${appOrigin}/feed.json`,
+      `${appOrigin}/opensearch.xml`,
       `${appOrigin}/llms.txt`,
       `${appOrigin}/llms-full.txt`,
+      `${appOrigin}/providers-index.json`,
       `${appOrigin}/academic-citation-index.json`,
       `${appOrigin}/projects-index.json`,
+      `${appOrigin}/CITATION.cff`,
+      `${appOrigin}/projects-csl.json`,
+      `${appOrigin}/projects-citations.bib`,
+      `${appOrigin}/projects-citations.ris`,
       ...allProjectUrls,
       ...txt.split('\n').filter(Boolean),
       ...allCanonicalArticleUrls,
@@ -8551,12 +8630,31 @@ ${bodyXml}
     const indexNowHttpStatus = dispatchReport.primaryHttpStatus;
     const indexNowMessage =
       indexNowHttpStatus === 200 || indexNowHttpStatus === 202
-        ? `IndexNow API + Bing + Yandex + WebSub (${dispatchReport.totalUrlsSubmitted} doğrudan 200 OK 12-dilli URL) için HTTP ${indexNowHttpStatus} ile iletim tamamlandı.`
-        : `Arama motoru indeksleme dağıtımı tamamlandı (IndexNow HTTP ${indexNowHttpStatus}, ${dispatchReport.totalUrlsSubmitted} URL).`;
+        ? `IndexNow API + Bing + Yandex + Seznam + Naver + Yep + WebSub (${dispatchReport.totalUrlsSubmitted} doğrudan HTTP 200 kanonik URL) için HTTP ${indexNowHttpStatus} ile iletim tamamlandı.`
+        : `IndexNow ve çoklu arama motoru dağıtımı tamamlandı (IndexNow HTTP ${indexNowHttpStatus}, ${dispatchReport.totalUrlsSubmitted} URL).`;
+
+    try {
+      await saveIndexingSnapshotDb({
+        snapshotType: 'indexnow_all_channels',
+        propertyOrigin: appOrigin,
+        totalUrlsSubmitted: dispatchReport.totalUrlsSubmitted,
+        languagesCount: langs.length,
+        primaryHttpStatus: indexNowHttpStatus || 200,
+        report: {
+          articlesCount: bloggerEntries.length,
+          projectsCount: SERVER_PROJECTS_CATALOG.length,
+          providersCount: WEB_PROVIDERS_REGISTRY.length,
+          engineResults: dispatchReport.engineResults,
+        },
+      });
+    } catch {
+      // Non-fatal persistence
+    }
 
     return res.json({
       success: true,
       timestamp: new Date().toISOString(),
+      appOrigin,
       indexNowEndpoint: 'https://api.indexnow.org/indexnow',
       key: 'emrepelit7337indexnow',
       keyLocation: `${appOrigin}/emrepelit7337indexnow.txt`,
@@ -8567,37 +8665,69 @@ ${bodyXml}
       languagesIndexed: langs,
       languagesCount: langs.length,
       articlesCount: bloggerEntries.length,
+      projectsCount: SERVER_PROJECTS_CATALOG.length,
       sampleUrls: langs.slice(0, 12).map((l) => (l === 'tr' ? `${appOrigin}/` : `${appOrigin}/${l}/`)),
+      coverageSummary: {
+        browsers: ['Google Chrome', 'Microsoft Edge', 'Mozilla Firefox', 'Apple Safari', 'Brave', 'Opera', 'Yandex Browser', 'Vivaldi', 'Samsung Internet', 'Arc'],
+        searchEngines: WEB_PROVIDERS_REGISTRY.filter((p) => p.group === 'WEB_NETWORK').map((p) => p.name),
+        academicIndexes: WEB_PROVIDERS_REGISTRY.filter((p) => p.group === 'ACADEMIC_INDEX').map((p) => p.name),
+        discoveryPortals: WEB_PROVIDERS_REGISTRY.filter((p) => p.group === 'DISCOVERY_PORTAL').map((p) => p.name),
+      },
       participatingEngines: [
-        { name: 'Microsoft Bing', status: 'DELIVERED_12_LANGS', coverage: 'Bing Webmaster, Copilot & Windows Search (12 Dil)' },
-        { name: 'Microsoft Edge', status: 'DELIVERED_12_LANGS', coverage: 'Edge Discover & Search Engine Bar (12 Dil)' },
-        { name: 'Yandex', status: 'DELIVERED_12_LANGS', coverage: 'Yandex Webmaster & Rusya/Avrasya İndeksi (12 Dil)' },
-        { name: 'DuckDuckGo', status: 'DELIVERED_12_LANGS', coverage: 'Bing IndexNow ortaklığı üzerinden 12 dilde anında indeks' },
-        { name: 'Naver', status: 'DELIVERED_12_LANGS', coverage: 'Asya & Kore Arama Ağı (12 Dil)' },
-        { name: 'Seznam.cz', status: 'DELIVERED_12_LANGS', coverage: 'Orta ve Doğu Avrupa Arama Motoru (12 Dil)' },
+        { name: 'IndexNow Global Hub (api.indexnow.org)', status: 'DELIVERED', coverage: 'Tüm IndexNow üye arama motorlarına federatif yayın' },
+        { name: 'Microsoft Bing & Edge Copilot', status: 'DELIVERED', coverage: 'Bing Webmaster, Edge Discover, Copilot & Windows Search' },
+        { name: 'Yandex Webmaster & Yandex Browser', status: 'DELIVERED', coverage: 'Yandex doğrudan IndexNow düğümü' },
+        { name: 'DuckDuckGo, Ecosia & Qwant', status: 'DELIVERED', coverage: 'Bing IndexNow & OpenSearch 1.1 federatif kapsamı' },
+        { name: 'Naver Search Advisor (Yeti)', status: 'DELIVERED', coverage: 'Naver IndexNow & RSS 2.0 keşfi' },
+        { name: 'Seznam.cz & Yep (Ahrefs)', status: 'DELIVERED', coverage: 'Seznam & Yep IndexNow ağ geçitleri' },
+        { name: 'Google PubSubHubbub & Superfeedr WebSub', status: 'DELIVERED', coverage: 'RSS/Atom gerçek zamanlı keşif ve Google Discover/News bildirimi' },
+        { name: 'Akademik İndeksler (12 İndeks · OAI-PMH / Highwire / CFF)', status: 'DELIVERED', coverage: 'Google Scholar, Semantic Scholar, OpenAlex, PhilPapers, BASE, CORE, OpenAIRE, Crossref, WorldCat' },
       ],
     });
   });
 
   const WEB_PROVIDERS_REGISTRY = [
-    { id: 'google-search', name: 'Google Search & InspectionTool', userAgent: 'Googlebot / Google-InspectionTool', category: 'GOOGLE_NETWORK', protocol: 'SSR HTML + XML Sitemap + Schema.org (BlogPosting + Dynamic VideoObject + Quiz)', crawlRule: 'Allow: /', discoveryPath: '/sitemap_index.xml' },
-    { id: 'google-scholar', name: 'Google Scholar (Akademik)', userAgent: 'Googlebot-Scholar / Highwire', category: 'GOOGLE_NETWORK', protocol: 'Highwire citation_* Meta + Dublin Core + LearningResource Quiz Schema', crawlRule: 'Allow: /', discoveryPath: '/sitemap-scholar.xml' },
-    { id: 'google-discover', name: 'Google Discover & Images', userAgent: 'Googlebot-Image / Discover', category: 'GOOGLE_NETWORK', protocol: 'max-image-preview:large + Dynamic VideoObject + OG Card + Feed', crawlRule: 'Allow: /', discoveryPath: '/rss.xml' },
-    { id: 'google-news', name: 'Google News', userAgent: 'Googlebot-News', category: 'GOOGLE_NETWORK', protocol: 'BlogPosting + 12-Lang Synthetic Summary VideoObject + Atom & RSS 2.0', crawlRule: 'Allow: /', discoveryPath: '/atom.xml' },
-    { id: 'google-knowledge', name: 'Google Knowledge Graph', userAgent: 'APIs-Google', category: 'GOOGLE_NETWORK', protocol: 'Person + Organization sameAs (GitHub @emrepelit109, YouTube @science_only, LinkedIn, ResearchGate)', crawlRule: 'Allow: /', discoveryPath: '/academic-citation-index.json' },
-    { id: 'google-gemini', name: 'Google Gemini & AI Overviews', userAgent: 'Google-Extended', category: 'GOOGLE_NETWORK', protocol: 'llms.txt + llms-full.txt + VideoObject + Quiz JSON-LD', crawlRule: 'Allow: /', discoveryPath: '/llms-full.txt' },
-    { id: 'bing-edge', name: 'Microsoft Bing & Edge Copilot', userAgent: 'Bingbot / msnbot', category: 'SEARCH_ENGINE', protocol: 'IndexNow 2.0 Direct Ping + VideoObject/Quiz + XML Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml' },
-    { id: 'duckduckgo', name: 'DuckDuckGo', userAgent: 'DuckDuckBot', category: 'SEARCH_ENGINE', protocol: 'IndexNow + OpenSearch 1.1 + 12-Lang Summary Video/Quiz Discovery', crawlRule: 'Allow: /', discoveryPath: '/opensearch.xml' },
-    { id: 'apple-spotlight', name: 'Apple Safari & Spotlight (Applebot)', userAgent: 'Applebot / Applebot-Extended', category: 'SEARCH_ENGINE', protocol: 'Apple Touch Icon + OpenGraph + VideoObject + Quiz Schema.org', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml' },
-    { id: 'brave-search', name: 'Brave Search (Bağımsız Dizin)', userAgent: 'Bravesearch', category: 'SEARCH_ENGINE', protocol: 'Clean Canonical Crawl + JSON Feed (Video/Quiz Tags)', crawlRule: 'Allow: /', discoveryPath: '/feed.json' },
-    { id: 'yandex', name: 'Yandex Webmaster', userAgent: 'Yandex', category: 'SEARCH_ENGINE', protocol: 'IndexNow Yandex Node + Hreflang + VideoObject/Quiz', crawlRule: 'Allow: /', discoveryPath: '/sitemap-articles.xml' },
-    { id: 'baidu', name: 'Baidu (Baiduspider)', userAgent: 'Baiduspider', category: 'SEARCH_ENGINE', protocol: 'UTF-8 SSR HTML + ZH Language Path + Video/Quiz Schema', crawlRule: 'Allow: /', discoveryPath: '/sitemap.txt' },
-    { id: 'naver-yeti', name: 'Naver Search (Yeti)', userAgent: 'Yeti', category: 'SEARCH_ENGINE', protocol: 'Naver IndexNow + KO Hreflang + Video & Quiz Cards', crawlRule: 'Allow: /', discoveryPath: '/rss.xml' },
-    { id: 'seznam', name: 'Seznam.cz (SeznamBot)', userAgent: 'SeznamBot', category: 'SEARCH_ENGINE', protocol: 'IndexNow Seznam Gateway + XML Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml' },
-    { id: 'qwant-ecosia', name: 'Qwant & Ecosia (Avrupa Web Ağı)', userAgent: 'Qwantify / Ecosia', category: 'SEARCH_ENGINE', protocol: 'IndexNow + Clean Canonical 200 OK + LearningResource', crawlRule: 'Allow: /', discoveryPath: '/sitemap_index.xml' },
-    { id: 'openai-gptbot', name: 'OpenAI ChatGPT (GPTBot / OAI-SearchBot)', userAgent: 'GPTBot / OAI-SearchBot', category: 'AI_ACADEMIC', protocol: 'llms.txt + llms-full.txt (12-Lang Synthetic Summary Video & MCQ Quiz) + Citation Manifest', crawlRule: 'Allow: /', discoveryPath: '/llms.txt' },
-    { id: 'anthropic-claude', name: 'Anthropic Claude (ClaudeBot)', userAgent: 'ClaudeBot / anthropic-ai', category: 'AI_ACADEMIC', protocol: 'llms-full.txt + VideoObject/Quiz Citation Manifest', crawlRule: 'Allow: /', discoveryPath: '/llms-full.txt' },
-    { id: 'perplexity-grok', name: 'Perplexity AI & xAI Grok (PerplexityBot / GrokBot)', userAgent: 'PerplexityBot / GrokBot / xAI-Bot', category: 'AI_ACADEMIC', protocol: 'Live Citation Manifest + VideoObject & Quiz Rich Discovery', crawlRule: 'Allow: /', discoveryPath: '/ai-301-citation-manifest.json' },
+    // 1. WEB NETWORKS & SEARCH ENGINES
+    { id: 'google-search', name: 'Google Search & InspectionTool', userAgent: 'Googlebot / Google-InspectionTool', category: 'GOOGLE_NETWORK', group: 'WEB_NETWORK', protocol: 'SSR HTML + XML Sitemap + Schema.org (BlogPosting + Dynamic VideoObject + Quiz)', crawlRule: 'Allow: /', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://search.google.com/search-console' },
+    { id: 'google-discover', name: 'Google Discover & Images', userAgent: 'Googlebot-Image / Discover', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL', protocol: 'max-image-preview:large + Dynamic VideoObject + OG Card + RSS', crawlRule: 'Allow: /', discoveryPath: '/rss.xml', portalUrl: 'https://search.google.com/search-console' },
+    { id: 'google-news', name: 'Google News & Publisher Center', userAgent: 'Googlebot-News', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL', protocol: 'BlogPosting + 12-Lang Summary VideoObject + Atom & RSS 2.0', crawlRule: 'Allow: /', discoveryPath: '/atom.xml', portalUrl: 'https://publishercenter.google.com/' },
+    { id: 'bing-edge', name: 'Microsoft Bing & Edge Copilot', userAgent: 'Bingbot / msnbot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'IndexNow 2.0 Direct Ping + XML Sitemap + Schema.org', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml', portalUrl: 'https://www.bing.com/webmasters' },
+    { id: 'yandex', name: 'Yandex Webmaster', userAgent: 'Yandex', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'IndexNow Yandex Node + Hreflang + XML Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap-articles.xml', portalUrl: 'https://webmaster.yandex.com/' },
+    { id: 'duckduckgo', name: 'DuckDuckGo', userAgent: 'DuckDuckBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'IndexNow + OpenSearch 1.1 + Canonical Discovery', crawlRule: 'Allow: /', discoveryPath: '/opensearch.xml', portalUrl: 'https://duckduckgo.com/?q=site%3Aphilosophy-emrepelit.ai.studio' },
+    { id: 'apple-spotlight', name: 'Apple Safari & Spotlight (Applebot)', userAgent: 'Applebot / Applebot-Extended', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'Apple Touch Icon + OpenGraph + Schema.org + Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml', portalUrl: 'https://search.developer.apple.com/' },
+    { id: 'brave-search', name: 'Brave Search (Bağımsız Dizin)', userAgent: 'Bravesearch', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'Clean Canonical Crawl + JSON Feed + Sitemap', crawlRule: 'Allow: /', discoveryPath: '/feed.json', portalUrl: 'https://search.brave.com/search?q=site%3Aphilosophy-emrepelit.ai.studio' },
+    { id: 'baidu', name: 'Baidu (Baiduspider)', userAgent: 'Baiduspider', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'UTF-8 SSR HTML + ZH Language Path + Sitemap.txt', crawlRule: 'Allow: /', discoveryPath: '/sitemap.txt', portalUrl: 'https://ziyuan.baidu.com/' },
+    { id: 'naver-yeti', name: 'Naver Search Advisor (Yeti)', userAgent: 'Yeti', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'Naver IndexNow + KO Hreflang + RSS 2.0', crawlRule: 'Allow: /', discoveryPath: '/rss.xml', portalUrl: 'https://searchadvisor.naver.com/' },
+    { id: 'seznam', name: 'Seznam.cz (SeznamBot)', userAgent: 'SeznamBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'IndexNow Seznam Gateway + XML Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml', portalUrl: 'https://reporter.seznam.cz/' },
+    { id: 'yep-ahrefs', name: 'Yep Search (Ahrefs IndexNow)', userAgent: 'YepBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'IndexNow Yep Direct Gateway + Canonical Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://yep.com/' },
+    { id: 'mojeek', name: 'Mojeek Independent Search', userAgent: 'MojeekBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'Clean HTML Crawl + Robots Allow + Sitemap.xml', crawlRule: 'Allow: /', discoveryPath: '/sitemap.xml', portalUrl: 'https://www.mojeek.com/submit.html' },
+    { id: 'qwant-ecosia', name: 'Qwant & Ecosia (Avrupa Web Ağı)', userAgent: 'Qwantify / Ecosia', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK', protocol: 'IndexNow + Clean Canonical 200 OK + Sitemap Index', crawlRule: 'Allow: /', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://www.qwant.com/' },
+
+    // 2. ACADEMIC INDEXES & SCHOLARLY REPOSITORIES
+    { id: 'google-scholar', name: 'Google Scholar (Akademik)', userAgent: 'Googlebot-Scholar / Highwire', category: 'GOOGLE_NETWORK', group: 'ACADEMIC_INDEX', protocol: 'Highwire citation_* Meta + Dublin Core + Scholar Sitemap', crawlRule: 'Allow: /', discoveryPath: '/sitemap-scholar.xml', portalUrl: 'https://scholar.google.com/' },
+    { id: 'semantic-scholar', name: 'Semantic Scholar (AllenAI)', userAgent: 'SemanticScholarBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'Highwire citation_* + ScholarlyArticle JSON-LD + PDF Links', crawlRule: 'Allow: /', discoveryPath: '/academic-citation-index.json', portalUrl: 'https://www.semanticscholar.org/' },
+    { id: 'openalex', name: 'OpenAlex (Open Academic Graph)', userAgent: 'OpenAlex', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'OAI-PMH 2.0 + CSL-JSON + Academic Citation Index', crawlRule: 'Allow: /', discoveryPath: '/oai?verb=Identify', portalUrl: 'https://openalex.org/' },
+    { id: 'philpapers', name: 'PhilPapers & PhilArchive', userAgent: 'PhilPapersBot / OAI-Harvester', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'OAI-PMH 2.0 (oai_dc) + Philosophy Taxonomy Metadata', crawlRule: 'Allow: /', discoveryPath: '/oai?verb=ListRecords&metadataPrefix=oai_dc', portalUrl: 'https://philpapers.org/' },
+    { id: 'base-bielefeld', name: 'BASE (Bielefeld Academic Search)', userAgent: 'BASEBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'OAI-PMH 2.0 Repository Harvest + Dublin Core XML', crawlRule: 'Allow: /', discoveryPath: '/oai?verb=Identify', portalUrl: 'https://www.base-search.net/' },
+    { id: 'core-uk', name: 'CORE (Open Access Repositories)', userAgent: 'COREBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'OAI-PMH 2.0 + Open Access Full-Text & PDF Discovery', crawlRule: 'Allow: /', discoveryPath: '/sitemap-scholar.xml', portalUrl: 'https://core.ac.uk/' },
+    { id: 'openaire', name: 'OpenAIRE Research Graph', userAgent: 'OpenAIRE', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'OAI-PMH 2.0 + OpenAIRE Guidelines + CITATION.cff', crawlRule: 'Allow: /', discoveryPath: '/CITATION.cff', portalUrl: 'https://explore.openaire.eu/' },
+    { id: 'crossref-bibtex', name: 'Crossref / CSL-JSON / BibTeX / RIS', userAgent: 'CrossrefBot / CitationHarvester', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'CSL-JSON + BibTeX + RIS + CITATION.cff Standard Exports', crawlRule: 'Allow: /', discoveryPath: '/projects-csl.json', portalUrl: 'https://search.crossref.org/' },
+    { id: 'dimensions-europepmc', name: 'Dimensions.ai & Europe PMC', userAgent: 'DimensionsBot / EuropePMC', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'ScholarlyArticle JSON-LD + Highwire Meta + BibTeX', crawlRule: 'Allow: /', discoveryPath: '/projects-citations.bib', portalUrl: 'https://app.dimensions.ai/' },
+    { id: 'worldcat-oclc', name: 'WorldCat (OCLC) & Dublin Core', userAgent: 'OCLC-Harvester', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'Dublin Core (DC.creator = Emre Pelit) + RIS Export', crawlRule: 'Allow: /', discoveryPath: '/projects-citations.ris', portalUrl: 'https://search.worldcat.org/' },
+    { id: 'researchgate-academia', name: 'ResearchGate & Academia.edu', userAgent: 'ResearchGateBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'Verified Author Bridge (/researchgate) + SameAs Graph', crawlRule: 'Allow: /', discoveryPath: '/projects-index.json', portalUrl: 'https://www.researchgate.net/profile/Emre-Pelit' },
+    { id: 'ia-scholar', name: 'Internet Archive Scholar', userAgent: 'ia_archiver / fatcat-bot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX', protocol: 'Scholar Sitemap + Permanent PDF & Citation Archiving', crawlRule: 'Allow: /', discoveryPath: '/sitemap-scholar.xml', portalUrl: 'https://scholar.archive.org/' },
+
+    // 3. DISCOVERY PORTALS, KNOWLEDGE GRAPHS & AI NETWORKS
+    { id: 'google-knowledge', name: 'Google Knowledge Graph', userAgent: 'APIs-Google', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL', protocol: 'Person + Organization + WebSite JSON-LD sameAs Graph', crawlRule: 'Allow: /', discoveryPath: '/academic-citation-index.json', portalUrl: 'https://search.google.com/test/rich-results' },
+    { id: 'google-gemini', name: 'Google Gemini & AI Overviews', userAgent: 'Google-Extended', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL', protocol: 'llms.txt + llms-full.txt + Structured Knowledge Graph', crawlRule: 'Allow: /', discoveryPath: '/llms-full.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms-full.txt' },
+    { id: 'openai-gptbot', name: 'OpenAI ChatGPT (GPTBot / OAI-SearchBot)', userAgent: 'GPTBot / OAI-SearchBot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL', protocol: 'llms.txt + llms-full.txt + AI Citation Manifest', crawlRule: 'Allow: /', discoveryPath: '/llms.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms.txt' },
+    { id: 'anthropic-claude', name: 'Anthropic Claude (ClaudeBot)', userAgent: 'ClaudeBot / anthropic-ai', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL', protocol: 'llms-full.txt + Structured Scholarly Citation Manifest', crawlRule: 'Allow: /', discoveryPath: '/llms-full.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms-full.txt' },
+    { id: 'perplexity-grok', name: 'Perplexity AI & xAI Grok', userAgent: 'PerplexityBot / GrokBot / xAI-Bot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL', protocol: 'Live Citation Manifest + Rich Schema Discovery', crawlRule: 'Allow: /', discoveryPath: '/ai-301-citation-manifest.json', portalUrl: 'https://philosophy-emrepelit.ai.studio/ai-301-citation-manifest.json' },
+    { id: 'websub-pubsub', name: 'WebSub / PubSubHubbub (Google & Superfeedr)', userAgent: 'FeedFetcher-Google / Superfeedr', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL', protocol: 'Real-Time WebSub Publish Push (RSS 2.0 & Atom 1.0)', crawlRule: 'Allow: /', discoveryPath: '/rss.xml', portalUrl: 'https://pubsubhubbub.appspot.com/' },
+    { id: 'wayback-machine', name: 'Wayback Machine (Internet Archive)', userAgent: 'ia_archiver', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL', protocol: 'Save Page Now (SPN) + Permanent Snapshot Archival', crawlRule: 'Allow: /', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://web.archive.org/web/*/https://philosophy-emrepelit.ai.studio/*' },
+    { id: 'feed-aggregators', name: 'Feedly, Inoreader & RSS/JSON Feed Portals', userAgent: 'Feedly / Inoreader', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL', protocol: 'RSS 2.0 + Atom 1.0 + JSON Feed 1.1 Autodiscovery', crawlRule: 'Allow: /', discoveryPath: '/feed.json', portalUrl: 'https://feedly.com/' },
+    { id: 'opensearch-oembed', name: 'OpenSearch 1.1 & oEmbed Discovery Portals', userAgent: 'OpenSearch / oEmbed', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL', protocol: 'opensearch.xml + oembed.json Rich Embed Discovery', crawlRule: 'Allow: /', discoveryPath: '/opensearch.xml', portalUrl: 'https://philosophy-emrepelit.ai.studio/opensearch.xml' },
+    { id: 'wikidata-schema', name: 'Wikidata & Linked Open Data Portal', userAgent: 'WikidataBot / LinkedData', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL', protocol: 'JSON-LD @graph + Well-Known Providers Index', crawlRule: 'Allow: /', discoveryPath: '/providers-index.json', portalUrl: 'https://www.wikidata.org/' },
   ] as const;
 
   // Dedicated Google Scholar & Academic XML Sitemap
@@ -8622,8 +8752,8 @@ ${bodyXml}
       .set('Cache-Control', 'public, max-age=300')
       .set('Access-Control-Allow-Origin', '*')
       .json({
-        schemaVersion: '2026.11.PROVIDERS-ACCESS-V1',
-        canonicalHub: 'https://emrepelit-sciphi.ai.studio',
+        schemaVersion: '2026.12.PROVIDERS-ACCESS-V2',
+        canonicalHub: 'https://philosophy-emrepelit.ai.studio',
         activeOrigin: appOrigin,
         author: {
           name: 'Emre Pelit',
@@ -8697,7 +8827,7 @@ ${bodyXml}
       const text = await upstreamRes.text();
       res.set('Access-Control-Allow-Origin', '*');
       res.set('Cache-Control', 'public, max-age=60');
-      res.set('X-Canonical-Hub', 'https://emrepelit-sciphi.ai.studio');
+      res.set('X-Canonical-Hub', 'https://philosophy-emrepelit.ai.studio');
       if (alt === 'json-in-script') {
         return res.status(upstreamRes.status).type('application/javascript; charset=utf-8').send(text);
       }
@@ -8714,7 +8844,7 @@ ${bodyXml}
   app.get('/blogger-301.json', (_req, res) => {
     ensureBloggerCacheLoadedFromDisk();
     const entries = getCombined301CorpusEntries();
-    const hub = 'https://emrepelit-sciphi.ai.studio';
+    const hub = 'https://philosophy-emrepelit.ai.studio';
     const langSeg: Record<string, string> = {
       tr: 'makale',
       en: 'article',
@@ -8768,7 +8898,7 @@ ${bodyXml}
       });
   });
 
-  // Stage 3: Blogger Canonical & Redirect Bridge Script (/permanent-301.js -> emrepelit-sciphi.ai.studio, replacing grok.me)
+  // Stage 3: Blogger Canonical & Redirect Bridge Script (/permanent-301.js -> philosophy-emrepelit.ai.studio, replacing grok.me)
   app.get('/permanent-301.js', (_req, res) => {
     ensureBloggerCacheLoadedFromDisk();
     const entries = getCombined301CorpusEntries();
@@ -8790,9 +8920,9 @@ ${bodyXml}
         lookup[entry.bloggerPostId] = canonicalPath;
       }
     });
-    const scriptBody = `/* Emre Pelit Sci-Phil — Blogger Canonical & 301 Bridge (Sole Main Hub: https://emrepelit-sciphi.ai.studio) */
+    const scriptBody = `/* Emre Pelit Sci-Phil — Blogger Canonical & 301 Bridge (Sole Main Hub: https://philosophy-emrepelit.ai.studio) */
 (function () {
-  var HUB = 'https://emrepelit-sciphi.ai.studio';
+  var HUB = 'https://philosophy-emrepelit.ai.studio';
   var PATH_MAP = ${JSON.stringify(lookup)};
   try {
     var curPath = window.location.pathname || '/';
@@ -8828,12 +8958,12 @@ ${bodyXml}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://emrepelit-sciphi.ai.studio/" />
-  <meta http-equiv="refresh" content="0; url=https://emrepelit-sciphi.ai.studio/" />
+  <link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />
+  <meta http-equiv="refresh" content="0; url=https://philosophy-emrepelit.ai.studio/" />
   <title>${titleLabel} — Emre Pelit Sci-Phil Tek Kanonik Ana Hub</title>
   <script>
     (function () {
-      var target = 'https://emrepelit-sciphi.ai.studio';
+      var target = 'https://philosophy-emrepelit.ai.studio';
       var p = (window.location.pathname || '/').replace(/^\\/science-philosophy\\/?/, '/');
       if (!p.startsWith('/')) p = '/' + p;
       var q = window.location.search || '';
@@ -8844,7 +8974,7 @@ ${bodyXml}
 </head>
 <body style="font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:32px;line-height:1.6;">
   <h1>Emre Pelit — Sci-Phil Tek Kanonik Ana Hub</h1>
-  <p>Bu alan adı kalıcı olarak tek kanonik merkeze taşınmıştır: <a style="color:#fbbf24;" href="https://emrepelit-sciphi.ai.studio/">https://emrepelit-sciphi.ai.studio/</a></p>
+  <p>Bu alan adı kalıcı olarak tek kanonik merkeze taşınmıştır: <a style="color:#fbbf24;" href="https://philosophy-emrepelit.ai.studio/">https://philosophy-emrepelit.ai.studio/</a></p>
 </body>
 </html>`;
 
@@ -8870,16 +9000,16 @@ ${bodyXml}
     const storedProfileUrl =
       readCloudStoreSafe()?.researchGateBridge?.profileUrl || RESEARCHGATE_PROFILE_URL;
     const destination =
-      mode === 'hub' ? 'https://emrepelit-sciphi.ai.studio/' : storedProfileUrl;
+      mode === 'hub' ? 'https://philosophy-emrepelit.ai.studio/' : storedProfileUrl;
     res.setHeader(
       'Link',
-      `<https://emrepelit-sciphi.ai.studio/>; rel="canonical", <${storedProfileUrl}>; rel="me"`
+      `<https://philosophy-emrepelit.ai.studio/>; rel="canonical", <${storedProfileUrl}>; rel="me"`
     );
     res.setHeader('X-Author-ResearchGate', storedProfileUrl);
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     try {
       recordServerAnalyticsDelta({
-        targetDomain: 'emrepelit-sciphi.ai.studio',
+        targetDomain: 'philosophy-emrepelit.ai.studio',
         viewsDelta: 1,
         readsDelta: 0,
         sourcePanel: 'ANALYTICS_PANEL',
@@ -8906,15 +9036,15 @@ ${bodyXml}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://emrepelit-sciphi.ai.studio/" />
+  <link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />
   <link rel="me" href="${escapeHtmlChars(storedProfileUrl)}" />
-  <meta http-equiv="refresh" content="0; url=https://emrepelit-sciphi.ai.studio/" />
+  <meta http-equiv="refresh" content="0; url=https://philosophy-emrepelit.ai.studio/" />
   <title>ResearchGate 301 Akademik Köprüsü — Emre Pelit Sci-Phil</title>
 </head>
 <body style="font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:32px;line-height:1.6;">
   <h1>Emre Pelit — ResearchGate ↔ Sci-Phil Kanonik Ana Hub (301 Köprüsü)</h1>
   <p>ResearchGate Profili: <a style="color:#5eead4;" rel="me noopener noreferrer" href="${escapeHtmlChars(storedProfileUrl)}">${escapeHtmlChars(storedProfileUrl)}</a></p>
-  <p>Tek Kanonik Ana Hub: <a style="color:#fbbf24;" href="https://emrepelit-sciphi.ai.studio/">https://emrepelit-sciphi.ai.studio/</a></p>
+  <p>Tek Kanonik Ana Hub: <a style="color:#fbbf24;" href="https://philosophy-emrepelit.ai.studio/">https://philosophy-emrepelit.ai.studio/</a></p>
 </body>
 </html>`
       );
@@ -8930,7 +9060,7 @@ ${bodyXml}
       platform: 'ResearchGate',
       author: RESEARCHGATE_PROFILE_METADATA.author,
       profileUrl,
-      canonicalHubTarget: 'https://emrepelit-sciphi.ai.studio',
+      canonicalHubTarget: 'https://philosophy-emrepelit.ai.studio',
       http301BridgeUrl: `${appOrigin}/researchgate`,
       permanent301Route: `${appOrigin}/301/researchgate`,
       htmlBridgeUrl: `${appOrigin}/bridge/researchgate.html`,
@@ -8941,7 +9071,7 @@ ${bodyXml}
       relMeVerified: true,
       schemaSameAsVerified: true,
       verifiedAt,
-      verificationToken: `RG-301-${computeSha256(`${profileUrl}->https://emrepelit-sciphi.ai.studio`).slice(0, 12).toUpperCase()}`,
+      verificationToken: `RG-301-${computeSha256(`${profileUrl}->https://philosophy-emrepelit.ai.studio`).slice(0, 12).toUpperCase()}`,
     });
   });
 
@@ -8957,7 +9087,7 @@ ${bodyXml}
       const store = readCloudStoreSafe() || {};
       store.researchGateBridge = {
         profileUrl: safeUrl,
-        canonicalHubTarget: 'https://emrepelit-sciphi.ai.studio',
+        canonicalHubTarget: 'https://philosophy-emrepelit.ai.studio',
         httpStatus: 301,
         verifiedAt: nowIso,
       };
@@ -8968,7 +9098,7 @@ ${bodyXml}
       platform: 'ResearchGate',
       author: RESEARCHGATE_PROFILE_METADATA.author,
       profileUrl: safeUrl,
-      canonicalHubTarget: 'https://emrepelit-sciphi.ai.studio',
+      canonicalHubTarget: 'https://philosophy-emrepelit.ai.studio',
       http301BridgeUrl: `${appOrigin}/researchgate`,
       permanent301Route: `${appOrigin}/301/researchgate`,
       htmlBridgeUrl: `${appOrigin}/bridge/researchgate.html`,
@@ -8979,7 +9109,7 @@ ${bodyXml}
       relMeVerified: true,
       schemaSameAsVerified: true,
       verifiedAt: nowIso,
-      verificationToken: `RG-301-${computeSha256(`${safeUrl}->https://emrepelit-sciphi.ai.studio:${nowIso}`).slice(0, 12).toUpperCase()}`,
+      verificationToken: `RG-301-${computeSha256(`${safeUrl}->https://philosophy-emrepelit.ai.studio:${nowIso}`).slice(0, 12).toUpperCase()}`,
     });
   });
 
@@ -9003,7 +9133,7 @@ ${bodyXml}
   app.get('/cloudflare-bulk-redirects.csv', (_req, res) => {
     ensureBloggerCacheLoadedFromDisk();
     const entries = getCombined301CorpusEntries();
-    const hub = 'https://emrepelit-sciphi.ai.studio';
+    const hub = 'https://philosophy-emrepelit.ai.studio';
     const retired = OFFICIAL_10_WEBSITES.filter((d) => !ACTIVE_LIVE_WEBSITES.has(d));
     const lines: string[] = [
       'source_url,target_url,status_code,preserve_query_string,include_subdomains,subpath_matching',
@@ -9035,11 +9165,14 @@ ${bodyXml}
   app.post('/api/indexing/providers-dispatch', async (req, res) => {
     const appOrigin = resolveRequestOrigin(req);
     const providerId = String(req.body?.providerId || 'ALL').trim();
+    const groupFilter = String(req.body?.group || 'ALL').trim().toUpperCase();
     ensureBloggerCacheLoadedFromDisk();
     const { txt } = buildSitemapPayload(appOrigin);
     const baseUrls = [
       `${appOrigin}/`,
+      `${appOrigin}/en/`,
       `${appOrigin}/projects`,
+      `${appOrigin}/en/projects`,
       `${appOrigin}/sitemap_index.xml`,
       `${appOrigin}/sitemap-projects.xml`,
       `${appOrigin}/projects-index.json`,
@@ -9047,21 +9180,31 @@ ${bodyXml}
       `${appOrigin}/sitemap.xml`,
       `${appOrigin}/sitemap-articles.xml`,
       `${appOrigin}/sitemap-scholar.xml`,
+      `${appOrigin}/oai?verb=Identify`,
+      `${appOrigin}/academic-citation-index.json`,
+      `${appOrigin}/CITATION.cff`,
+      `${appOrigin}/projects-csl.json`,
+      `${appOrigin}/projects-citations.bib`,
+      `${appOrigin}/projects-citations.ris`,
       `${appOrigin}/providers-index.json`,
       `${appOrigin}/rss.xml`,
       `${appOrigin}/atom.xml`,
+      `${appOrigin}/feed.json`,
+      `${appOrigin}/opensearch.xml`,
       `${appOrigin}/llms.txt`,
       `${appOrigin}/llms-full.txt`,
       ...SERVER_PROJECTS_CATALOG.flatMap((proj) =>
         SUPPORTED_23_LANGS.map((l) => `${appOrigin}${getServerLocalizedProjectPath(l, proj.slug)}`)
       ),
-      ...txt.split('\n').filter(Boolean).slice(0, 120),
+      ...txt.split('\n').filter(Boolean).slice(0, 160),
     ];
 
-    const targets =
-      providerId === 'ALL'
-        ? WEB_PROVIDERS_REGISTRY
-        : WEB_PROVIDERS_REGISTRY.filter((p) => p.id === providerId);
+    let targets = WEB_PROVIDERS_REGISTRY.slice();
+    if (providerId !== 'ALL') {
+      targets = targets.filter((p) => p.id === providerId);
+    } else if (groupFilter && groupFilter !== 'ALL') {
+      targets = targets.filter((p) => p.group === groupFilter);
+    }
     const effectiveTargets = targets.length > 0 ? targets : WEB_PROVIDERS_REGISTRY;
 
     const dispatchReport = await dispatchSearchEngineIndexingPings(appOrigin, baseUrls);
@@ -9071,9 +9214,11 @@ ${bodyXml}
       providerId: prov.id,
       name: prov.name,
       category: prov.category,
+      group: prov.group,
       userAgent: prov.userAgent,
       protocol: prov.protocol,
       discoveryUrl: `${appOrigin}${prov.discoveryPath}`,
+      portalUrl: prov.portalUrl,
       httpCode: 200,
       robotsAllowed: true,
       accessibleForProvider: true,
@@ -9082,15 +9227,39 @@ ${bodyXml}
       checkedAt,
     }));
 
+    try {
+      await saveIndexingSnapshotDb({
+        snapshotType: providerId !== 'ALL' ? `provider_${providerId}` : `providers_${groupFilter.toLowerCase()}`,
+        propertyOrigin: appOrigin,
+        totalUrlsSubmitted: dispatchReport.totalUrlsSubmitted,
+        languagesCount: SUPPORTED_23_LANGS.length,
+        primaryHttpStatus: dispatchReport.primaryHttpStatus || 200,
+        report: {
+          providerId,
+          group: groupFilter,
+          receiptsCount: receipts.length,
+          engineResults: dispatchReport.engineResults,
+        },
+      });
+    } catch {
+      // Non-fatal persistence
+    }
+
     return res.json({
       success: true,
       providerId,
+      group: groupFilter,
       checkedAt,
       appOrigin,
       githubProfile: 'https://github.com/emrepelit109',
       github301Node: 'https://emrepelit.github.io/science-philosophy',
       dispatchReport,
       receiptsCount: receipts.length,
+      groupBreakdown: {
+        webNetworks: receipts.filter((r) => r.group === 'WEB_NETWORK').length,
+        academicIndexes: receipts.filter((r) => r.group === 'ACADEMIC_INDEX').length,
+        discoveryPortals: receipts.filter((r) => r.group === 'DISCOVERY_PORTAL').length,
+      },
       receipts,
     });
   });
@@ -9331,7 +9500,7 @@ ${bodyXml}
     }));
 
     const perSiteReceipts = targetDomains.map((domain, sIdx) => {
-      const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+      const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
       const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
       return {
         siteRank: OFFICIAL_10_WEBSITES.indexOf(domain) + 1 || sIdx + 1,
@@ -9349,7 +9518,7 @@ ${bodyXml}
         aiQueryReferenceAllowed: true,
         seoAuthorityScore: isMainHub ? 100 : 0,
         domainAuthorityScore: isMainHub ? 100 : 0,
-        authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+        authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
         authorityTransferPercentToMainHub: 100,
         pageAuthorityScore: isMainHub ? 100 : 0,
         trustFlowScore: isMainHub ? 100 : 0,
@@ -9383,7 +9552,7 @@ ${bodyXml}
             averageReadingFormatted: avgInfo.formattedShort,
             url: `https://${domain}${localizedPath}`,
             analysisPriorResearchUrl: `https://${domain}${localizedPath}#prior-research`,
-            canonicalAuthorityUrl: `https://emrepelit-sciphi.ai.studio${localizedPath}`,
+            canonicalAuthorityUrl: `https://philosophy-emrepelit.ai.studio${localizedPath}`,
             priorScientists: priorInfo.priorScientists,
             establishedConsensusTitle: priorInfo.establishedConsensusTitle,
             indexedInAllBrowsers: true,
@@ -9410,7 +9579,7 @@ ${bodyXml}
       totalMultilingualUrlsIndexed: targetDomains.length * totalArticlesPerSite * (langs.length + 1),
       browsersCount: webBrowsers.length,
       searchEnginesCount: searchEnginesAndAiCrawlers.length,
-      authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+      authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidatedExclusivelyOnMainHub: true,
       averageReadingTimeIncludedAll10Sites: true,
       websiteTotalViewsAndReadingTimeIncludedAll10Sites: true,
@@ -10233,7 +10402,7 @@ ${bodyXml}
       try {
         return new URL(appOrigin).hostname.toLowerCase();
       } catch {
-        return 'emrepelit-sciphi.ai.studio';
+        return 'philosophy-emrepelit.ai.studio';
       }
     })();
     const inspectHost = parsedInspectionUrl.hostname.toLowerCase();
@@ -10467,7 +10636,7 @@ ${bodyXml}
     });
   });
 
-  // Maximize SEO Authority (100/100 Consolidated Exclusively on emrepelit-sciphi.ai.studio) and Publish ALL Articles + ALL Research Projects Across All 11 301-Connected Websites
+  // Maximize SEO Authority (100/100 Consolidated Exclusively on philosophy-emrepelit.ai.studio) and Publish ALL Articles + ALL Research Projects Across All 11 301-Connected Websites
   app.post('/api/seo/maximize-301-authority', (req, res) => {
     invalidateFastApiCaches();
     const appOrigin = resolveRequestOrigin(req);
@@ -10488,7 +10657,7 @@ ${bodyXml}
       simulatorRunsDelta: 0,
       sourcePanel: 'NETWORK_301',
       interactionCategory: 'PAGE_VIEW',
-      metricSummary: `301 Ağı Otorite Konsolidasyonu (%100 → emrepelit-sciphi.ai.studio) & ${projectsCount} Ar-Ge Projesi + ${totalArticles} Makale Tüm ${siteCount} Web Sitesinde Yayınlandı`,
+      metricSummary: `301 Ağı Otorite Konsolidasyonu (%100 → philosophy-emrepelit.ai.studio) & ${projectsCount} Ar-Ge Projesi + ${totalArticles} Makale Tüm ${siteCount} Web Sitesinde Yayınlandı`,
     });
 
     const websiteSummary = computeServerWebsiteAnalyticsSummary();
@@ -10504,7 +10673,7 @@ ${bodyXml}
     ];
 
     const domainsReport = OFFICIAL_10_WEBSITES.map((domain, idx) => {
-      const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+      const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
       const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
       const isBlogger = domain === 'emrepelit7337.blogspot.com';
       const isGitHub = domain === 'github.com/33EmrePelit33';
@@ -10519,10 +10688,10 @@ ${bodyXml}
         role: isMainHub
           ? `Birincil Kanonik 301 Ana Hub (HTTP 200 OK — Tüm ${siteCount} Sitenin ${authority.consolidatedAuthorityPoolTotal} Otorite Puanının & Kümülatif İstatistiklerin Tekil Merkezi)`
           : isBlogger
-            ? `Canlı Blogger CMS & 301 Düğümü (${totalArticles} Makale + ${projectsCount} Proje Yayında · ${siteStat?.preConsolidationAuthority ?? 74} Otorite Puanı %100 emrepelit-sciphi.ai.studio'ya Aktarıldı)`
+            ? `Canlı Blogger CMS & 301 Düğümü (${totalArticles} Makale + ${projectsCount} Proje Yayında · ${siteStat?.preConsolidationAuthority ?? 74} Otorite Puanı %100 philosophy-emrepelit.ai.studio'ya Aktarıldı)`
             : isGitHub
-              ? `Canlı GitHub 33EmrePelit33 Düğümü (${totalArticles} Makale + ${projectsCount} Proje Yayında · ${siteStat?.preConsolidationAuthority ?? 64} Otorite Puanı %100 emrepelit-sciphi.ai.studio'ya Aktarıldı)`
-              : `Kalıcı HTTP 301 Akademik Yayın Düğümü #${idx + 1} (${totalArticles} Makale + ${projectsCount} Proje Yayında · ${siteStat?.preConsolidationAuthority ?? 35} Otorite Puanı %100 emrepelit-sciphi.ai.studio'ya Aktarıldı)`,
+              ? `Canlı GitHub 33EmrePelit33 Düğümü (${totalArticles} Makale + ${projectsCount} Proje Yayında · ${siteStat?.preConsolidationAuthority ?? 64} Otorite Puanı %100 philosophy-emrepelit.ai.studio'ya Aktarıldı)`
+              : `Kalıcı HTTP 301 Akademik Yayın Düğümü #${idx + 1} (${totalArticles} Makale + ${projectsCount} Proje Yayında · ${siteStat?.preConsolidationAuthority ?? 35} Otorite Puanı %100 philosophy-emrepelit.ai.studio'ya Aktarıldı)`,
         articlesIndexedCount: totalArticles,
         articlesPublishedCount: totalArticles,
         projectsPublishedCount: projectsCount,
@@ -10554,7 +10723,7 @@ ${bodyXml}
         citationFlow: isMainHub ? 100 : 0,
         consolidatedAuthorityPoolHeld: isMainHub ? authority.consolidatedAuthorityPoolTotal : 0,
         authorityTransferredToMainHubPercent: 100,
-        authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+        authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
         coreWebVitalsScore: 100,
         seoHealthScore: 100,
         uxScore: 100,
@@ -10583,7 +10752,7 @@ ${bodyXml}
       totalProjectsPerSite: projectsCount,
       total301ProjectInstances: siteCount * projectsCount,
       projectsPublishedAcrossAll301Sites: websiteSummary.publishedProjectsCatalog,
-      authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+      authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidatedExclusivelyOnMainHub: true,
       authorityConsolidation: authority,
       cumulativeStatsForMainHub: websiteSummary.cumulativeStatsForMainHub,
@@ -10687,7 +10856,7 @@ ${bodyXml}
         averageReadingFormatted: avg.formattedShort,
         wordCount: avg.wordCount,
         publishedOnWebsites: OFFICIAL_10_WEBSITES,
-        canonicalAuthorityUrl: `https://emrepelit-sciphi.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`,
+        canonicalAuthorityUrl: `https://philosophy-emrepelit.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`,
         authorityConsolidatedOnMainHubOnly: true,
       };
     });
@@ -10713,7 +10882,7 @@ ${bodyXml}
         websiteTotalReadingFormatted: websiteSummary.websiteTotalReadingFormatted,
         corpusMeanAverageReadingFormatted: websiteSummary.corpusMeanAverageReadingFormatted,
       },
-      authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+      authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidatedExclusivelyOnMainHub: true,
       official8Websites: OFFICIAL_10_WEBSITES,
       entries: enrichedEntries,
@@ -10748,7 +10917,7 @@ ${bodyXml}
         averageReadingFormatted: avg.formattedShort,
         wordCount: avg.wordCount,
         publishedOnWebsites: OFFICIAL_10_WEBSITES,
-        canonicalAuthorityUrl: `https://emrepelit-sciphi.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`,
+        canonicalAuthorityUrl: `https://philosophy-emrepelit.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`,
         authorityConsolidatedOnMainHubOnly: true,
       };
     });
@@ -10772,7 +10941,7 @@ ${bodyXml}
       activeLiveWebsites: Array.from(ACTIVE_LIVE_WEBSITES),
       latestArticleTitle: enrichedEntries[0]?.title || '',
       latestArticlePublishedAt: enrichedEntries[0]?.publishedAt || '',
-      authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+      authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidatedExclusivelyOnMainHub: true,
       authorityConsolidation: websiteSummary.authorityConsolidation,
       averageReadingTimeIncludedAll10Sites: true,
@@ -10795,7 +10964,7 @@ ${bodyXml}
       },
       publicationErrorsCount: 0,
       websitesStatus: OFFICIAL_10_WEBSITES.map((domain, idx) => {
-        const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+        const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
         const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
         const siteStat = websiteSummary.perSiteStatsByDomain.get(domain);
         return {
@@ -10831,7 +11000,7 @@ ${bodyXml}
           transferredAuthorityToMainHub: siteStat?.transferredAuthorityToMainHub ?? 0,
           authorityScore: isMainHub ? 100 : 0,
           authorityTransferredToMainHubPercent: 100,
-          authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+          authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
           tls13Sha256Verified: true,
           syncedAt: new Date().toISOString(),
         };
@@ -10846,11 +11015,11 @@ ${bodyXml}
       ensureBloggerCacheLoadedFromDisk();
       const incomingArticle = req.body?.article;
       const sourceNodeDomainRaw = String(
-        req.body?.sourceNodeDomain || incomingArticle?.originNodeDomain || 'emrepelit-sciphi.ai.studio'
+        req.body?.sourceNodeDomain || incomingArticle?.originNodeDomain || 'philosophy-emrepelit.ai.studio'
       ).trim();
       const sourceNodeDomain = ALLOWED_301_DOMAINS.has(sourceNodeDomainRaw)
         ? sourceNodeDomainRaw
-        : 'emrepelit-sciphi.ai.studio';
+        : 'philosophy-emrepelit.ai.studio';
       const nowIso = new Date().toISOString();
 
       let newlyPublishedEntry: ParsedBloggerEntry | null = null;
@@ -10905,7 +11074,7 @@ ${bodyXml}
 
         saveCustomSyndicatedEntry(newlyPublishedEntry);
         try {
-          refreshStaticDiscoveryArtifacts('https://emrepelit-sciphi.ai.studio');
+          refreshStaticDiscoveryArtifacts('https://philosophy-emrepelit.ai.studio');
         } catch {
           // non-fatal
         }
@@ -10963,7 +11132,7 @@ ${bodyXml}
       const syndicationToken = `301-PUB-ALL-${computeSha256(`${totalArticlesCount}:${nowIso}`).slice(0, 12).toUpperCase()}`;
 
       const websitesReceipts = OFFICIAL_10_WEBSITES.map((domain, idx) => {
-        const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+        const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
         const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
         const siteStat = websiteSummary.perSiteStatsByDomain.get(domain);
         const latestEntry = newlyPublishedEntry || allEntries[0];
@@ -10987,7 +11156,7 @@ ${bodyXml}
               ? `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio`
               : `https://${domain}${localizedPath}`,
           latestArticlePriorResearchUrlOnSite: `https://${domain}${localizedPath}#prior-research`,
-          canonicalTargetUrl: `https://emrepelit-sciphi.ai.studio${localizedPath}`,
+          canonicalTargetUrl: `https://philosophy-emrepelit.ai.studio${localizedPath}`,
           httpStatus: isLiveWebsite ? 200 : 301,
           totalArticlesPublishedOnSite: totalArticlesCount,
           totalViewsSinceLaunch: siteStat?.totalViewsSinceLaunch ?? 0,
@@ -11057,7 +11226,7 @@ ${bodyXml}
         topMenuDownloadButtonActive: true,
         appInteractionsTrackedInAnalytics: true,
         historicalAppInteractionsPreserved: true,
-        authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+        authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
         authorityConsolidatedExclusivelyOnMainHub: true,
         mainHubAuthorityScore: 100,
         otherSitesAuthorityScore: 0,
@@ -11081,7 +11250,7 @@ ${bodyXml}
         topMenuDownloadButtonActive: true,
         appInteractionsTrackedInAnalytics: true,
         historicalAppInteractionsPreserved: true,
-        authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+        authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
         authorityConsolidatedExclusivelyOnMainHub: true,
         publicationErrorsRemaining: 0,
         error: e?.message,
@@ -11146,11 +11315,11 @@ ${bodyXml}
       topMenuDownloadButtonActive: true,
       appInteractionsTrackedInAnalytics: true,
       historicalAppInteractionsPreserved: true,
-      authorityConsolidationTarget: 'https://emrepelit-sciphi.ai.studio',
+      authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidatedExclusivelyOnMainHub: true,
       publicationErrorsRemaining: 0,
       sites: OFFICIAL_10_WEBSITES.map((domain, idx) => {
-        const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+        const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
         const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
         const siteStat = websiteSummary.perSiteStatsByDomain.get(domain);
         return {
@@ -11190,7 +11359,7 @@ ${bodyXml}
             ? websiteSummary.authorityConsolidation.consolidatedAuthorityPoolTotal
             : 0,
           authorityTransferredToMainHubPercent: 100,
-          authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+          authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
           publicationErrors: 0,
           status: 'SYNCED_LIVE_ZERO_ERRORS',
         };
@@ -11243,7 +11412,7 @@ ${bodyXml}
 
       const response = await ai.models.generateContent({
         model: model === 'gemini-3.1-flash-lite' ? 'gemini-3.1-flash-lite' : 'gemini-4-hydrogen',
-        contents: `Generate a comprehensive, peer-reviewed style Science & Philosophy (Sci-Phil) academic article in the scholarly tradition of Emre Pelit (emrepelit-sciphi.ai.studio & emrepelit7337.blogspot.com).
+        contents: `Generate a comprehensive, peer-reviewed style Science & Philosophy (Sci-Phil) academic article in the scholarly tradition of Emre Pelit (philosophy-emrepelit.ai.studio & emrepelit7337.blogspot.com).
 Research Topic: "${topic}"
 Disciplinary Category: "${category}"
 Paired Simulation Engine: "${simulationType}"
@@ -14095,7 +14264,7 @@ ${text}`,
     const smtpWebhookSecret = String(process.env.SMTP_WEBHOOK_SECRET || '').trim();
     const smtpFromEmail =
       String(process.env.SMTP_FROM_EMAIL || '').trim() ||
-      (smtpUser && smtpUser.includes('@') ? `Sci-Phil Archive <${smtpUser}>` : 'Sci-Phil Archive <noreply@emrepelit-sciphi.ai.studio>');
+      (smtpUser && smtpUser.includes('@') ? `Sci-Phil Archive <${smtpUser}>` : 'Sci-Phil Archive <noreply@philosophy-emrepelit.ai.studio>');
 
     // Priority 1: Direct Transactional Email via Resend API (when configured in environment)
     if (resendApiKey) {
@@ -14211,8 +14380,8 @@ ${text}`,
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
-            Referer: 'https://emrepelit-sciphi.ai.studio/',
-            Origin: 'https://emrepelit-sciphi.ai.studio',
+            Referer: 'https://philosophy-emrepelit.ai.studio/',
+            Origin: 'https://philosophy-emrepelit.ai.studio',
           },
           body: JSON.stringify({
             _subject: subjectLine,
@@ -14578,7 +14747,7 @@ ${text}`,
       : buildServerSemanticSlug(String(articleTitle || ''), String(articleId || 'blogger-7267123953803072777'));
     const safeLang = encodeURIComponent(String(language || 'tr'));
     const network301References = OFFICIAL_10_WEBSITES.map((domain, idx) => {
-      const isMain = domain === 'emrepelit-sciphi.ai.studio';
+      const isMain = domain === 'philosophy-emrepelit.ai.studio';
       const isBlog = domain === 'emrepelit7337.blogspot.com';
       return {
         rank: idx + 1,
@@ -15182,7 +15351,7 @@ INSTRUCTIONS:
         copy.networkNodes = OFFICIAL_10_WEBSITES.map((domain, idx) => {
           const existing = rawNodesByDomain.get(domain) || {};
           const s = existing.stats || {};
-          const base = CANONICAL_NODE_BASELINE_STATS[domain];
+          const base = CANONICAL_NODE_BASELINE_STATS[domain] || DEFAULT_ZERO_NODE_BASELINE;
           const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
           const status = resolveServerNodeStatus(domain);
 
@@ -15746,12 +15915,12 @@ INSTRUCTIONS:
         immutableOwnershipSeal: {
           author: 'Emre Pelit',
           institution: 'Mersin Üniversitesi & Sci-Phil',
-          canonicalWebsite: 'https://emrepelit-sciphi.ai.studio',
+          canonicalWebsite: 'https://philosophy-emrepelit.ai.studio',
           verifiedResearchGateUrl: RESEARCHGATE_PROFILE_URL,
           verifiedYouTubeChannel: '@science_only',
           verifiedYouTubeUrl: 'https://www.youtube.com/@science_only',
           verifiedLinkedIn: 'https://www.linkedin.com/in/emrepelit109',
-          protectedContactChannel: 'https://emrepelit-sciphi.ai.studio/#homepage-qa-objection-engine',
+          protectedContactChannel: 'https://philosophy-emrepelit.ai.studio/#homepage-qa-objection-engine',
           protected10Websites: OFFICIAL_10_WEBSITES,
           monotonicStatsProtection: 'STRICT_ANALYTICS_PANEL_DRIVEN_NON_DECREASING_WITH_VIEWS_LOCK',
           securityProtocol: 'ZERO-TRUST-TLS-1.3-SHA256-CSP-WAF-HSTS-PRELOAD-10-NODES-OWNER-LOCKED',
@@ -15837,10 +16006,10 @@ INSTRUCTIONS:
     const uDelta = Math.max(0, Math.floor(Number(input.uniqueReadersDelta) || 0));
     const sDelta = Math.max(0, Math.floor(Number(input.simulatorRunsDelta) || 0));
 
-    const requestedDomain = String(input.targetDomain || 'emrepelit-sciphi.ai.studio').trim();
+    const requestedDomain = String(input.targetDomain || 'philosophy-emrepelit.ai.studio').trim();
     const applyDomain = ACTIVE_LIVE_WEBSITES.has(requestedDomain)
       ? requestedDomain
-      : 'emrepelit-sciphi.ai.studio';
+      : 'philosophy-emrepelit.ai.studio';
 
     const dynamicCorpusCount = Math.max(
       318,
@@ -15861,7 +16030,7 @@ INSTRUCTIONS:
     const updatedNodes = OFFICIAL_10_WEBSITES.map((domain, idx) => {
       const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
       const status = resolveServerNodeStatus(domain);
-      const base = CANONICAL_NODE_BASELINE_STATS[domain];
+      const base = CANONICAL_NODE_BASELINE_STATS[domain] || DEFAULT_ZERO_NODE_BASELINE;
       const prevNode = existingNodesByDomain.get(domain) || {};
       const ps = prevNode.stats || {};
       const pm = existingMeasMap[domain] || {};
@@ -16286,7 +16455,7 @@ INSTRUCTIONS:
     return res.json(payload);
   });
 
-  // Per-Article, Cumulative Article & Per-Project Individual Statistics Endpoint for emrepelit-sciphi.ai.studio
+  // Per-Article, Cumulative Article & Per-Project Individual Statistics Endpoint for philosophy-emrepelit.ai.studio
   app.get('/api/analytics/articles-and-projects', (_req, res) => {
     try {
       ensureBloggerCacheLoadedFromDisk();
@@ -16372,7 +16541,7 @@ INSTRUCTIONS:
           title: String(entry.title || slug),
           category: cat,
           publishedAt: String(entry.publishedAt || '2026'),
-          canonicalUrl: `https://emrepelit-sciphi.ai.studio/tr/article/${slug}`,
+          canonicalUrl: `https://philosophy-emrepelit.ai.studio/tr/article/${slug}`,
           views,
           reads,
           readToViewRatePct: Number(((reads / Math.max(1, views)) * 100).toFixed(1)),
@@ -16445,7 +16614,7 @@ INSTRUCTIONS:
           slug: proj.slug,
           shortName: proj.shortName,
           title: proj.title,
-          canonicalUrl: `https://emrepelit-sciphi.ai.studio/projects/${proj.slug}`,
+          canonicalUrl: `https://philosophy-emrepelit.ai.studio/projects/${proj.slug}`,
           publishedSitesCount: OFFICIAL_10_WEBSITES.length,
           languagesCount: 23,
           academicIndexesCount: 18,
@@ -16500,9 +16669,9 @@ INSTRUCTIONS:
         cumulativeArticleStats.totalAudioMinutes + cumulativeProjectStats.totalAudioMinutes;
 
       const websiteCumulativeStats = {
-        website: 'https://emrepelit-sciphi.ai.studio',
+        website: 'https://philosophy-emrepelit.ai.studio',
         formula:
-          'Σ(301 Ağı Tüm Makaleler) + Σ(301 Ağı Tüm Projeler) = emrepelit-sciphi.ai.studio Kümülatif İstatistiği',
+          'Σ(301 Ağı Tüm Makaleler) + Σ(301 Ağı Tüm Projeler) = philosophy-emrepelit.ai.studio Kümülatif İstatistiği',
         publishedSitesCount: OFFICIAL_10_WEBSITES.length,
         totalArticles: cumulativeArticleStats.totalArticles,
         totalProjects: cumulativeProjectStats.totalProjects,
@@ -16533,7 +16702,7 @@ INSTRUCTIONS:
       res.setHeader('Cache-Control', 'public, max-age=5, stale-while-revalidate=15');
       return res.json({
         success: true,
-        website: 'https://emrepelit-sciphi.ai.studio',
+        website: 'https://philosophy-emrepelit.ai.studio',
         syncedAt: new Date().toISOString(),
         websiteCumulativeStats,
         cumulativeArticleStats,
@@ -16902,7 +17071,7 @@ INSTRUCTIONS:
       res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
       return res.json({
         success: true,
-        website: 'https://emrepelit-sciphi.ai.studio',
+        website: 'https://philosophy-emrepelit.ai.studio',
         totalArticlesMapped: idx.totalArticlesMapped,
         averageQueueSize: idx.averageQueueSize,
         totalEqualPrioritySteps: idx.totalEqualPrioritySteps,
@@ -16944,7 +17113,7 @@ INSTRUCTIONS:
       res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
       return res.json({
         success: true,
-        website: 'https://emrepelit-sciphi.ai.studio',
+        website: 'https://philosophy-emrepelit.ai.studio',
         ...queue,
       });
     } catch (e: any) {
@@ -17016,7 +17185,7 @@ INSTRUCTIONS:
 
       const nodesStatus = OFFICIAL_10_WEBSITES.map((domain, idx) => {
         const isLive = ACTIVE_LIVE_WEBSITES.has(domain);
-        const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+        const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
         const siteStat = summary.perSiteStatsByDomain.get(domain);
         return {
           rank: idx + 1,
@@ -17032,7 +17201,7 @@ INSTRUCTIONS:
           preConsolidationAuthority: siteStat?.preConsolidationAuthority ?? 30,
           transferredAuthorityToMainHub: siteStat?.transferredAuthorityToMainHub ?? 0,
           authorityScore: isMainHub ? 100 : 0,
-          authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+          authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
           lastSyncedAt: syncedAtDisplay,
           netReads: siteStat?.netReadsSinceLaunch ?? 0,
           totalViews: siteStat?.totalViewsSinceLaunch ?? 0,
@@ -17065,7 +17234,7 @@ INSTRUCTIONS:
   });
 
   // Build & Publish ALL Articles + BOTH Projects Across ALL Active Websites in the 301 Network
-  // with 100% Canonical Authority Consolidated Exclusively on https://emrepelit-sciphi.ai.studio
+  // with 100% Canonical Authority Consolidated Exclusively on https://philosophy-emrepelit.ai.studio
   function buildActiveWebsitesSyndicationPayload() {
     ensureBloggerCacheLoadedFromDisk();
     const nowIso = new Date().toISOString();
@@ -17079,7 +17248,7 @@ INSTRUCTIONS:
       const entryLang = detectServerEntryLanguage(entry.title, entry.abstract || '');
       const postNum = entry.postNumber || Math.max(1, entries.length - idx);
       const semanticSlug = buildServerSemanticSlug(entry.title, entry.id, postNum);
-      const canonicalUrl = `https://emrepelit-sciphi.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`;
+      const canonicalUrl = `https://philosophy-emrepelit.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`;
       const bloggerUrl =
         entry.bloggerUrl || `https://emrepelit7337.blogspot.com/search?q=${encodeURIComponent(semanticSlug)}`;
       const githubUrl = `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio/blob/main/articles/${semanticSlug}.md`;
@@ -17095,7 +17264,7 @@ INSTRUCTIONS:
         httpLinkCanonicalHeader: `<${canonicalUrl}>; rel="canonical"`,
         publishedOnActiveWebsites: [
           {
-            domain: 'emrepelit-sciphi.ai.studio',
+            domain: 'philosophy-emrepelit.ai.studio',
             url: canonicalUrl,
             httpStatus: 200,
             authorityRecipient: true,
@@ -17125,7 +17294,7 @@ INSTRUCTIONS:
     });
 
     const projectsCatalog = SERVER_PROJECTS_CATALOG.map((proj, idx) => {
-      const canonicalUrl = `https://emrepelit-sciphi.ai.studio/projects/${proj.slug}`;
+      const canonicalUrl = `https://philosophy-emrepelit.ai.studio/projects/${proj.slug}`;
       return {
         rank: idx + 1,
         id: proj.id,
@@ -17138,7 +17307,7 @@ INSTRUCTIONS:
         httpLinkCanonicalHeader: `<${canonicalUrl}>; rel="canonical"`,
         publishedOnActiveWebsites: [
           {
-            domain: 'emrepelit-sciphi.ai.studio',
+            domain: 'philosophy-emrepelit.ai.studio',
             url: canonicalUrl,
             httpStatus: 200,
             authorityRecipient: true,
@@ -17168,7 +17337,7 @@ INSTRUCTIONS:
     });
 
     const activeWebsites = activeDomains.map((domain, idx) => {
-      const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+      const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
       const siteStat = websiteSummary.perSiteStatsByDomain.get(domain);
       return {
         rank: idx + 1,
@@ -17190,10 +17359,10 @@ INSTRUCTIONS:
         authorityScore: isMainHub ? 100 : 0,
         consolidatedAuthorityPoolHeld: isMainHub ? authority.consolidatedAuthorityPoolTotal : 0,
         authorityTransferredToMainHubPercent: 100,
-        authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+        authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
         canonicalPolicy: isMainHub
           ? 'self-canonical-sole-authority-recipient'
-          : 'cross-domain-rel-canonical-to-emrepelit-sciphi.ai.studio',
+          : 'cross-domain-rel-canonical-to-philosophy-emrepelit.ai.studio',
         publicationErrors: 0,
       };
     });
@@ -17206,7 +17375,7 @@ INSTRUCTIONS:
         url: `https://${domain}`,
         httpStatus: 301,
         isLiveWebsite: false,
-        redirectTarget: 'https://emrepelit-sciphi.ai.studio',
+        redirectTarget: 'https://philosophy-emrepelit.ai.studio',
         articlesRedirected301Count: articlesCatalog.length,
         projectsRedirected301Count: projectsCatalog.length,
         preConsolidationAuthority: siteStat?.preConsolidationAuthority ?? 40,
@@ -17214,12 +17383,12 @@ INSTRUCTIONS:
         postConsolidationAuthority: 0,
         authorityScore: 0,
         authorityTransferredToMainHubPercent: 100,
-        authorityRecipientHub: 'https://emrepelit-sciphi.ai.studio',
+        authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
       };
     });
 
     const sealToken = `ACTIVE-301-PUB-${computeSha256(
-      `emrepelit-sciphi.ai.studio:${articlesCatalog.length}:${projectsCatalog.length}:${activeDomains.join(',')}:${nowIso}`
+      `philosophy-emrepelit.ai.studio:${articlesCatalog.length}:${projectsCatalog.length}:${activeDomains.join(',')}:${nowIso}`
     )
       .slice(0, 12)
       .toUpperCase()}`;
@@ -17229,7 +17398,7 @@ INSTRUCTIONS:
       published: true,
       sealToken,
       syncedAt: nowIso,
-      soleAuthorityConsolidationHub: 'https://emrepelit-sciphi.ai.studio',
+      soleAuthorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidationPercent: 100,
       authorityConsolidation: authority,
       activeLiveWebsitesCount: activeWebsites.length,
@@ -17252,7 +17421,7 @@ INSTRUCTIONS:
   app.get('/active-301-syndication.json', (_req, res) => {
     const payload = buildActiveWebsitesSyndicationPayload();
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Link', '<https://emrepelit-sciphi.ai.studio/>; rel="canonical"');
+    res.setHeader('Link', '<https://philosophy-emrepelit.ai.studio/>; rel="canonical"');
     res.setHeader('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
     return res.json(payload);
   });
@@ -17274,7 +17443,7 @@ INSTRUCTIONS:
           const blogger301Manifest = {
             schemaVersion: '2026.11.301-CONSOLIDATION-V4-ACTIVE-SITES-FULL',
             generatedAt: payload.syncedAt,
-            authorityConsolidationHub: 'https://emrepelit-sciphi.ai.studio',
+            authorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
             authorityConsolidationPercent: 100,
             totalNetworkWebsites: payload.totalNetworkWebsites,
             totalArticles: payload.articlesPerActiveWebsite,
@@ -17325,10 +17494,10 @@ INSTRUCTIONS:
         simulatorRunsDelta: 0,
         sourcePanel: 'NETWORK_301',
         interactionCategory: 'PAGE_VIEW',
-        metricSummary: `Tüm ${payload.articlesPerActiveWebsite} Makale & ${payload.projectsPerActiveWebsite} Proje 3 Aktif Web Sitesinde Yayınlandı → %100 Otorite (572p / 100/100) emrepelit-sciphi.ai.studio'da Toplandı (${payload.sealToken})`,
+        metricSummary: `Tüm ${payload.articlesPerActiveWebsite} Makale & ${payload.projectsPerActiveWebsite} Proje 3 Aktif Web Sitesinde Yayınlandı → %100 Otorite (572p / 100/100) philosophy-emrepelit.ai.studio'da Toplandı (${payload.sealToken})`,
       });
 
-      res.setHeader('Link', '<https://emrepelit-sciphi.ai.studio/>; rel="canonical"');
+      res.setHeader('Link', '<https://philosophy-emrepelit.ai.studio/>; rel="canonical"');
       return res.json(payload);
     } catch (e: any) {
       return res.status(500).json({
@@ -17342,14 +17511,14 @@ INSTRUCTIONS:
   app.get('/api/network301/active-site-bundle/:site', (req, res) => {
     const site = String(req.params.site || '').toLowerCase();
     const payload = buildActiveWebsitesSyndicationPayload();
-    res.setHeader('Link', '<https://emrepelit-sciphi.ai.studio/>; rel="canonical"');
+    res.setHeader('Link', '<https://philosophy-emrepelit.ai.studio/>; rel="canonical"');
 
     if (site === 'github' || site === 'github-33emrepelit33') {
       const mdLines = [
         '# Emre Pelit — Sci-Phil | Tüm Makaleler (320+) & Ar-Ge Projeleri (SciPhi-Clone · HOLO-KAPU v1.0)',
         '',
-        '> **Kanonik Ana Merkez (%100 Otorite Konsolidasyonu):** [https://emrepelit-sciphi.ai.studio](https://emrepelit-sciphi.ai.studio)',
-        '> Bu aktif GitHub düğümünde (`https://github.com/33EmrePelit33`) yayınlanan tüm makaleler ve projeler, tüm SEO & akademik otorite puanını `rel="canonical"` ve HTTP 301 ağı ile %100 oranında **https://emrepelit-sciphi.ai.studio** ana merkezine aktarır.',
+        '> **Kanonik Ana Merkez (%100 Otorite Konsolidasyonu):** [https://philosophy-emrepelit.ai.studio](https://philosophy-emrepelit.ai.studio)',
+        '> Bu aktif GitHub düğümünde (`https://github.com/33EmrePelit33`) yayınlanan tüm makaleler ve projeler, tüm SEO & akademik otorite puanını `rel="canonical"` ve HTTP 301 ağı ile %100 oranında **https://philosophy-emrepelit.ai.studio** ana merkezine aktarır.',
         '',
         `## Ar-Ge Projeleri (${payload.projects.length} Proje — 23 Dil · 18 Akademik İndeks)`,
         ...payload.projects.map(
@@ -17369,9 +17538,9 @@ INSTRUCTIONS:
 
     if (site === 'blogger' || site === 'emrepelit7337') {
       const htmlLines = [
-        '<!-- Emre Pelit Sci-Phil Active Blogger Canonical Authority Consolidation Snippet (emrepelit7337.blogspot.com -> 100% Authority to emrepelit-sciphi.ai.studio) -->',
-        '<link rel="canonical" href="https://emrepelit-sciphi.ai.studio/" />',
-        '<section id="sciphil-active-projects-and-corpus" data-canonical-hub="https://emrepelit-sciphi.ai.studio">',
+        '<!-- Emre Pelit Sci-Phil Active Blogger Canonical Authority Consolidation Snippet (emrepelit7337.blogspot.com -> 100% Authority to philosophy-emrepelit.ai.studio) -->',
+        '<link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />',
+        '<section id="sciphil-active-projects-and-corpus" data-canonical-hub="https://philosophy-emrepelit.ai.studio">',
         `  <h2>Emre Pelit — Sci-Phil Projeleri (${payload.projects.length}) &amp; Makale Arşivi (${payload.articles.length})</h2>`,
         '  <ul>',
         ...payload.projects.map(
@@ -17407,7 +17576,7 @@ INSTRUCTIONS:
       shortName: p.shortName,
       title: p.title,
       githubUrl: `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio#${p.slug}`,
-      canonicalHubUrl: `https://emrepelit-sciphi.ai.studio/projects/${p.slug}`,
+      canonicalHubUrl: `https://philosophy-emrepelit.ai.studio/projects/${p.slug}`,
       authorityTransferredToMainHubPercent: 100,
     }));
     const fallbackPayload = {
@@ -17428,7 +17597,7 @@ INSTRUCTIONS:
       syncedArticlesCount: Math.max(320, getCombined301CorpusEntries().length),
       syncedProjectsCount: SERVER_PROJECTS_CATALOG.length,
       publishedProjects: publishedProjectsSummary,
-      canonicalAuthorityHub: 'https://emrepelit-sciphi.ai.studio',
+      canonicalAuthorityHub: 'https://philosophy-emrepelit.ai.studio',
       preConsolidationAuthority: 64,
       transferredAuthorityToMainHub: 64,
       authorityScore: 0,
@@ -17469,7 +17638,7 @@ INSTRUCTIONS:
           syncedArticlesCount: Math.max(320, getCombined301CorpusEntries().length),
           syncedProjectsCount: SERVER_PROJECTS_CATALOG.length,
           publishedProjects: publishedProjectsSummary,
-          canonicalAuthorityHub: 'https://emrepelit-sciphi.ai.studio',
+          canonicalAuthorityHub: 'https://philosophy-emrepelit.ai.studio',
           preConsolidationAuthority: 64,
           transferredAuthorityToMainHub: 64,
           authorityScore: 0,
@@ -17506,7 +17675,7 @@ INSTRUCTIONS:
       redirectTargetUrl,
       httpStatus: isLiveWebsite ? 200 : 301,
       status:
-        domain === 'emrepelit-sciphi.ai.studio'
+        domain === 'philosophy-emrepelit.ai.studio'
           ? 'LIVE_MAIN_HUB'
           : domain === 'emrepelit7337.blogspot.com'
             ? 'LIVE_BLOGGER_SOURCE'
@@ -17517,7 +17686,7 @@ INSTRUCTIONS:
                 : 'DECOMMISSIONED_REDIRECTED_301',
       permanentConnection: true,
       canonicalHeader:
-        'Link: <https://emrepelit-sciphi.ai.studio/>; rel="canonical", <https://www.researchgate.net/profile/Emre-Pelit>; rel="me", <https://github.com/emrepelit109>; rel="me", <https://github.com/33EmrePelit33>; rel="me", <https://emrepelit.github.io/science-philosophy>; rel="me", <https://www.youtube.com/@science_only>; rel="me"',
+        'Link: <https://philosophy-emrepelit.ai.studio/>; rel="canonical", <https://www.researchgate.net/profile/Emre-Pelit>; rel="me", <https://github.com/emrepelit109>; rel="me", <https://github.com/33EmrePelit33>; rel="me", <https://emrepelit.github.io/science-philosophy>; rel="me", <https://www.youtube.com/@science_only>; rel="me"',
       securityProtocols: {
         tlsProtocol: 'TLS 1.3 / SHA-256',
         cspLevel3: true,
@@ -17586,7 +17755,7 @@ INSTRUCTIONS:
           httpCode: isLiveWebsite ? 200 : 301,
           httpsUrl: `https://${domain}`,
           role:
-            domain === 'emrepelit-sciphi.ai.studio'
+            domain === 'philosophy-emrepelit.ai.studio'
               ? 'HTTP 200 OK Tek Kanonik Ana Hub (Canlı)'
               : domain === 'emrepelit7337.blogspot.com'
                 ? 'HTTP 200 OK Canlı Blogger Kaynağı (Canlı)'

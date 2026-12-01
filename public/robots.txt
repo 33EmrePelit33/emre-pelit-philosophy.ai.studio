@@ -91,10 +91,10 @@ Allow: /
 Disallow: /api/
 Disallow: /*?section=
 
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap_index.xml
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap.xml
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap-articles.xml
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap-scholar.xml
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap-projects.xml
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/rss.xml
-Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/atom.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/sitemap_index.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/sitemap.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/sitemap-articles.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/sitemap-scholar.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/sitemap-projects.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/rss.xml
+Sitemap: https://philosophy-emrepelit.ai.studio/atom.xml

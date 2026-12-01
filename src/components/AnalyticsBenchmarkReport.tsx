@@ -1355,7 +1355,7 @@ function buildTop100List(
         rank: pos,
         contentWeightedRank: rankInfo.contentWeightedRank,
         contentAgnosticRank: rankInfo.contentAgnosticRank,
-        domain: 'emrepelit-sciphi.ai.studio',
+        domain: 'philosophy-emrepelit.ai.studio',
         name: 'Emre Pelit — Sci-Phil Ana Hub & 10-Düğüm 301 Ağı (Bu Web Sitesi)',
         authorOrTeam: 'Emre Pelit (Münhasır Tek Yazar · %100 Özgün Telif)',
         region,
@@ -1589,7 +1589,7 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-bold bg-emerald-400 text-slate-950 rounded-xs">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>
-                CANLI VERİ KAYNAĞI: emrepelit-sciphi.ai.studio/#analytics ({cumulative.netReads.toLocaleString('tr-TR')} OKUNMA)
+                CANLI VERİ KAYNAĞI: philosophy-emrepelit.ai.studio/#analytics ({cumulative.netReads.toLocaleString('tr-TR')} OKUNMA)
               </span>
             </span>
           </div>
@@ -1621,10 +1621,10 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
 
         <div className="space-y-2">
           <h4 className="text-lg sm:text-xl font-editorial font-bold text-white">
-            emrepelit-sciphi.ai.studio Web Sitesinin #analytics İstatistiklerine Göre Kendi Nişinde ve Genel Nişlerde (Aynı Yaş &amp; Farklı Yaş) Türkiye, Avrupa, Asya, Amerika ve Global Sıralama Raporu
+            philosophy-emrepelit.ai.studio Web Sitesinin #analytics İstatistiklerine Göre Kendi Nişinde ve Genel Nişlerde (Aynı Yaş &amp; Farklı Yaş) Türkiye, Avrupa, Asya, Amerika ve Global Sıralama Raporu
           </h4>
           <p className="text-xs text-slate-300 leading-relaxed">
-            Bu rapor, <strong>emrepelit-sciphi.ai.studio/#analytics</strong> panelindeki canlı kümülatif verileri (<strong>{cumulative.netReads.toLocaleString('tr-TR')} Net Okunma</strong>, <strong>{cumulative.uniqueReaders.toLocaleString('tr-TR')} Tekil Okur</strong>, <strong>{cumulative.readingHours.toLocaleString('tr-TR')} sa {cumulative.readingMins} dk Okuma Süresi</strong>, <strong>{cumulative.audioHours.toLocaleString('tr-TR')} sa {cumulative.audioMins} dk Sesli Dinleme</strong>, <strong>{cumulative.simulatorRuns.toLocaleString('tr-TR')} İnteraktif Simülatör Çalıştırması</strong>, <strong>{totalArticlesCount} Özgün Makale</strong>, <strong>11 Tam Senkron Düğüm (3 Canlı: Ana Hub + Blogger + GitHub 33EmrePelit33 · 8 Senkronize 301 Düğümü)</strong>, <strong>12 Dünya Dili / {(totalArticlesCount * 12 + 120).toLocaleString('tr-TR')}+ Kanonik URL</strong>) temel alarak web sitenizi; <strong>1) Kendi Nişinde (Sci-Phil)</strong>, <strong>2) Genel Nişte Aynı Yaş (2026 Açılışlı) &amp; Farklı Nişte</strong> ve <strong>3) Genel Nişte Farklı Yaş (1–25 Yıllık) &amp; Farklı Nişte</strong> olmak üzere <strong>Türkiye, Avrupa, Asya, Amerika ve Global</strong> ölçekte <strong>Tek Kişi (Solo)</strong> ve <strong>Ekip (Team)</strong> blogları arasında hem <strong>İçerik Dikkate Alınarak</strong> hem de <strong>İçerik Bağımsız (Saf Trafik)</strong> olarak ayrı ayrı sıralar ve ilk 100 basamağı gösterir.
+            Bu rapor, <strong>philosophy-emrepelit.ai.studio/#analytics</strong> panelindeki canlı kümülatif verileri (<strong>{cumulative.netReads.toLocaleString('tr-TR')} Net Okunma</strong>, <strong>{cumulative.uniqueReaders.toLocaleString('tr-TR')} Tekil Okur</strong>, <strong>{cumulative.readingHours.toLocaleString('tr-TR')} sa {cumulative.readingMins} dk Okuma Süresi</strong>, <strong>{cumulative.audioHours.toLocaleString('tr-TR')} sa {cumulative.audioMins} dk Sesli Dinleme</strong>, <strong>{cumulative.simulatorRuns.toLocaleString('tr-TR')} İnteraktif Simülatör Çalıştırması</strong>, <strong>{totalArticlesCount} Özgün Makale</strong>, <strong>11 Tam Senkron Düğüm (3 Canlı: Ana Hub + Blogger + GitHub 33EmrePelit33 · 8 Senkronize 301 Düğümü)</strong>, <strong>12 Dünya Dili / {(totalArticlesCount * 12 + 120).toLocaleString('tr-TR')}+ Kanonik URL</strong>) temel alarak web sitenizi; <strong>1) Kendi Nişinde (Sci-Phil)</strong>, <strong>2) Genel Nişte Aynı Yaş (2026 Açılışlı) &amp; Farklı Nişte</strong> ve <strong>3) Genel Nişte Farklı Yaş (1–25 Yıllık) &amp; Farklı Nişte</strong> olmak üzere <strong>Türkiye, Avrupa, Asya, Amerika ve Global</strong> ölçekte <strong>Tek Kişi (Solo)</strong> ve <strong>Ekip (Team)</strong> blogları arasında hem <strong>İçerik Dikkate Alınarak</strong> hem de <strong>İçerik Bağımsız (Saf Trafik)</strong> olarak ayrı ayrı sıralar ve ilk 100 basamağı gösterir.
           </p>
           <div className="bg-slate-900/90 border border-amber-400/50 px-3 py-2 rounded-xs text-[11px] font-mono text-amber-200 leading-relaxed">
             <strong>Kıyaslama Metodolojisi Şeffaflık Notu:</strong> Bu bölümdeki rakip satırları, tahmini trafik eğrileri ve bileşik sıralama puanları (DA / İçerik / Trafik Endeksi) kamuya açık özellik matrisleri ve kendi sunucu telemetrimiz temel alınarak üretilmiş <strong>model tabanlı karşılaştırmalı öngörülerdir</strong>; bağımsız üçüncü taraf denetlenmiş trafik kayıtları değildir.
@@ -2103,7 +2103,7 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
               </span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              <strong>emrepelit-sciphi.ai.studio</strong> web sitesinin <em>Quanta Magazine, Aeon, LessWrong, Astral Codex Ten, Wait But Why, Sabine Hossenfelder (Backreaction), Sean Carroll, Evrim Ağacı, Bilim Fili, Distill.pub, Paul Graham, Stratechery</em> gibi yerel ve küresel rakipleriyle içerik mimarisi açısından madde madde karşılaştırması:
+              <strong>philosophy-emrepelit.ai.studio</strong> web sitesinin <em>Quanta Magazine, Aeon, LessWrong, Astral Codex Ten, Wait But Why, Sabine Hossenfelder (Backreaction), Sean Carroll, Evrim Ağacı, Bilim Fili, Distill.pub, Paul Graham, Stratechery</em> gibi yerel ve küresel rakipleriyle içerik mimarisi açısından madde madde karşılaştırması:
             </p>
           </div>
 
@@ -2122,7 +2122,7 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
                   <strong className="text-emerald-300 block">
                     1) Çift Katmanlı Epistemik Açıklama (Sıfır Ön Bilgi + Profesyonel Katman):
                   </strong>
-                  Diğer bloglar (Quanta, Aeon, LessWrong, Evrim Ağacı) tek bir okur seviyesine göre metin yayımlarken, <code>emrepelit-sciphi.ai.studio</code> her makalenin analiz sayfasında önce <strong>konu hakkında hiç bilgisi olmayanlar için günlük hayat analojili açıklama</strong>, ardından <strong>profesyoneller ve akademisyenler için ileri düzey metodolojik ve literatür sentezi</strong> sunar.
+                  Diğer bloglar (Quanta, Aeon, LessWrong, Evrim Ağacı) tek bir okur seviyesine göre metin yayımlarken, <code>philosophy-emrepelit.ai.studio</code> her makalenin analiz sayfasında önce <strong>konu hakkında hiç bilgisi olmayanlar için günlük hayat analojili açıklama</strong>, ardından <strong>profesyoneller ve akademisyenler için ileri düzey metodolojik ve literatür sentezi</strong> sunar.
                 </div>
 
                 <div className="bg-slate-950/90 border border-emerald-500/40 p-2.5 rounded-xs">
@@ -2157,7 +2157,7 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
                   <strong className="text-emerald-300 block">
                     6) Tek Kanonik Ana Hub (2 Canlı Site + 8 Emekli HTTP 301) ve 12 Dilde {(totalArticlesCount * 12).toLocaleString('tr-TR')}+ Kanonik URL:
                   </strong>
-                  Tekil bloglar tek bir alan adıyla sınırlıyken, <code>emrepelit-sciphi.ai.studio</code> ağdaki 8 eski uydu alan adını kalıcı sunucu taraflı HTTP 301 ile üzerinde konsolide ederek tek kanonik merkez haline gelmiştir; yalnızca Ana Hub ve <code>emrepelit7337.blogspot.com</code> canlı kalırken tüm {totalArticlesCount} makale (önceki bilimsel araştırmalar + named scientists + yerleşik kabuller dahil) 12 dilde (<strong>{(totalArticlesCount * 12).toLocaleString('tr-TR')}+ kanonik dil URL’si</strong>) Google, tüm tarayıcılar ve keşif servislerinde indekslenmiştir.
+                  Tekil bloglar tek bir alan adıyla sınırlıyken, <code>philosophy-emrepelit.ai.studio</code> ağdaki 8 eski uydu alan adını kalıcı sunucu taraflı HTTP 301 ile üzerinde konsolide ederek tek kanonik merkez haline gelmiştir; yalnızca Ana Hub ve <code>emrepelit7337.blogspot.com</code> canlı kalırken tüm {totalArticlesCount} makale (önceki bilimsel araştırmalar + named scientists + yerleşik kabuller dahil) 12 dilde (<strong>{(totalArticlesCount * 12).toLocaleString('tr-TR')}+ kanonik dil URL’si</strong>) Google, tüm tarayıcılar ve keşif servislerinde indekslenmiştir.
                 </div>
               </div>
             </div>
@@ -2183,7 +2183,7 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
                   <strong className="text-amber-300 block">
                     2) Çok Yazarlı Açık Topluluk Forumu ve Okur Tartışma Ağaçları (Threaded Forums):
                   </strong>
-                  <em>LessWrong, Astral Codex Ten</em> ve <em>Evrim Ağacı</em> gibi platformlarda binlerce üyenin kendi arasında tartıştığı, oy verdiği (karma/upvote) açık sosyal forum bölümleri bulunur. <code>emrepelit-sciphi.ai.studio</code> ise <strong>%100 Emre Pelit münhasır yazarlığında</strong> otoriter bir akademik enstitü olarak tasarlandığından açık forum kirliliği yerine <strong>7/24 Soru-Cevap Motoru + Doğrudan Yazar E-Posta Sistemi (<code>emrepelit39@gmail.com</code>)</strong> kullanmaktadır.
+                  <em>LessWrong, Astral Codex Ten</em> ve <em>Evrim Ağacı</em> gibi platformlarda binlerce üyenin kendi arasında tartıştığı, oy verdiği (karma/upvote) açık sosyal forum bölümleri bulunur. <code>philosophy-emrepelit.ai.studio</code> ise <strong>%100 Emre Pelit münhasır yazarlığında</strong> otoriter bir akademik enstitü olarak tasarlandığından açık forum kirliliği yerine <strong>7/24 Soru-Cevap Motoru + Doğrudan Yazar E-Posta Sistemi (<code>emrepelit39@gmail.com</code>)</strong> kullanmaktadır.
                 </div>
 
                 <div className="bg-slate-950/90 border border-amber-500/40 p-2.5 rounded-xs">
@@ -2204,7 +2204,7 @@ export const AnalyticsBenchmarkReport: React.FC<AnalyticsBenchmarkReportProps> =
                   <strong className="text-amber-300 block">
                     5) Basılı Kitap / Dergi Arşivi ve Ticari Sponsorluk Katmanı:
                   </strong>
-                  <em>Nautilus, Philosophy Now</em> ve <em>HBR</em> gibi ekip bloglarında basılı dergi satışı, ücretli abonelik duvarı (paywall) ve kurumsal sponsorluklar yer alırken, <code>emrepelit-sciphi.ai.studio</code> <strong>%100 Açık Erişim (Open-Access)</strong> ilkesiyle tüm içerik, denklem ve simülasyonları ücretsiz sunmaktadır.
+                  <em>Nautilus, Philosophy Now</em> ve <em>HBR</em> gibi ekip bloglarında basılı dergi satışı, ücretli abonelik duvarı (paywall) ve kurumsal sponsorluklar yer alırken, <code>philosophy-emrepelit.ai.studio</code> <strong>%100 Açık Erişim (Open-Access)</strong> ilkesiyle tüm içerik, denklem ve simülasyonları ücretsiz sunmaktadır.
                 </div>
               </div>
             </div>

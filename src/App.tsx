@@ -93,6 +93,7 @@ import { ArticleUniqueVisual } from './components/ArticleUniqueVisual';
 import { ArticleTopicAnimation } from './components/ArticleTopicAnimation';
 import { ArticleStructuredCompanion } from './components/ArticleStructuredCompanion';
 import { FounderLockedIndexingModal } from './components/FounderLockedIndexingModal';
+import { LaboratoryAmbientBackdrop } from './components/LaboratoryAmbientBackdrop';
 
 // Performance: Lazy-load heavy interactive article sub-modules so initial JS bundle & hydration stay fast
 const ScientificPlate = lazy(() =>
@@ -260,7 +261,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `2 Canlı Web Sitesi (Ana Hub + Blogger) & 8 Emekli 301 Kaydı (${active}/${total} Düğüm Mutabakatı)`,
     publishedOn10SitesDesc:
-      'Bu makale canlı Ana Hub (emrepelit-sciphi.ai.studio) ve canlı Blogger kaynağı (emrepelit7337.blogspot.com) üzerinde yayındadır; 8 eski alan adı HTTP 301 ile tek merkeze yönlendirilmiştir:',
+      'Bu makale canlı Ana Hub (philosophy-emrepelit.ai.studio) ve canlı Blogger kaynağı (emrepelit7337.blogspot.com) üzerinde yayındadır; 8 eski alan adı HTTP 301 ile tek merkeze yönlendirilmiştir:',
     publicationUrlLabel: 'Yayın URL:',
     canonicalCounterpartBtn: 'Ana Hub Karşılığı ↗',
     mainAuthorityCenterLabel: 'Ana Otorite Merkezi & Kanonik Bağlantı:',
@@ -299,7 +300,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `All 10 Official 301 Network Publication & Canonical Records (${active}/${total} Live)`,
     publishedOn10SitesDesc:
-      'All 10 official 301/canonical network nodes carrying this essay (100% authority consolidates solely on emrepelit-sciphi.ai.studio):',
+      'All 10 official 301/canonical network nodes carrying this essay (100% authority consolidates solely on philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'Published URL:',
     canonicalCounterpartBtn: 'Main Hub Canonical ↗',
     mainAuthorityCenterLabel: 'Main Authority & Canonical Center:',
@@ -338,7 +339,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `Registros Canónicos de los 10 Sitios Oficiales 301 (${active}/${total} en Vivo)`,
     publishedOn10SitesDesc:
-      'Los 10 sitios web oficiales de la red 301 que distribuyen este ensayo (la autoridad canónica se consolida al 100% en emrepelit-sciphi.ai.studio):',
+      'Los 10 sitios web oficiales de la red 301 que distribuyen este ensayo (la autoridad canónica se consolida al 100% en philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'URL de Publicación:',
     canonicalCounterpartBtn: 'Enlace al Hub Principal ↗',
     mainAuthorityCenterLabel: 'Centro Canónico Principal:',
@@ -377,7 +378,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `Kanonische Register aller 10 Offiziellen 301-Websites (${active}/${total} Aktiv)`,
     publishedOn10SitesDesc:
-      'Alle 10 offiziellen 301-Netzwerk-Knoten dieses Essays (100 % Autorität bündelt sich auf emrepelit-sciphi.ai.studio):',
+      'Alle 10 offiziellen 301-Netzwerk-Knoten dieses Essays (100 % Autorität bündelt sich auf philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'Publikations-URL:',
     canonicalCounterpartBtn: 'Zum Haupt-Hub ↗',
     mainAuthorityCenterLabel: 'Kanonisches Hauptzentrum:',
@@ -416,7 +417,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `Registres Canoniques des 10 Sites Officiels 301 (${active}/${total} En Ligne)`,
     publishedOn10SitesDesc:
-      'Les 10 sites officiels du réseau 301 diffusant cet essai (100 % de l’autorité est consolidée sur emrepelit-sciphi.ai.studio) :',
+      'Les 10 sites officiels du réseau 301 diffusant cet essai (100 % de l’autorité est consolidée sur philosophy-emrepelit.ai.studio) :',
     publicationUrlLabel: 'URL de Publication :',
     canonicalCounterpartBtn: 'Version Hub Principal ↗',
     mainAuthorityCenterLabel: 'Centre d’Autorité Canonique :',
@@ -455,7 +456,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `Канонические записи на 10 официальных сайтах сети 301 (${active}/${total})`,
     publishedOn10SitesDesc:
-      'Все 10 официальных сайтов сети 301, публикующих данную статью (100% авторитета объединяется на emrepelit-sciphi.ai.studio):',
+      'Все 10 официальных сайтов сети 301, публикующих данную статью (100% авторитета объединяется на philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'URL публикации:',
     canonicalCounterpartBtn: 'На главный хаб ↗',
     mainAuthorityCenterLabel: 'Главный канонический центр:',
@@ -494,7 +495,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `سجلات النشر على المواقع الرسمية الـ 10 (${active}/${total} متاح)`,
     publishedOn10SitesDesc:
-      'المواقع الرسمية الـ 10 المتصلة بشبكة 301 لهذا المقال (تتجمع 100% من السلطة الأساسية في emrepelit-sciphi.ai.studio):',
+      'المواقع الرسمية الـ 10 المتصلة بشبكة 301 لهذا المقال (تتجمع 100% من السلطة الأساسية في philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'رابط النشر:',
     canonicalCounterpartBtn: 'المركز الرئيسي ↗',
     mainAuthorityCenterLabel: 'المركز الأساسي للسلطة العلمية:',
@@ -533,7 +534,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `全部 10 个官方 301 网站发布与规范记录 (${active}/${total})`,
     publishedOn10SitesDesc:
-      '收录本文的 10 个官方 301 网络站点（100% 规范权重归集于 emrepelit-sciphi.ai.studio）：',
+      '收录本文的 10 个官方 301 网络站点（100% 规范权重归集于 philosophy-emrepelit.ai.studio）：',
     publicationUrlLabel: '发布网址：',
     canonicalCounterpartBtn: '打开主枢纽 ↗',
     mainAuthorityCenterLabel: '规范权威中心：',
@@ -572,7 +573,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `公式301ネットワーク全10サイトの公開・正規記録 (${active}/${total})`,
     publishedOn10SitesDesc:
-      '本論文を公開している公式10サイト一覧（正規評価の100%は emrepelit-sciphi.ai.studio に集約されます）：',
+      '本論文を公開している公式10サイト一覧（正規評価の100%は philosophy-emrepelit.ai.studio に集約されます）：',
     publicationUrlLabel: '公開URL:',
     canonicalCounterpartBtn: 'メインハブを開く ↗',
     mainAuthorityCenterLabel: '正規オーソリティ中心:',
@@ -611,7 +612,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `Registros Canônicos nos 10 Sites Oficiais 301 (${active}/${total} Ativos)`,
     publishedOn10SitesDesc:
-      'Os 10 sites oficiais da rede 301 onde este ensaio é publicado (100% da autoridade consolida-se em emrepelit-sciphi.ai.studio):',
+      'Os 10 sites oficiais da rede 301 onde este ensaio é publicado (100% da autoridade consolida-se em philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'URL Publicada:',
     canonicalCounterpartBtn: 'Abrir no Hub Principal ↗',
     mainAuthorityCenterLabel: 'Centro de Autoridade Canônica:',
@@ -650,7 +651,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `Registri Canonici sui 10 Siti Ufficiali 301 (${active}/${total} Attivi)`,
     publishedOn10SitesDesc:
-      'Tutti i 10 siti ufficiali della rete 301 che ospitano questo saggio (100% dell’autorità converge su emrepelit-sciphi.ai.studio):',
+      'Tutti i 10 siti ufficiali della rete 301 che ospitano questo saggio (100% dell’autorità converge su philosophy-emrepelit.ai.studio):',
     publicationUrlLabel: 'URL Pubblicazione:',
     canonicalCounterpartBtn: 'Apri su Hub Principale ↗',
     mainAuthorityCenterLabel: 'Centro Canonico Principale:',
@@ -689,7 +690,7 @@ const APP_CHROME_I18N: Record<
     publishedOn10SitesHeading: (active: number, total: number) =>
       `공식 301 네트워크 10개 사이트 게시 및 정규 기록 (${active}/${total})`,
     publishedOn10SitesDesc:
-      '본 논문이 게시된 공식 10개 301 네트워크 사이트 (정규 권위 100%는 emrepelit-sciphi.ai.studio 로 통합됩니다):',
+      '본 논문이 게시된 공식 10개 301 네트워크 사이트 (정규 권위 100%는 philosophy-emrepelit.ai.studio 로 통합됩니다):',
     publicationUrlLabel: '게시 URL:',
     canonicalCounterpartBtn: '메인 허브로 이동 ↗',
     mainAuthorityCenterLabel: '정규 권위 중심지:',
@@ -724,7 +725,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Språkkataloger (23 språk):',
     fullArchiveLabel: 'Fullt arkiv',
     publishedOn10SitesHeading: (active: number, total: number) => `Offisiell 301-nettverkspublisering (${active}/${total})`,
-    publishedOn10SitesDesc: 'Offisielle 301-nettverksnoder med 100 % kanonisk autoritet samlet på emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Offisielle 301-nettverksnoder med 100 % kanonisk autoritet samlet på philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Publiserings-URL:',
     canonicalCounterpartBtn: 'Gå til hovednav ↗',
     mainAuthorityCenterLabel: 'Kanonisk autoritetssenter:',
@@ -759,7 +760,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Tungumálasvæði (23 tungumál):',
     fullArchiveLabel: 'Allt safnið',
     publishedOn10SitesHeading: (active: number, total: number) => `Opinber 301-netútgáfa (${active}/${total})`,
-    publishedOn10SitesDesc: 'Opinberir 301-nethnútar sameinaðir í emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Opinberir 301-nethnútar sameinaðir í philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Útgáfuslóð:',
     canonicalCounterpartBtn: 'Opna aðalmiðstöð ↗',
     mainAuthorityCenterLabel: 'Aðalmiðstöð:',
@@ -794,7 +795,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Sprogmapper (23 sprog):',
     fullArchiveLabel: 'Fuldt arkiv',
     publishedOn10SitesHeading: (active: number, total: number) => `Officiel 301-netværkspublicering (${active}/${total})`,
-    publishedOn10SitesDesc: 'Officielle 301-netværksnoder med kanonisk autoritet samlet på emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Officielle 301-netværksnoder med kanonisk autoritet samlet på philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Publicerings-URL:',
     canonicalCounterpartBtn: 'Gå til hovedhub ↗',
     mainAuthorityCenterLabel: 'Kanonisk autoritetscenter:',
@@ -829,7 +830,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Språkkataloger (23 språk):',
     fullArchiveLabel: 'Hela arkivet',
     publishedOn10SitesHeading: (active: number, total: number) => `Officiell 301-nätverkspublicering (${active}/${total})`,
-    publishedOn10SitesDesc: 'Officiella 301-nätverksnoder samlade på emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Officiella 301-nätverksnoder samlade på philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Publicerings-URL:',
     canonicalCounterpartBtn: 'Öppna huvudnav ↗',
     mainAuthorityCenterLabel: 'Kanoniskt auktoritetscentrum:',
@@ -864,7 +865,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Taalmappen (23 talen):',
     fullArchiveLabel: 'Volledig archief',
     publishedOn10SitesHeading: (active: number, total: number) => `Officiële 301-netwerkpublicatie (${active}/${total})`,
-    publishedOn10SitesDesc: 'Officiële 301-netwerkknooppunten geconsolideerd op emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Officiële 301-netwerkknooppunten geconsolideerd op philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Publicatie-URL:',
     canonicalCounterpartBtn: 'Naar hoofdhub ↗',
     mainAuthorityCenterLabel: 'Kanoniek autoriteitscentrum:',
@@ -899,7 +900,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Kielihakemistot (23 kieltä):',
     fullArchiveLabel: 'Koko arkisto',
     publishedOn10SitesHeading: (active: number, total: number) => `Virallinen 301-verkkojulkaisu (${active}/${total})`,
-    publishedOn10SitesDesc: 'Viralliset 301-verkkosolmut yhdistetty osoitteeseen emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Viralliset 301-verkkosolmut yhdistetty osoitteeseen philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Julkaisu-URL:',
     canonicalCounterpartBtn: 'Siirry pääkeskukseen ↗',
     mainAuthorityCenterLabel: 'Kanoninen pääkeskus:',
@@ -934,7 +935,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Eolairí Teanga (23 Teanga):',
     fullArchiveLabel: 'Cartlann Iomlán',
     publishedOn10SitesHeading: (active: number, total: number) => `Foilsiú Oifigiúil Líonra 301 (${active}/${total})`,
-    publishedOn10SitesDesc: 'Nóid oifigiúla líonra 301 comhdhlúite ar emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Nóid oifigiúla líonra 301 comhdhlúite ar philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'URL Foilsithe:',
     canonicalCounterpartBtn: 'Téigh go Príomh-Mhol ↗',
     mainAuthorityCenterLabel: 'Ionad Údaráis Canónach:',
@@ -969,7 +970,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Sprooch-Verzeechnisser (23 Sproochen):',
     fullArchiveLabel: 'Komplett Archiv',
     publishedOn10SitesHeading: (active: number, total: number) => `Offiziell 301-Netz-Publikatioun (${active}/${total})`,
-    publishedOn10SitesDesc: 'Offiziell 301-Netz-Knuet mat Autoritéit op emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Offiziell 301-Netz-Knuet mat Autoritéit op philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'Publikatiouns-URL:',
     canonicalCounterpartBtn: 'Op den Haapt-Hub ↗',
     mainAuthorityCenterLabel: 'Kanoneschen Autoritéitszentrum:',
@@ -1004,7 +1005,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Registers linguistics (23 linguas):',
     fullArchiveLabel: 'Archiv cumplet',
     publishedOn10SitesHeading: (active: number, total: number) => `Publicaziun uffiziala Rait 301 (${active}/${total})`,
-    publishedOn10SitesDesc: 'Nufs uffizials da la Rait 301 consolidats sin emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Nufs uffizials da la Rait 301 consolidats sin philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'URL da publicaziun:',
     canonicalCounterpartBtn: 'Ir al center principal ↗',
     mainAuthorityCenterLabel: 'Center d’autoritad canonic:',
@@ -1039,7 +1040,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'Direktori Bahasa (23 Bahasa):',
     fullArchiveLabel: 'Arkib Penuh',
     publishedOn10SitesHeading: (active: number, total: number) => `Penerbitan Rasmi Rangkaian 301 (${active}/${total})`,
-    publishedOn10SitesDesc: 'Nod rangkaian 301 rasmi yang disatukan ke emrepelit-sciphi.ai.studio:',
+    publishedOn10SitesDesc: 'Nod rangkaian 301 rasmi yang disatukan ke philosophy-emrepelit.ai.studio:',
     publicationUrlLabel: 'URL Penerbitan:',
     canonicalCounterpartBtn: 'Ke Hab Utama ↗',
     mainAuthorityCenterLabel: 'Pusat Autoriti Kanonik:',
@@ -1074,7 +1075,7 @@ const APP_CHROME_I18N: Record<
     langDirsLabel: 'மொழி அடைவுகள் (23 மொழிகள்):',
     fullArchiveLabel: 'முழு காப்பகம்',
     publishedOn10SitesHeading: (active: number, total: number) => `அதிகாரப்பூர்வ 301 வலையமைப்பு வெளியீடு (${active}/${total})`,
-    publishedOn10SitesDesc: 'emrepelit-sciphi.ai.studio முதன்மை மையத்தில் ஒருங்கிணைக்கப்பட்ட 301 முனைகள்:',
+    publishedOn10SitesDesc: 'philosophy-emrepelit.ai.studio முதன்மை மையத்தில் ஒருங்கிணைக்கப்பட்ட 301 முனைகள்:',
     publicationUrlLabel: 'வெளியீட்டு URL:',
     canonicalCounterpartBtn: 'முதன்மை மையத்திற்குச் செல் ↗',
     mainAuthorityCenterLabel: 'முதன்மை அதிகார மையம்:',
@@ -1450,7 +1451,7 @@ export default function App() {
     cumulativeReadsAfter?: number;
   }>({
     timestamp: '',
-    targetDomain: 'emrepelit-sciphi.ai.studio',
+    targetDomain: 'philosophy-emrepelit.ai.studio',
     summary: 'Doğrulanabilir Analitik Modu Aktif (GA4 / Plausible / Umami / GSC — 1:1 Gerçek Oturum Ölçümü)',
     syncSeq: 1,
     viewsDelta: 0,
@@ -1784,7 +1785,7 @@ export default function App() {
 
   const handleExportBookmarksJson = () => {
     const payload = {
-      platform: 'emrepelit-sciphi.ai.studio',
+      platform: 'philosophy-emrepelit.ai.studio',
       exportedAt: new Date().toISOString(),
       bookmarkedArticleIds,
       readArticleIds,
@@ -2180,7 +2181,7 @@ export default function App() {
     if (typeof document !== 'undefined' && typeof window !== 'undefined') {
       const CANONICAL_ORIGIN = window.location.hostname.endsWith('.run.app')
         ? window.location.origin
-        : 'https://emrepelit-sciphi.ai.studio';
+        : 'https://philosophy-emrepelit.ai.studio';
       const params = new URLSearchParams(window.location.search);
       const urlArticleId = params.get('article');
       const urlSectionParam = params.get('section')?.trim();
@@ -2442,9 +2443,9 @@ export default function App() {
             description: getLocalizedText(art.abstract, language).slice(0, 220),
             author: {
               '@type': 'Person',
-              '@id': 'https://emrepelit-sciphi.ai.studio/#emre-pelit',
+              '@id': 'https://philosophy-emrepelit.ai.studio/#emre-pelit',
               name: 'Emre Pelit',
-              url: 'https://emrepelit-sciphi.ai.studio/#emre-pelit',
+              url: 'https://philosophy-emrepelit.ai.studio/#emre-pelit',
               sameAs: [
                 'https://github.com/emrepelit109',
                 'https://github.com/33EmrePelit33',
@@ -2584,9 +2585,9 @@ export default function App() {
         const curHref = canonicalEl.getAttribute('href') || '';
         const allowedHostPrefix = window.location.hostname.endsWith('.run.app')
           ? window.location.origin
-          : 'https://emrepelit-sciphi.ai.studio';
+          : 'https://philosophy-emrepelit.ai.studio';
         if (
-          !curHref.startsWith('https://emrepelit-sciphi.ai.studio') &&
+          !curHref.startsWith('https://philosophy-emrepelit.ai.studio') &&
           !curHref.startsWith(allowedHostPrefix)
         ) {
           canonicalEl.setAttribute('href', `${allowedHostPrefix}/`);
@@ -3130,7 +3131,7 @@ export default function App() {
             LIVE_WEBSITES_SET.has(node.domain) || Boolean(node.isLiveWebsite);
           if (!isLiveNode) return node;
           const shouldApply = isMainHubTarget
-            ? node.domain === 'emrepelit-sciphi.ai.studio'
+            ? node.domain === 'philosophy-emrepelit.ai.studio'
             : node.domain === targetDomainOrAll || node.id === targetDomainOrAll;
           if (!shouldApply) return node;
 
@@ -3189,7 +3190,7 @@ export default function App() {
           const didChange =
             isLiveNode &&
             (isMainHubTarget
-              ? domain === 'emrepelit-sciphi.ai.studio'
+              ? domain === 'philosophy-emrepelit.ai.studio'
               : domain === targetDomainOrAll || node.id === targetDomainOrAll);
           nextMap[domain] = {
             domain,
@@ -3368,7 +3369,7 @@ export default function App() {
           headers: { 'Content-Type': 'application/json' },
           keepalive: true,
           body: JSON.stringify({
-            targetDomain: isAllSites ? 'emrepelit-sciphi.ai.studio' : targetDomainOrAll,
+            targetDomain: isAllSites ? 'philosophy-emrepelit.ai.studio' : targetDomainOrAll,
             targetArticleId: delta.targetArticleId,
             viewsDelta: vDelta,
             readsDelta: rDelta,
@@ -3631,7 +3632,7 @@ export default function App() {
     const articleParam = params.get('article') || '';
     const entryDomain = LIVE_WEBSITES_SET.has(sourceParam)
       ? sourceParam
-      : 'emrepelit-sciphi.ai.studio';
+      : 'philosophy-emrepelit.ai.studio';
     handleRecordAnalyticsMeasurement(
       entryDomain,
       {
@@ -4256,10 +4257,10 @@ export default function App() {
                 readTimeMinutes: entry.readTimeMinutes || 7,
                 author: 'Emre Pelit',
                 affiliation:
-                  'Münhasır Eser Sahibi • emrepelit-sciphi.ai.studio (Tek Kanonik Ana Hub) & emrepelit7337.blogspot.com',
+                  'Münhasır Eser Sahibi • philosophy-emrepelit.ai.studio (Tek Kanonik Ana Hub) & emrepelit7337.blogspot.com',
                 sourceOrigin: 'blogger-live',
                 bloggerUrl: entry.bloggerUrl,
-                canonicalHubUrl: `https://emrepelit-sciphi.ai.studio${localizedArticlePath}`,
+                canonicalHubUrl: `https://philosophy-emrepelit.ai.studio${localizedArticlePath}`,
                 publishedOnWebsites: OFFICIAL_10_WEBSITES,
                 figureNumber: figNum,
                 figureCaption: {
@@ -4375,7 +4376,7 @@ export default function App() {
                   const postNum = entry.postNumber || liveEntries.length - idx;
                   const articleId = entry.id || `blogger-post-${postNum}`;
                   const semanticSlug = buildSemanticArticleSlug(entry.title || '', articleId, postNum);
-                  const isMainHubNode = node.domain === 'emrepelit-sciphi.ai.studio';
+                  const isMainHubNode = node.domain === 'philosophy-emrepelit.ai.studio';
                   const isGitHub33Node = node.domain === 'github.com/33EmrePelit33';
                   const entryDetectedLang = detectEntrySourceLanguage(
                     entry.title || '',
@@ -4393,11 +4394,11 @@ export default function App() {
                     title: `${entry.title} (Emre Pelit • #${postNum})`,
                     publishedDate: entry.publishedAt || '2026-11-19',
                     sourceUrl,
-                    hubBacklinkUrl: `https://emrepelit-sciphi.ai.studio${localizedPath}`,
+                    hubBacklinkUrl: `https://philosophy-emrepelit.ai.studio${localizedPath}`,
                     hubAnchorText: isMainHubNode
                       ? `Canlı Ana Hub (HTTP 200 OK · %100 Otorite Merkezi) • Kanonik URL Yayında (#${postNum})`
                       : node.domain === 'emrepelit7337.blogspot.com'
-                        ? `Canlı Blogger CMS (HTTP 200 OK) → Kanonik Otorite emrepelit-sciphi.ai.studio (#${postNum})`
+                        ? `Canlı Blogger CMS (HTTP 200 OK) → Kanonik Otorite philosophy-emrepelit.ai.studio (#${postNum})`
                         : isGitHub33Node
                           ? `Canlı GitHub 33EmrePelit33 Düğümü (HTTP 200 OK · 10 Depo) → Ana Hub (#${postNum})`
                           : `${node.domain} (Tam Senkron · HTTP 301 → Ana Hub #${postNum})`,
@@ -4502,7 +4503,7 @@ export default function App() {
     const domainToCredit =
       sourceDomain && LIVE_WEBSITES_SET.has(sourceDomain)
         ? sourceDomain
-        : 'emrepelit-sciphi.ai.studio';
+        : 'philosophy-emrepelit.ai.studio';
 
     handleRecordAnalyticsMeasurement(
       domainToCredit,
@@ -4633,7 +4634,7 @@ export default function App() {
     const bib = `@article{Pelit_${article.id.replace(/[^a-zA-Z0-9]/g, '_')},
   author = {Emre Pelit},
   title = {{${getLocalizedText(article.title, language)}}},
-  journal = {Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (emrepelit-sciphi.ai.studio)},
+  journal = {Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (philosophy-emrepelit.ai.studio)},
   year = {${article.publishedAt.slice(0, 4)}},
   note = {Exclusive Authorship and Copyright: Emre Pelit},
   url = {${article.canonicalHubUrl}}
@@ -4649,7 +4650,7 @@ export default function App() {
 
   const handlePublishNewArticle = (newArt: Article, sourceNodeDomain?: string) => {
     const resolvedOriginNode =
-      sourceNodeDomain || newArt.originNodeDomain || 'emrepelit-sciphi.ai.studio';
+      sourceNodeDomain || newArt.originNodeDomain || 'philosophy-emrepelit.ai.studio';
     const nextArticleNum = Math.max(320, articles.length) + 1;
     const rawTitleStr = getLocalizedText(newArt.title, 'tr');
     const cleanId = newArt.id.startsWith('blogger-') ? newArt.id : `blogger-hub-${Date.now()}`;
@@ -4668,8 +4669,8 @@ export default function App() {
       originNodeDomain: resolvedOriginNode,
       author: 'Emre Pelit',
       affiliation:
-        `Münhasır Eser Sahibi • ${resolvedOriginNode} → 11 Düğüm Tam Senkron 301 Ağı (emrepelit-sciphi.ai.studio · emrepelit7337.blogspot.com · github.com/33EmrePelit33)`,
-      canonicalHubUrl: `https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(
+        `Münhasır Eser Sahibi • ${resolvedOriginNode} → 11 Düğüm Tam Senkron 301 Ağı (philosophy-emrepelit.ai.studio · emrepelit7337.blogspot.com · github.com/33EmrePelit33)`,
+      canonicalHubUrl: `https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(
         detectedNewLang,
         cleanSlug
       )}`,
@@ -4687,7 +4688,7 @@ export default function App() {
     const nextNodes = mergeMonotonicNetworkNodes(
       networkNodes,
       networkNodes.map((node) => {
-        const isMainHubNode = node.domain === 'emrepelit-sciphi.ai.studio';
+        const isMainHubNode = node.domain === 'philosophy-emrepelit.ai.studio';
         const isGitHub33Node = node.domain === 'github.com/33EmrePelit33';
         const localizedNewPath = getLocalizedArticlePath(detectedNewLang, cleanSlug);
         const sourceUrl =
@@ -4701,11 +4702,11 @@ export default function App() {
           title: `${rawTitleStr} (Emre Pelit • #${nextArticleNum})`,
           publishedDate: enrichedArt.publishedAt,
           sourceUrl,
-          hubBacklinkUrl: `https://emrepelit-sciphi.ai.studio${localizedNewPath}`,
+          hubBacklinkUrl: `https://philosophy-emrepelit.ai.studio${localizedNewPath}`,
           hubAnchorText: isMainHubNode
             ? `Canlı Ana Hub (HTTP 200 OK · %100 Otorite Merkezi) • Kaynak: ${resolvedOriginNode} (#${nextArticleNum})`
             : node.domain === 'emrepelit7337.blogspot.com'
-              ? `Canlı Blogger CMS (HTTP 200 OK) → Kanonik Otorite emrepelit-sciphi.ai.studio (#${nextArticleNum})`
+              ? `Canlı Blogger CMS (HTTP 200 OK) → Kanonik Otorite philosophy-emrepelit.ai.studio (#${nextArticleNum})`
               : isGitHub33Node
                 ? `Canlı GitHub 33EmrePelit33 Düğümü (HTTP 200 OK) → Ana Hub (#${nextArticleNum})`
                 : `${node.domain} (Tam Senkron · HTTP 301 → Ana Hub #${nextArticleNum})`,
@@ -4747,7 +4748,7 @@ export default function App() {
 
     const analyticsTarget = LIVE_WEBSITES_SET.has(resolvedOriginNode)
       ? resolvedOriginNode
-      : 'emrepelit-sciphi.ai.studio';
+      : 'philosophy-emrepelit.ai.studio';
 
     handleRecordAnalyticsMeasurement(
       analyticsTarget,
@@ -4866,7 +4867,7 @@ export default function App() {
         ? bodyParagraphs
         : [
             quickAbstract.trim() ||
-              `${quickTitle.trim()} — Emre Pelit tarafından kaleme alınan ve emrepelit-sciphi.ai.studio Tek Kanonik Ana Hub üzerinde 12 dilde yayınlanan özgün bilimsel ve felsefi çalışma.`,
+              `${quickTitle.trim()} — Emre Pelit tarafından kaleme alınan ve philosophy-emrepelit.ai.studio Tek Kanonik Ana Hub üzerinde 12 dilde yayınlanan özgün bilimsel ve felsefi çalışma.`,
           ];
     const effectiveAbstract =
       quickAbstract.trim() || effectiveParagraphs[0].slice(0, 420);
@@ -4895,14 +4896,14 @@ export default function App() {
       readTimeMinutes: Math.max(1, Math.ceil(effectiveParagraphs.join(' ').split(/\s+/).length / 160)),
       author: 'Emre Pelit',
       affiliation:
-        'Münhasır Eser Sahibi • emrepelit-sciphi.ai.studio (Tek Kanonik Ana Hub) & emrepelit7337.blogspot.com',
+        'Münhasır Eser Sahibi • philosophy-emrepelit.ai.studio (Tek Kanonik Ana Hub) & emrepelit7337.blogspot.com',
       sourceOrigin: 'ai-laboratory',
       bloggerUrl: `https://emrepelit7337.blogspot.com/2026/11/${cleanSlug}.html`,
-      canonicalHubUrl: `https://emrepelit-sciphi.ai.studio${quickCanonicalPath}`,
+      canonicalHubUrl: `https://philosophy-emrepelit.ai.studio${quickCanonicalPath}`,
       publishedOnWebsites: OFFICIAL_10_WEBSITES,
       figureNumber: `FIG. BLG.${nextNum}`,
       figureCaption: {
-        tr: `Şekil (FIG. BLG.${nextNum}) — Emre Pelit tarafından yazılan ve emrepelit-sciphi.ai.studio Tek Kanonik Ana Hub üzerinde 12 dilde yayınlanan "${quickTitle.trim()}" makalesinin bilimsel model plakası.`,
+        tr: `Şekil (FIG. BLG.${nextNum}) — Emre Pelit tarafından yazılan ve philosophy-emrepelit.ai.studio Tek Kanonik Ana Hub üzerinde 12 dilde yayınlanan "${quickTitle.trim()}" makalesinin bilimsel model plakası.`,
         en: `Fig. (FIG. BLG.${nextNum}) — Scientific model plate for "${quickTitle.trim()}" (#${nextNum}) authored exclusively by Emre Pelit.`,
       },
       imageUrl: buildScientificPlateDataUri(
@@ -4928,12 +4929,12 @@ export default function App() {
       },
       keyFindings: {
         tr: [
-          `Emre Pelit tarafından kaleme alınan "${quickTitle.trim()}" başlıklı bu çalışma, eklendiği anda Tek Kanonik Ana Hub (emrepelit-sciphi.ai.studio) üzerinde 12 dilde yayına alınmıştır.`,
-          `Yayından kaldırılan 8 eski alan adından gelen tüm HTTP 301 ve canonical otorite sinyalleri %100 oranında yalnızca bu websitede (emrepelit-sciphi.ai.studio) toplanmaktadır.`,
+          `Emre Pelit tarafından kaleme alınan "${quickTitle.trim()}" başlıklı bu çalışma, eklendiği anda Tek Kanonik Ana Hub (philosophy-emrepelit.ai.studio) üzerinde 12 dilde yayına alınmıştır.`,
+          `Yayından kaldırılan 8 eski alan adından gelen tüm HTTP 301 ve canonical otorite sinyalleri %100 oranında yalnızca bu websitede (philosophy-emrepelit.ai.studio) toplanmaktadır.`,
           effectiveParagraphs[0].slice(0, 200),
         ],
         en: [
-          `Authored exclusively by Emre Pelit and published canonically across all 12 languages on emrepelit-sciphi.ai.studio with 100% authority consolidated from the 8 retired HTTP 301 domains.`,
+          `Authored exclusively by Emre Pelit and published canonically across all 12 languages on philosophy-emrepelit.ai.studio with 100% authority consolidated from the 8 retired HTTP 301 domains.`,
         ],
       },
       contentParagraphs: {
@@ -4941,7 +4942,7 @@ export default function App() {
         en: effectiveParagraphs,
       },
       references: [
-        `Pelit, E. (2026). "${quickTitle.trim()}." Emre Pelit — Sci-Phil Ana Hub (#${nextNum}, https://emrepelit-sciphi.ai.studio${quickCanonicalPath}) & emrepelit7337.blogspot.com.`,
+        `Pelit, E. (2026). "${quickTitle.trim()}." Emre Pelit — Sci-Phil Ana Hub (#${nextNum}, https://philosophy-emrepelit.ai.studio${quickCanonicalPath}) & emrepelit7337.blogspot.com.`,
         ...templateArt.references.slice(1),
       ],
       simulation: templateArt.simulation,
@@ -5160,12 +5161,12 @@ export default function App() {
 
   const surfaceThemeClass =
     uxReadingTheme === 'dark'
-      ? 'theme-dark-reader bg-[#0B1120] text-slate-100'
+      ? 'theme-dark-reader bg-transparent text-slate-100'
       : uxReadingTheme === 'stark'
-      ? 'bg-white text-stone-950'
+      ? 'bg-transparent text-stone-950'
       : uxReadingTheme === 'sepia'
-      ? 'bg-[#F4ECD8] text-[#2A2218]'
-      : 'bg-[#FBF9F5] text-[#1C1917]';
+      ? 'bg-transparent text-[#2A2218]'
+      : 'bg-transparent text-[#1C1917]';
 
   const typographyScaleClass =
     uxFontScale === 'xl'
@@ -5265,12 +5266,14 @@ export default function App() {
       id="top"
       data-active-tab={activeTab}
       dir={currentLangMeta.dir}
-      className={`min-h-screen max-w-full overflow-x-clip ${surfaceThemeClass} ${typographyScaleClass} ${
+      className={`relative min-h-screen max-w-full overflow-x-clip ${surfaceThemeClass} ${typographyScaleClass} ${
         focusReadingMode ? 'ux-focus-mode' : ''
       } ${uxReducedMotion ? 'sciphi-reduced-motion' : ''} flex flex-col transition-colors duration-200 ${
         isKvkkBannerVisible ? 'pb-28' : 'pb-14 md:pb-6'
       }`}
     >
+      {/* Eye-Friendly Ambient Scientific Laboratory Visual Backdrop */}
+      <LaboratoryAmbientBackdrop theme={uxReadingTheme} />
       {/* UX1: Minimal Top-Right Exit Control When Focus / Zen Reading Mode Is Active */}
       {focusReadingMode && (
         <div className="no-print fixed top-3 right-4 z-50 flex items-center gap-2 bg-[#0F172A]/95 text-white border border-slate-700 px-3 py-1.5 shadow-lg text-xs font-mono">
@@ -5966,7 +5969,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         aria-label="Emre Pelit Sci-Phil Ana Akademik İçerik"
-        className="max-w-[1380px] w-full mx-auto px-6 py-10 space-y-14 flex-1 focus:outline-none"
+        className="relative z-10 max-w-[1380px] w-full mx-auto px-6 py-10 space-y-14 flex-1 focus:outline-none"
       >
         {/* Opening-Screen Interactive Recursive Multi-Level Topic Discovery Navigator (KVKK & GDPR Compliant) */}
         <TopicDiscoveryNavigator
@@ -6529,7 +6532,7 @@ export default function App() {
                 BİRLEŞİK ANA HUB ÇALIŞMA MODÜLLERİ
               </span>
               <span className="text-slate-300 text-[11px]">
-                Tüm alt alan adlarındaki en güçlü modüller tek merkezde (emrepelit-sciphi.ai.studio) birleştirildi:
+                Tüm alt alan adlarındaki en güçlü modüller tek merkezde (philosophy-emrepelit.ai.studio) birleştirildi:
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -6606,17 +6609,17 @@ export default function App() {
                     ✓ 5 DK + WEBHOOK &amp; SSE CANLI BLOGGER SENKRONU AKTİF (emrepelit7337.blogspot.com → Ana Hub)
                   </span>
                   <span className="px-2.5 py-0.5 bg-sky-500/20 text-sky-200 border border-sky-400/60 font-bold rounded-xs">
-                    ★ 8 ESKİ ALAN ADI YAYINDAN KALDIRILDI (TEK-ADIM HTTP 301 → emrepelit-sciphi.ai.studio)
+                    ★ 8 ESKİ ALAN ADI YAYINDAN KALDIRILDI (TEK-ADIM HTTP 301 → philosophy-emrepelit.ai.studio)
                   </span>
                   <span className="px-2.5 py-0.5 bg-emerald-400 text-slate-950 font-extrabold rounded-xs">
                     0 YAYIN HATASI
                   </span>
                 </div>
                 <h4 className="text-base sm:text-lg font-editorial font-bold text-white">
-                  Tek Kanonik Ana Hub &amp; Canlı Blogger Senkronizasyonu: {distinctWorksCount} Özgün Makale · {corpusArticlesCount} Çok Dilli Metin × 12 Dil (emrepelit-sciphi.ai.studio + emrepelit7337.blogspot.com)
+                  Tek Kanonik Ana Hub &amp; Canlı Blogger Senkronizasyonu: {distinctWorksCount} Özgün Makale · {corpusArticlesCount} Çok Dilli Metin × 12 Dil (philosophy-emrepelit.ai.studio + emrepelit7337.blogspot.com)
                 </h4>
                 <p className="text-xs text-emerald-200/95 leading-relaxed max-w-4xl">
-                  Ekosistem yalnızca <strong>2 canlı web sitesine</strong> (<strong>emrepelit-sciphi.ai.studio</strong> Ana Hub + <strong>emrepelit7337.blogspot.com</strong> Blogger kaynağı) konsolide edilmiştir; ağdaki diğer 8 eski alan adı yayından kaldırılarak tek-adım <code>HTTP 301</code> ile bu Ana Hub&apos;a yönlendirilmiştir. Blogger&apos;a eklenen her yeni makale 5 dakikalık arka plan kontrolü + anlık webhook ve SSE kanalıyla Ana Hub&apos;a aktarılır ve 12 dünya dilinin tamamında <code>HTTP 200 OK</code> kanonik olarak indekslenir.
+                  Ekosistem yalnızca <strong>2 canlı web sitesine</strong> (<strong>philosophy-emrepelit.ai.studio</strong> Ana Hub + <strong>emrepelit7337.blogspot.com</strong> Blogger kaynağı) konsolide edilmiştir; ağdaki diğer 8 eski alan adı yayından kaldırılarak tek-adım <code>HTTP 301</code> ile bu Ana Hub&apos;a yönlendirilmiştir. Blogger&apos;a eklenen her yeni makale 5 dakikalık arka plan kontrolü + anlık webhook ve SSE kanalıyla Ana Hub&apos;a aktarılır ve 12 dünya dilinin tamamında <code>HTTP 200 OK</code> kanonik olarak indekslenir.
                 </p>
               </div>
 
@@ -6777,7 +6780,7 @@ export default function App() {
                 {bloggerSyncState.blogTitle} — 2 Canlı Web Sitesi (Ana Hub <code className="text-xs font-mono bg-stone-100 px-1.5 py-0.5 border border-stone-300 rounded-xs">HTTP 200</code> + Blogger <code className="text-xs font-mono bg-stone-100 px-1.5 py-0.5 border border-stone-300 rounded-xs">HTTP 200</code>) + 8 Emekli 301 Alan Adı ({corpusArticlesCount} Makale · 12 Dil Kanonik)
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Bu sitedeki <strong>{corpusArticlesCount} makalenin tamamı</strong> ve Blogger&apos;a (<strong>emrepelit7337.blogspot.com</strong>) eklenen her yeni yazı gerçek zamanlı SSE, anlık webhook ve 5 dakikalık arka plan kontrolüyle otomatik olarak Ana Hub&apos;a aktarılır. Eski 8 alan adı yayından kaldırılarak tek-adım <code>HTTP 301</code> ve <code>rel=&quot;canonical&quot;</code> ile yalnızca <strong>emrepelit-sciphi.ai.studio</strong> merkezine bağlanmıştır.
+                Bu sitedeki <strong>{corpusArticlesCount} makalenin tamamı</strong> ve Blogger&apos;a (<strong>emrepelit7337.blogspot.com</strong>) eklenen her yeni yazı gerçek zamanlı SSE, anlık webhook ve 5 dakikalık arka plan kontrolüyle otomatik olarak Ana Hub&apos;a aktarılır. Eski 8 alan adı yayından kaldırılarak tek-adım <code>HTTP 301</code> ve <code>rel=&quot;canonical&quot;</code> ile yalnızca <strong>philosophy-emrepelit.ai.studio</strong> merkezine bağlanmıştır.
               </p>
             </div>
 
@@ -6831,7 +6834,7 @@ export default function App() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 font-mono text-xs tabular-nums">
               {networkNodes.map((node) => {
-                const isMainHub = node.domain === 'emrepelit-sciphi.ai.studio';
+                const isMainHub = node.domain === 'philosophy-emrepelit.ai.studio';
                 const isBloggerLive = node.domain === 'emrepelit7337.blogspot.com';
                 const isPassiveArchive =
                   node.domain === 'emrepelit.github.io/science-philosophy' ||
@@ -6905,7 +6908,7 @@ export default function App() {
                       </button>
                     ) : (
                       <div className="w-full text-center px-2.5 py-1.5 text-[10px] font-mono text-slate-400 bg-slate-900 border border-slate-800 rounded-xs">
-                        HTTP 301 → emrepelit-sciphi.ai.studio
+                        HTTP 301 → philosophy-emrepelit.ai.studio
                       </div>
                     )}
                   </div>
@@ -7964,7 +7967,7 @@ export default function App() {
                             {(article.publishedOnWebsites || OFFICIAL_10_WEBSITES).map(
                               (domain, dIdx) => {
                                 const isLiveDomain = LIVE_WEBSITES_SET.has(domain);
-                                const isMainHub = domain === 'emrepelit-sciphi.ai.studio';
+                                const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
                                 return (
                                   <a
                                     key={domain}
@@ -7993,10 +7996,10 @@ export default function App() {
                           <div className="mt-2 pt-2 border-t border-emerald-300/80 text-[11px] font-sans text-emerald-950 flex flex-wrap items-center justify-between gap-2">
                             <span>
                               <strong>{APP_CHROME_I18N[language].mainAuthorityCenterLabel}</strong>{' '}
-                              <a href={`https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(article.sourceLang || 'tr', article.slug)}`} className="text-[#1E3A8A] font-bold underline">emrepelit-sciphi.ai.studio</a>
+                              <a href={`https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(article.sourceLang || 'tr', article.slug)}`} className="text-[#1E3A8A] font-bold underline">philosophy-emrepelit.ai.studio</a>
                             </span>
                             <a
-                              href={`https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(article.sourceLang || 'tr', article.slug)}`}
+                              href={`https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(article.sourceLang || 'tr', article.slug)}`}
                               className="px-2 py-0.5 bg-[#1E3A8A] text-white font-mono text-[10px] rounded-xs no-underline hover:bg-[#172E6E]"
                             >
                               {APP_CHROME_I18N[language].canonicalCounterpartBtn}
@@ -8429,13 +8432,13 @@ export default function App() {
                                     id: `auto-bl-${article.id}-${idx}`,
                                     rank: idx + 1,
                                     domain,
-                                    httpStatus: domain === 'emrepelit-sciphi.ai.studio' ? 200 : 301,
+                                    httpStatus: domain === 'philosophy-emrepelit.ai.studio' ? 200 : 301,
                                     title: `${title} (Emre Pelit)`,
                                     sourceUrl:
                                       domain === 'emrepelit7337.blogspot.com' && article.bloggerUrl
                                         ? article.bloggerUrl
                                         : `https://${domain}${locPath}`,
-                                    hubBacklinkUrl: `https://emrepelit-sciphi.ai.studio${locPath}`,
+                                    hubBacklinkUrl: `https://philosophy-emrepelit.ai.studio${locPath}`,
                                   };
                                 })
                             ).map((bl) => (
@@ -8451,7 +8454,7 @@ export default function App() {
                                         : 'text-stone-500'
                                     }`}
                                   >
-                                    {bl.domain === 'emrepelit-sciphi.ai.studio'
+                                    {bl.domain === 'philosophy-emrepelit.ai.studio'
                                       ? APP_CHROME_I18N[language].liveMainHubBadge
                                       : bl.domain === 'emrepelit7337.blogspot.com'
                                         ? '✓ CANLI BLOGGER CMS (HTTP 200)'
@@ -8794,7 +8797,7 @@ export default function App() {
       )}
 
       {/* Quiet Academic Footer */}
-      <footer className="bg-[#F2EFE7] border-t border-stone-300 px-6 py-8 mt-16 text-xs text-stone-600">
+      <footer className="relative z-10 bg-[#F2EFE7]/95 backdrop-blur-xs border-t border-stone-300 px-6 py-8 mt-16 text-xs text-stone-600">
         <div className="max-w-[1380px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="font-editorial font-semibold text-sm text-stone-900">
@@ -8802,7 +8805,7 @@ export default function App() {
             </div>
             <div>
               {APP_CHROME_I18N[language].network301FooterLabel}{' '}
-              emrepelit-sciphi.ai.studio (Canlı Ana Hub · HTTP 200) · emrepelit7337.blogspot.com (Canlı Blogger CMS · HTTP 200) · Emekli 301 → Hub: science-philosophy.grok.me · sci-phi.ai.studio · sci-phil.ai.studio · science-philosophy.ai.studio · science-philosophy-emre-pelit.ai.studio · emre-pelit-sci-phil.ai.studio · emrepelit-sci-phi.ai.studio · Pasif Arşiv (404): emrepelit.github.io/science-philosophy
+              philosophy-emrepelit.ai.studio (Canlı Ana Hub · HTTP 200) · emrepelit7337.blogspot.com (Canlı Blogger CMS · HTTP 200) · Emekli 301 → Hub: science-philosophy.grok.me · sci-phi.ai.studio · sci-phil.ai.studio · science-philosophy.ai.studio · science-philosophy-emre-pelit.ai.studio · emre-pelit-sci-phil.ai.studio · emrepelit-sci-phi.ai.studio · Pasif Arşiv (404): emrepelit.github.io/science-philosophy
             </div>
             <div className="font-mono text-[11px] text-stone-700 pt-0.5 flex flex-wrap items-center gap-2">
               <span>YouTube:</span>

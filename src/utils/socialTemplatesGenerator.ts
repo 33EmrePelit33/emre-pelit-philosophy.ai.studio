@@ -17,7 +17,7 @@ export type SocialTemplateLang = 'tr' | 'en';
 export function buildCurrentSocialTemplates(
   articleCountInput: number,
   templateLang: SocialTemplateLang = 'tr',
-  siteUrl = 'https://emrepelit-sciphi.ai.studio'
+  siteUrl = 'https://philosophy-emrepelit.ai.studio'
 ): SocialTemplateItem[] {
   const count = Math.max(320, articleCountInput || 320);
   const nowUtc = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
@@ -584,8 +584,8 @@ export function formatAllSocialTemplatesExportText(
 ): string {
   const header =
     templateLang === 'en'
-      ? `EMRE PELIT — SCI-PHIL SOCIAL MEDIA PROMOTION TEMPLATES (${templates.length} PLATFORMS)\nCanonical URL: https://emrepelit-sciphi.ai.studio\nArena URL: https://emrepelit-sciphi.ai.studio/arena\nGenerated: ${new Date().toISOString()}\n${'='.repeat(76)}\n`
-      : `EMRE PELİT — SCI-PHIL SOSYAL MEDYA TANITIM ŞABLONLARI (${templates.length} PLATFORM)\nKanonik Web Adresi: https://emrepelit-sciphi.ai.studio\nBilmece-Bulmaca Arenası: https://emrepelit-sciphi.ai.studio/arena\nOluşturulma Tarihi: ${new Date().toISOString()}\n${'='.repeat(76)}\n`;
+      ? `EMRE PELIT — SCI-PHIL SOCIAL MEDIA PROMOTION TEMPLATES (${templates.length} PLATFORMS)\nCanonical URL: https://philosophy-emrepelit.ai.studio\nArena URL: https://philosophy-emrepelit.ai.studio/arena\nGenerated: ${new Date().toISOString()}\n${'='.repeat(76)}\n`
+      : `EMRE PELİT — SCI-PHIL SOSYAL MEDYA TANITIM ŞABLONLARI (${templates.length} PLATFORM)\nKanonik Web Adresi: https://philosophy-emrepelit.ai.studio\nBilmece-Bulmaca Arenası: https://philosophy-emrepelit.ai.studio/arena\nOluşturulma Tarihi: ${new Date().toISOString()}\n${'='.repeat(76)}\n`;
 
   const blocks = templates.map(
     (t, idx) =>

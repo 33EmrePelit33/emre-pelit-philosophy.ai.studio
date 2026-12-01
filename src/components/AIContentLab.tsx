@@ -343,7 +343,7 @@ export const AIContentLab: React.FC<AIContentLabProps> = ({
         author: 'Emre Pelit',
         affiliation: 'Münhasır Yazar & Kurucu • Sci-Phil Bilim ve Felsefe Araştırma Merkezi',
         sourceOrigin: 'ai-laboratory',
-        canonicalHubUrl: `https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(language, generatedSlug)}`,
+        canonicalHubUrl: `https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(language, generatedSlug)}`,
         figureNumber: figNum,
         figureCaption: {
           tr: payload.figureCaption,
@@ -427,7 +427,7 @@ export const AIContentLab: React.FC<AIContentLabProps> = ({
         author: 'Emre Pelit',
         affiliation: 'Münhasır Yazar & Kurucu • Sci-Phil Bilim ve Felsefe Araştırma Merkezi',
         sourceOrigin: 'ai-laboratory',
-        canonicalHubUrl: `https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(language, fallbackSlug)}`,
+        canonicalHubUrl: `https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(language, fallbackSlug)}`,
         figureNumber: figNum,
         figureCaption: {
           tr: `Şekil — ${topicPrompt.trim()} için faz uzayı ve parametrik dağılım plakası.`,
@@ -490,7 +490,7 @@ export const AIContentLab: React.FC<AIContentLabProps> = ({
     if (!generatedPreview) return;
     onPublishNewArticle(generatedPreview);
     setStatusNotice(
-      '✓ Yeni makale bu sitede ve 301 ağındaki 10 web sitesinin tamamında eşzamanlı olarak yayınlandı! Kanonik otorite konsolidasyonu emrepelit-sciphi.ai.studio ana merkezinde devam etmektedir.'
+      '✓ Yeni makale bu sitede ve 301 ağındaki 10 web sitesinin tamamında eşzamanlı olarak yayınlandı! Kanonik otorite konsolidasyonu philosophy-emrepelit.ai.studio ana merkezinde devam etmektedir.'
     );
   };
 
@@ -575,7 +575,7 @@ export const AIContentLab: React.FC<AIContentLabProps> = ({
             Yapay Zeka Destekli Analiz, Bilimsel Skorlama ve İnteraktif Simülasyon Motoru
           </h2>
           <p className="text-sm text-stone-600 max-w-4xl mt-2 leading-relaxed">
-            <strong>emrepelit7337.blogspot.com</strong> ve <strong>emrepelit-sciphi.ai.studio</strong> külliyatındaki <strong>{articles.length} özgün makalenin tamamı</strong> (301 ağındaki 10 web sitesinin tamamında yayında, otorite puanı %100 bu sitede toplanır) için özelleştirilmiş bu motor; her makalenin özetini, tüm paragraflarını, temel bulgularını ve matematiksel denklemini ayrı ayrı çözümleyerek yüksek doğruluklu simülasyon sonuçları, bilimsel skor ve 12 dilde sesli anlatım üretir.
+            <strong>emrepelit7337.blogspot.com</strong> ve <strong>philosophy-emrepelit.ai.studio</strong> külliyatındaki <strong>{articles.length} özgün makalenin tamamı</strong> (301 ağındaki 10 web sitesinin tamamında yayında, otorite puanı %100 bu sitede toplanır) için özelleştirilmiş bu motor; her makalenin özetini, tüm paragraflarını, temel bulgularını ve matematiksel denklemini ayrı ayrı çözümleyerek yüksek doğruluklu simülasyon sonuçları, bilimsel skor ve 12 dilde sesli anlatım üretir.
           </p>
         </div>
 
@@ -1201,7 +1201,7 @@ export const AIContentLab: React.FC<AIContentLabProps> = ({
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-emerald-800 hover:bg-emerald-900 rounded-sm cursor-pointer transition-colors"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Ana Hub (emrepelit-sciphi.ai.studio) Üzerinde Yayınla &amp; 12 Dilde İndeksle</span>
+                    <span>Ana Hub (philosophy-emrepelit.ai.studio) Üzerinde Yayınla &amp; 12 Dilde İndeksle</span>
                   </button>
                 </div>
 

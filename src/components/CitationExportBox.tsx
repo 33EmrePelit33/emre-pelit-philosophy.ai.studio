@@ -33,7 +33,7 @@ export const CitationExportBox: React.FC<CitationExportBoxProps> = ({
         getLocalizedText(article.title, 'tr'),
         getLocalizedText(article.abstract, 'tr')
       );
-    return `https://emrepelit-sciphi.ai.studio${getLocalizedArticlePath(srcLang, article.slug)}`;
+    return `https://philosophy-emrepelit.ai.studio${getLocalizedArticlePath(srcLang, article.slug)}`;
   }, [article]);
 
   const citations = useMemo<Record<CitationFormat, string>>(() => {

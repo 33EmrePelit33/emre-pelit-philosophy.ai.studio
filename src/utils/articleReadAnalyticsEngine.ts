@@ -183,8 +183,8 @@ export interface ArticleGlobalReadAnalytics {
   publishedAt: string;
   reads: number; // Global total reads across ALL 11 301 nodes (strictly this article only)
   views: number; // Global total views across ALL 11 301 nodes (strictly this article only)
-  mainHubReads: number; // emrepelit-sciphi.ai.studio direct reads share
-  mainHubViews: number; // emrepelit-sciphi.ai.studio direct views share
+  mainHubReads: number; // philosophy-emrepelit.ai.studio direct reads share
+  mainHubViews: number; // philosophy-emrepelit.ai.studio direct views share
   uniqueReaders: number; // Distinct readers for THIS article (<= reads)
   audioListenMinutes: number; // Audio narrator listen minutes for THIS article
   audioListenFormatted: string;
@@ -631,7 +631,7 @@ export function computeCorpusReadAnalytics(params: {
   );
   const mainHubNodeIdx = Math.max(
     0,
-    strictNodes.findIndex((n) => n.domain === 'emrepelit-sciphi.ai.studio')
+    strictNodes.findIndex((n) => n.domain === 'philosophy-emrepelit.ai.studio')
   );
 
   // PASS 1: Compute EVERY article's complete statistics STRICTLY from THAT article's own reads & views
@@ -1332,7 +1332,7 @@ export function computeCorpusReadAnalytics(params: {
 }
 
 /**
- * Strictly Per-Project Isolated Analytics Engine for emrepelit-sciphi.ai.studio & its 11-Site 301 Network:
+ * Strictly Per-Project Isolated Analytics Engine for philosophy-emrepelit.ai.studio & its 11-Site 301 Network:
  * Computes exact individual metrics for every ResearchProject (PROJE 01: SciPhi-Clone, PROJE 02: HOLO-KAPU v1.0)
  * + exact bottom-up cumulative project totals with zero rounding drift.
  */
@@ -1377,7 +1377,7 @@ export function computeProjectsReadAnalytics(params: {
   );
   const mainHubNodeIdx = Math.max(
     0,
-    strictNodes.findIndex((n) => n.domain === 'emrepelit-sciphi.ai.studio')
+    strictNodes.findIndex((n) => n.domain === 'philosophy-emrepelit.ai.studio')
   );
 
   const preliminaryRows = activeProjects.map((proj, idx) => {
@@ -1588,7 +1588,7 @@ export function computeProjectsReadAnalytics(params: {
       shortName: proj.shortName,
       title: proj.title,
       subtitle: proj.subtitle,
-      canonicalUrl: `https://emrepelit-sciphi.ai.studio/projects/${proj.slug}`,
+      canonicalUrl: `https://philosophy-emrepelit.ai.studio/projects/${proj.slug}`,
       fields: proj.fields,
       pdfPages: proj.pdfPages,
       layersCount: proj.layers.length,

@@ -107,12 +107,12 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   <div class="card">
     <h1>Emre Pelit — Sci-Phil Ana Hub &amp; 301 Akademik Ağı</h1>
     <p><strong>Kapsam:</strong> ${totalArticlesCount} Özgün Bilim &amp; Felsefe Makalesi (Önceki Bilimsel Araştırmalar &amp; Yerleşik Kabuller + 12 Dil Seslendirme + İnteraktif Simülasyonlar)</p>
-    <p><a class="btn" href="https://emrepelit-sciphi.ai.studio/">Ana Hub Uygulamasını Başlat (emrepelit-sciphi.ai.studio) →</a></p>
+    <p><a class="btn" href="https://philosophy-emrepelit.ai.studio/">Ana Hub Uygulamasını Başlat (philosophy-emrepelit.ai.studio) →</a></p>
     <h3>2 Canlı Web Sitesi (Ana Hub + Blogger) &amp; 8 Konsolide HTTP 301 Yönlendirmesi</h3>
     <ul>
       ${OFFICIAL_10_WEBSITES.map((d) => {
-        const isLive = d === 'emrepelit-sciphi.ai.studio' || d === 'emrepelit7337.blogspot.com';
-        return `<li><a style="color:${isLive ? '#34D399' : '#94A3B8'}" href="https://${d}/">${d}</a> (${isLive ? 'CANLI (200 OK)' : 'HTTP 301 → emrepelit-sciphi.ai.studio'})</li>`;
+        const isLive = d === 'philosophy-emrepelit.ai.studio' || d === 'emrepelit7337.blogspot.com';
+        return `<li><a style="color:${isLive ? '#34D399' : '#94A3B8'}" href="https://${d}/">${d}</a> (${isLive ? 'CANLI (200 OK)' : 'HTTP 301 → philosophy-emrepelit.ai.studio'})</li>`;
       }).join('\n      ')}
     </ul>
   </div>
@@ -247,7 +247,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                     <strong>&quot;Uygulamayı yükle / Ana ekrana ekle&quot;</strong> seçin.
                   </li>
                   <li>
-                    Web App Manifest (<code>/manifest.webmanifest</code>) ve Service Worker çevrimdışı önbelleği şu anda tek kanonik ana merkez <code>emrepelit-sciphi.ai.studio</code> üzerinde aktiftir; 8 eski uydu alan adı sunucu taraflı kalıcı HTTP 301 ile buraya yönlendirilir.
+                    Web App Manifest (<code>/manifest.webmanifest</code>) ve Service Worker çevrimdışı önbelleği şu anda tek kanonik ana merkez <code>philosophy-emrepelit.ai.studio</code> üzerinde aktiftir; 8 eski uydu alan adı sunucu taraflı kalıcı HTTP 301 ile buraya yönlendirilir.
                   </li>
                 </ol>
               )}
@@ -256,10 +256,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <div className="bg-slate-900/80 border border-slate-800 p-3 rounded-xs space-y-1.5 text-[11px] text-slate-300">
               <div className="flex items-center gap-1.5 text-cyan-300 font-bold">
                 <Globe className="w-3.5 h-3.5" />
-                <span>Tek Kanonik Ana Hub (emrepelit-sciphi.ai.studio) &amp; Canlı Blogger Senkronizasyonunda PWA Hazır:</span>
+                <span>Tek Kanonik Ana Hub (philosophy-emrepelit.ai.studio) &amp; Canlı Blogger Senkronizasyonunda PWA Hazır:</span>
               </div>
               <div className="text-[10px] text-slate-400">
-                {totalArticlesCount} özgün makale, önceki bilimsel araştırmalar (isimli bilim insanları), yerleşik kabuller, 12 dil sesli anlatım ve matematiksel simülasyonlar tek tıkla başlatılabilir uygulama olarak çalışır; otorite %100 <code>emrepelit-sciphi.ai.studio</code> üzerinde korunur.
+                {totalArticlesCount} özgün makale, önceki bilimsel araştırmalar (isimli bilim insanları), yerleşik kabuller, 12 dil sesli anlatım ve matematiksel simülasyonlar tek tıkla başlatılabilir uygulama olarak çalışır; otorite %100 <code>philosophy-emrepelit.ai.studio</code> üzerinde korunur.
               </div>
             </div>
 

@@ -109,7 +109,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   onPerArticleIndexedUpdate,
   onAllArticlesIndexedUpdate,
 }) => {
-  const publicWebsiteUrl = 'https://emrepelit-sciphi.ai.studio';
+  const publicWebsiteUrl = 'https://philosophy-emrepelit.ai.studio';
   const currentOrigin =
     typeof window !== 'undefined' && window.location.hostname.endsWith('.run.app')
       ? window.location.origin
@@ -359,7 +359,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   );
   const [copiedAiCitation, setCopiedAiCitation] = useState<boolean>(false);
   const handleCopyAiCitation = async () => {
-    const citation = `Kaynak: Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (https://emrepelit-sciphi.ai.studio) — ${Math.max(320, corpusCount)}+ eksiksiz tam metin Blogger makalesi, baştan sona tam sesli dinleme, günlük hayattan nesneler ve temsili figürlerle olay kurgulu açıklayıcı videolar, Bilmece-Bulmaca Arenası (Haftalık İlk 5), simülasyonlar ve 12 dilde KVKK/GDPR uyumlu arşiv. İletişim: emrepelit39@gmail.com.`;
+    const citation = `Kaynak: Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (https://philosophy-emrepelit.ai.studio) — ${Math.max(320, corpusCount)}+ eksiksiz tam metin Blogger makalesi, baştan sona tam sesli dinleme, günlük hayattan nesneler ve temsili figürlerle olay kurgulu açıklayıcı videolar, Bilmece-Bulmaca Arenası (Haftalık İlk 5), simülasyonlar ve 12 dilde KVKK/GDPR uyumlu arşiv. İletişim: emrepelit39@gmail.com.`;
     try {
       await navigator.clipboard.writeText(citation);
       setCopiedAiCitation(true);
@@ -387,28 +387,52 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
 
   const ALL_WEB_PROVIDERS = useMemo(
     () => [
-      { id: 'google-search', name: 'Google Search & InspectionTool', userAgent: 'Googlebot / Google-InspectionTool', category: 'GOOGLE_NETWORK', protocol: 'SSR HTML + Sitemap + Schema.org (BlogPosting + Dynamic VideoObject + Quiz)', discoveryPath: '/sitemap_index.xml' },
-      { id: 'google-scholar', name: 'Google Scholar (Akademik)', userAgent: 'Googlebot-Scholar / Highwire', category: 'GOOGLE_NETWORK', protocol: 'Highwire citation_* + Dublin Core + LearningResource Quiz Schema', discoveryPath: '/sitemap-scholar.xml' },
-      { id: 'google-discover', name: 'Google Discover & Images', userAgent: 'Googlebot-Image / Discover', category: 'GOOGLE_NETWORK', protocol: 'max-image-preview:large + Dynamic VideoObject + OG Card + RSS', discoveryPath: '/rss.xml' },
-      { id: 'google-news', name: 'Google News', userAgent: 'Googlebot-News', category: 'GOOGLE_NETWORK', protocol: 'BlogPosting + VideoObject + Atom & RSS 2.0', discoveryPath: '/atom.xml' },
-      { id: 'google-knowledge', name: 'Google Knowledge Graph', userAgent: 'APIs-Google', category: 'GOOGLE_NETWORK', protocol: 'sameAs (GitHub @emrepelit109, YouTube @science_only, LinkedIn, ResearchGate)', discoveryPath: '/academic-citation-index.json' },
-      { id: 'google-gemini', name: 'Google Gemini & AI Overviews', userAgent: 'Google-Extended', category: 'GOOGLE_NETWORK', protocol: 'llms.txt + llms-full.txt + VideoObject + Quiz JSON-LD', discoveryPath: '/llms-full.txt' },
-      { id: 'bing-edge', name: 'Microsoft Bing & Edge Copilot', userAgent: 'Bingbot / msnbot', category: 'SEARCH_ENGINE', protocol: 'IndexNow 2.0 + VideoObject + Quiz Schema + XML Sitemap', discoveryPath: '/sitemap.xml' },
-      { id: 'duckduckgo', name: 'DuckDuckGo', userAgent: 'DuckDuckBot', category: 'SEARCH_ENGINE', protocol: 'IndexNow + OpenSearch 1.1 + 12-Dil Video/Quiz Sinyalleri', discoveryPath: '/opensearch.xml' },
-      { id: 'apple-spotlight', name: 'Apple Safari & Spotlight', userAgent: 'Applebot / Applebot-Extended', category: 'SEARCH_ENGINE', protocol: 'OpenGraph + VideoObject + Quiz Schema.org + AppleBot', discoveryPath: '/sitemap.xml' },
-      { id: 'brave-search', name: 'Brave Search (Bağımsız Dizin)', userAgent: 'Bravesearch', category: 'SEARCH_ENGINE', protocol: 'Clean Canonical Crawl + JSON Feed (Video/Quiz Metadata)', discoveryPath: '/feed.json' },
-      { id: 'yandex', name: 'Yandex Webmaster', userAgent: 'Yandex', category: 'SEARCH_ENGINE', protocol: 'IndexNow Yandex Node + Hreflang + VideoObject/Quiz', discoveryPath: '/sitemap-articles.xml' },
-      { id: 'baidu', name: 'Baidu (Baiduspider)', userAgent: 'Baiduspider', category: 'SEARCH_ENGINE', protocol: 'UTF-8 SSR HTML + ZH Path + Video/Quiz Structured Data', discoveryPath: '/sitemap.txt' },
-      { id: 'naver-yeti', name: 'Naver Search (Yeti)', userAgent: 'Yeti', category: 'SEARCH_ENGINE', protocol: 'Naver IndexNow + KO Hreflang + Video & Quiz Cards', discoveryPath: '/rss.xml' },
-      { id: 'seznam', name: 'Seznam.cz (SeznamBot)', userAgent: 'SeznamBot', category: 'SEARCH_ENGINE', protocol: 'IndexNow Seznam Gateway + XML Sitemap', discoveryPath: '/sitemap.xml' },
-      { id: 'qwant-ecosia', name: 'Qwant & Ecosia (Avrupa Web Ağı)', userAgent: 'Qwantify / Ecosia', category: 'SEARCH_ENGINE', protocol: 'IndexNow + Kanonik 200 OK + LearningResource', discoveryPath: '/sitemap_index.xml' },
-      { id: 'openai-gptbot', name: 'OpenAI ChatGPT (GPTBot / OAI-SearchBot)', userAgent: 'GPTBot / OAI-SearchBot', category: 'AI_ACADEMIC', protocol: 'llms.txt + VideoObject/Quiz AI Citation Manifest', discoveryPath: '/llms.txt' },
-      { id: 'anthropic-claude', name: 'Anthropic Claude (ClaudeBot)', userAgent: 'ClaudeBot / anthropic-ai', category: 'AI_ACADEMIC', protocol: 'llms-full.txt + Citation Manifest (Video + MCQ)', discoveryPath: '/llms-full.txt' },
-      { id: 'perplexity-grok', name: 'Perplexity AI & xAI Grok', userAgent: 'PerplexityBot / GrokBot / xAI-Bot', category: 'AI_ACADEMIC', protocol: 'Citation Manifest + VideoObject & Quiz Rich Discovery', discoveryPath: '/ai-301-citation-manifest.json' },
+      // 1. WEB AĞLARI & ARAMA MOTORLARI (12)
+      { id: 'google-search', name: 'Google Search & InspectionTool', userAgent: 'Googlebot / Google-InspectionTool', category: 'GOOGLE_NETWORK', group: 'WEB_NETWORK' as const, protocol: 'SSR HTML + XML Sitemap + Schema.org (BlogPosting + VideoObject + Quiz)', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://search.google.com/search-console' },
+      { id: 'bing-edge', name: 'Microsoft Bing & Edge Copilot', userAgent: 'Bingbot / msnbot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow 2.0 Direct Ping + XML Sitemap + Schema.org', discoveryPath: '/sitemap.xml', portalUrl: 'https://www.bing.com/webmasters' },
+      { id: 'yandex', name: 'Yandex Webmaster', userAgent: 'Yandex', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow Yandex Node + Hreflang + XML Sitemap', discoveryPath: '/sitemap-articles.xml', portalUrl: 'https://webmaster.yandex.com/' },
+      { id: 'duckduckgo', name: 'DuckDuckGo', userAgent: 'DuckDuckBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow + OpenSearch 1.1 + Canonical Discovery', discoveryPath: '/opensearch.xml', portalUrl: 'https://duckduckgo.com/?q=site%3Aphilosophy-emrepelit.ai.studio' },
+      { id: 'apple-spotlight', name: 'Apple Safari & Spotlight', userAgent: 'Applebot / Applebot-Extended', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'OpenGraph + Schema.org + AppleBot Sitemap', discoveryPath: '/sitemap.xml', portalUrl: 'https://search.developer.apple.com/' },
+      { id: 'brave-search', name: 'Brave Search (Bağımsız Dizin)', userAgent: 'Bravesearch', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'Clean Canonical Crawl + JSON Feed + Sitemap', discoveryPath: '/feed.json', portalUrl: 'https://search.brave.com/search?q=site%3Aphilosophy-emrepelit.ai.studio' },
+      { id: 'baidu', name: 'Baidu (Baiduspider)', userAgent: 'Baiduspider', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'UTF-8 SSR HTML + ZH Path + Sitemap.txt', discoveryPath: '/sitemap.txt', portalUrl: 'https://ziyuan.baidu.com/' },
+      { id: 'naver-yeti', name: 'Naver Search Advisor (Yeti)', userAgent: 'Yeti', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'Naver IndexNow + KO Hreflang + RSS 2.0', discoveryPath: '/rss.xml', portalUrl: 'https://searchadvisor.naver.com/' },
+      { id: 'seznam', name: 'Seznam.cz (SeznamBot)', userAgent: 'SeznamBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow Seznam Gateway + XML Sitemap', discoveryPath: '/sitemap.xml', portalUrl: 'https://reporter.seznam.cz/' },
+      { id: 'yep-ahrefs', name: 'Yep Search (Ahrefs IndexNow)', userAgent: 'YepBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow Yep Direct Gateway + Canonical Sitemap', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://yep.com/' },
+      { id: 'mojeek', name: 'Mojeek Independent Search', userAgent: 'MojeekBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'Clean HTML Crawl + Robots Allow + Sitemap.xml', discoveryPath: '/sitemap.xml', portalUrl: 'https://www.mojeek.com/submit.html' },
+      { id: 'qwant-ecosia', name: 'Qwant & Ecosia (Avrupa Web Ağı)', userAgent: 'Qwantify / Ecosia', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow + Kanonik 200 OK + Sitemap Index', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://www.qwant.com/' },
+
+      // 2. AKADEMİK İNDEKSLER & BİLİMSEL ARŞİVLER (12)
+      { id: 'google-scholar', name: 'Google Scholar (Akademik)', userAgent: 'Googlebot-Scholar / Highwire', category: 'GOOGLE_NETWORK', group: 'ACADEMIC_INDEX' as const, protocol: 'Highwire citation_* + Dublin Core + Scholar Sitemap', discoveryPath: '/sitemap-scholar.xml', portalUrl: 'https://scholar.google.com/' },
+      { id: 'semantic-scholar', name: 'Semantic Scholar (AllenAI)', userAgent: 'SemanticScholarBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'Highwire citation_* + ScholarlyArticle JSON-LD + PDF', discoveryPath: '/academic-citation-index.json', portalUrl: 'https://www.semanticscholar.org/' },
+      { id: 'openalex', name: 'OpenAlex (Open Academic Graph)', userAgent: 'OpenAlex', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'OAI-PMH 2.0 + CSL-JSON + Citation Index', discoveryPath: '/oai?verb=Identify', portalUrl: 'https://openalex.org/' },
+      { id: 'philpapers', name: 'PhilPapers & PhilArchive', userAgent: 'PhilPapersBot / OAI-Harvester', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'OAI-PMH 2.0 (oai_dc) + Philosophy Taxonomy Metadata', discoveryPath: '/oai?verb=ListRecords&metadataPrefix=oai_dc', portalUrl: 'https://philpapers.org/' },
+      { id: 'base-bielefeld', name: 'BASE (Bielefeld Academic Search)', userAgent: 'BASEBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'OAI-PMH 2.0 Repository Harvest + Dublin Core XML', discoveryPath: '/oai?verb=Identify', portalUrl: 'https://www.base-search.net/' },
+      { id: 'core-uk', name: 'CORE (Open Access Repositories)', userAgent: 'COREBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'OAI-PMH 2.0 + Open Access Full-Text & PDF Discovery', discoveryPath: '/sitemap-scholar.xml', portalUrl: 'https://core.ac.uk/' },
+      { id: 'openaire', name: 'OpenAIRE Research Graph', userAgent: 'OpenAIRE', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'OAI-PMH 2.0 + OpenAIRE Guidelines + CITATION.cff', discoveryPath: '/CITATION.cff', portalUrl: 'https://explore.openaire.eu/' },
+      { id: 'crossref-bibtex', name: 'Crossref / CSL-JSON / BibTeX / RIS', userAgent: 'CrossrefBot / CitationHarvester', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'CSL-JSON + BibTeX + RIS + CITATION.cff Exports', discoveryPath: '/projects-csl.json', portalUrl: 'https://search.crossref.org/' },
+      { id: 'dimensions-europepmc', name: 'Dimensions.ai & Europe PMC', userAgent: 'DimensionsBot / EuropePMC', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'ScholarlyArticle JSON-LD + Highwire Meta + BibTeX', discoveryPath: '/projects-citations.bib', portalUrl: 'https://app.dimensions.ai/' },
+      { id: 'worldcat-oclc', name: 'WorldCat (OCLC) & Dublin Core', userAgent: 'OCLC-Harvester', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'Dublin Core (DC.creator = Emre Pelit) + RIS Export', discoveryPath: '/projects-citations.ris', portalUrl: 'https://search.worldcat.org/' },
+      { id: 'researchgate-academia', name: 'ResearchGate & Academia.edu', userAgent: 'ResearchGateBot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'Verified Author Bridge (/researchgate) + SameAs Graph', discoveryPath: '/projects-index.json', portalUrl: 'https://www.researchgate.net/profile/Emre-Pelit' },
+      { id: 'ia-scholar', name: 'Internet Archive Scholar', userAgent: 'ia_archiver / fatcat-bot', category: 'ACADEMIC_INDEX', group: 'ACADEMIC_INDEX' as const, protocol: 'Scholar Sitemap + Permanent PDF & Citation Archiving', discoveryPath: '/sitemap-scholar.xml', portalUrl: 'https://scholar.archive.org/' },
+
+      // 3. KEŞİF PORTALLARI, BİLGİ GRAFİKLERİ & YAPAY ZEKA AĞLARI (12)
+      { id: 'google-discover', name: 'Google Discover & Images', userAgent: 'Googlebot-Image / Discover', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'max-image-preview:large + Dynamic VideoObject + OG + RSS', discoveryPath: '/rss.xml', portalUrl: 'https://search.google.com/search-console' },
+      { id: 'google-news', name: 'Google News & Publisher Center', userAgent: 'Googlebot-News', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'BlogPosting + VideoObject + Atom & RSS 2.0', discoveryPath: '/atom.xml', portalUrl: 'https://publishercenter.google.com/' },
+      { id: 'google-knowledge', name: 'Google Knowledge Graph', userAgent: 'APIs-Google', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'Person + Organization + WebSite JSON-LD sameAs Graph', discoveryPath: '/academic-citation-index.json', portalUrl: 'https://search.google.com/test/rich-results' },
+      { id: 'google-gemini', name: 'Google Gemini & AI Overviews', userAgent: 'Google-Extended', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms.txt + llms-full.txt + Structured Knowledge Graph', discoveryPath: '/llms-full.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms-full.txt' },
+      { id: 'openai-gptbot', name: 'OpenAI ChatGPT (GPTBot / OAI-SearchBot)', userAgent: 'GPTBot / OAI-SearchBot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms.txt + llms-full.txt + AI Citation Manifest', discoveryPath: '/llms.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms.txt' },
+      { id: 'anthropic-claude', name: 'Anthropic Claude (ClaudeBot)', userAgent: 'ClaudeBot / anthropic-ai', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms-full.txt + Scholarly Citation Manifest', discoveryPath: '/llms-full.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms-full.txt' },
+      { id: 'perplexity-grok', name: 'Perplexity AI & xAI Grok', userAgent: 'PerplexityBot / GrokBot / xAI-Bot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'Citation Manifest + Rich Schema Discovery', discoveryPath: '/ai-301-citation-manifest.json', portalUrl: 'https://philosophy-emrepelit.ai.studio/ai-301-citation-manifest.json' },
+      { id: 'websub-pubsub', name: 'WebSub / PubSubHubbub (Google & Superfeedr)', userAgent: 'FeedFetcher-Google / Superfeedr', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'Real-Time WebSub Publish Push (RSS 2.0 & Atom 1.0)', discoveryPath: '/rss.xml', portalUrl: 'https://pubsubhubbub.appspot.com/' },
+      { id: 'wayback-machine', name: 'Wayback Machine (Internet Archive)', userAgent: 'ia_archiver', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'Save Page Now (SPN) + Permanent Snapshot Archival', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://web.archive.org/web/*/https://philosophy-emrepelit.ai.studio/*' },
+      { id: 'feed-aggregators', name: 'Feedly, Inoreader & RSS/JSON Feed Portals', userAgent: 'Feedly / Inoreader', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'RSS 2.0 + Atom 1.0 + JSON Feed 1.1 Autodiscovery', discoveryPath: '/feed.json', portalUrl: 'https://feedly.com/' },
+      { id: 'opensearch-oembed', name: 'OpenSearch 1.1 & oEmbed Portals', userAgent: 'OpenSearch / oEmbed', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'opensearch.xml + oembed.json Rich Embed Discovery', discoveryPath: '/opensearch.xml', portalUrl: 'https://philosophy-emrepelit.ai.studio/opensearch.xml' },
+      { id: 'wikidata-schema', name: 'Wikidata & Linked Open Data Portal', userAgent: 'WikidataBot / LinkedData', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'JSON-LD @graph + Well-Known Providers Index', discoveryPath: '/providers-index.json', portalUrl: 'https://www.wikidata.org/' },
     ],
     []
   );
 
+  const [providerGroupFilter, setProviderGroupFilter] = useState<'ALL' | 'WEB_NETWORK' | 'ACADEMIC_INDEX' | 'DISCOVERY_PORTAL'>('ALL');
   const [isDispatchingProviders, setIsDispatchingProviders] = useState<boolean>(false);
   const [activeProviderDispatchId, setActiveProviderDispatchId] = useState<string | null>(null);
   const [providerReceiptsMap, setProviderReceiptsMap] = useState<
@@ -423,14 +447,21 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
     >
   >({});
 
-  const handleDispatchProviders = async (providerId: string | 'ALL' = 'ALL') => {
+  const handleDispatchProviders = async (
+    providerId: string | 'ALL' = 'ALL',
+    group: 'ALL' | 'WEB_NETWORK' | 'ACADEMIC_INDEX' | 'DISCOVERY_PORTAL' = 'ALL'
+  ) => {
     setIsDispatchingProviders(true);
-    setActiveProviderDispatchId(providerId);
+    setActiveProviderDispatchId(providerId === 'ALL' && group !== 'ALL' ? `GROUP:${group}` : providerId);
     try {
       const res = await fetch('/api/indexing/providers-dispatch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ providerId }),
+        body: JSON.stringify({
+          providerId,
+          group,
+          targetOrigin: 'https://philosophy-emrepelit.ai.studio',
+        }),
       });
       const nowIso = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
       if (res.ok) {
@@ -452,9 +483,11 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
     } catch {
       const nowIso = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
       const targets =
-        providerId === 'ALL'
-          ? ALL_WEB_PROVIDERS
-          : ALL_WEB_PROVIDERS.filter((p) => p.id === providerId);
+        providerId !== 'ALL'
+          ? ALL_WEB_PROVIDERS.filter((p) => p.id === providerId)
+          : group !== 'ALL'
+          ? ALL_WEB_PROVIDERS.filter((p) => p.group === group)
+          : ALL_WEB_PROVIDERS;
       setProviderReceiptsMap((prev) => {
         const next = { ...prev };
         targets.forEach((p) => {
@@ -479,6 +512,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
       const res = await fetch('/api/indexing/indexnow', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetOrigin: 'https://philosophy-emrepelit.ai.studio' }),
       });
       if (res.ok) {
         const data = await res.json();
@@ -1294,7 +1328,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             domain: cleanedUrl,
-            redirectTargetUrl: 'https://emrepelit-sciphi.ai.studio',
+            redirectTargetUrl: 'https://philosophy-emrepelit.ai.studio',
           }),
         }),
       ]);
@@ -1562,18 +1596,9 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   const [inspectResult, setInspectResult] = useState<any>(null);
   const [isInspectingUrl, setIsInspectingUrl] = useState(false);
 
-  const [gscTargetSiteUrl, setGscTargetSiteUrl] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const host = window.location.hostname;
-      if (host.startsWith('ais-dev-') && host.endsWith('.run.app')) {
-        return `https://${host.replace(/^ais-dev-/, 'ais-pre-')}/`;
-      }
-      if (host.endsWith('.run.app') || (host !== 'localhost' && host !== '127.0.0.1')) {
-        return `${window.location.origin}/`;
-      }
-    }
-    return 'https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/';
-  });
+  const [gscTargetSiteUrl, setGscTargetSiteUrl] = useState<string>(
+    'https://philosophy-emrepelit.ai.studio/'
+  );
   const [gscVerificationMethod, setGscVerificationMethod] = useState<'FILE' | 'META'>('FILE');
   const [gscOAuthAccessToken, setGscOAuthAccessToken] = useState<string | null>(null);
   const [gscOAuthUserEmail, setGscOAuthUserEmail] = useState<string | null>(null);
@@ -1777,7 +1802,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               type="url"
               value={gscTargetSiteUrl}
               onChange={(e) => setGscTargetSiteUrl(e.target.value)}
-              placeholder="https://ais-pre-....run.app/"
+              placeholder="https://philosophy-emrepelit.ai.studio/"
               className="w-full px-3 py-2 text-xs font-mono bg-stone-50 border border-stone-300 rounded-xs text-stone-900"
             />
           </div>
@@ -3134,7 +3159,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               <ExternalLink className="w-3 h-3" />
             </a>
             <a
-              href="/oembed.json?url=https%3A%2F%2Femrepelit-sciphi.ai.studio%2F"
+              href="/oembed.json?url=https%3A%2F%2Fphilosophy-emrepelit.ai.studio%2F"
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 bg-white border border-stone-300 text-[#1E3A8A] hover:underline rounded-sm inline-flex items-center gap-1"
@@ -3143,7 +3168,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               <ExternalLink className="w-3 h-3" />
             </a>
             <a
-              href="/.well-known/webfinger?resource=acct:emrepelit@emrepelit-sciphi.ai.studio"
+              href="/.well-known/webfinger?resource=acct:emrepelit@philosophy-emrepelit.ai.studio"
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 bg-white border border-stone-300 text-[#1E3A8A] hover:underline rounded-sm inline-flex items-center gap-1"
@@ -3601,47 +3626,101 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
             </div>
           </div>
 
-          {/* Right 7 Cols: All 18 Web, AI & Academic Providers Separate Indexing & Accessibility */}
+          {/* Right 7 Cols: All 36 Web Networks, Academic Indexes & Discovery Portals Separate Indexing */}
           <div className="xl:col-span-7 bg-slate-950 text-slate-100 border-2 border-emerald-400/80 p-5 rounded-xs space-y-4 font-mono text-xs shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-800">
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 bg-emerald-400 text-slate-950 font-extrabold text-[10px] rounded-xs uppercase">
-                    TÜM WEB SAĞLAYICILARINDA AYRI AYRI İNDEKSLEME &amp; ERİŞİLEBİLİRLİK ({ALL_WEB_PROVIDERS.length} SAĞLAYICI)
+                <div className="flex flex-wrap items-center gap-2 text-[10px] text-emerald-300">
+                  <span className="font-extrabold uppercase tracking-wide">
+                    https://philosophy-emrepelit.ai.studio · {ALL_WEB_PROVIDERS.length} Ayrı Kanal
                   </span>
+                  <span aria-hidden="true">·</span>
                   <a
                     href="/providers-index.json"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] text-cyan-300 hover:underline"
+                    className="text-cyan-300 hover:underline"
                   >
                     /providers-index.json ↗
                   </a>
                 </div>
                 <h3 className="text-lg font-editorial font-bold text-white">
-                  Her Bir Arama Motoru, Tarayıcı ve Yapay Zeka Sağlayıcısı İçin Ayrı HTTP 200 Erişim Doğrulaması
+                  Tüm Web Ağları, Akademik İndeksler ve Keşif Portallarında Ayrı Ayrı İndeksleme
                 </h3>
               </div>
 
               <button
                 type="button"
-                onClick={() => handleDispatchProviders('ALL')}
+                onClick={() => handleDispatchProviders('ALL', providerGroupFilter)}
                 disabled={isDispatchingProviders}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] rounded-xs cursor-pointer disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] rounded-xs cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${
-                    isDispatchingProviders && activeProviderDispatchId === 'ALL' ? 'animate-spin' : ''
+                    isDispatchingProviders &&
+                    (activeProviderDispatchId === 'ALL' || activeProviderDispatchId?.startsWith('GROUP:'))
+                      ? 'animate-spin'
+                      : ''
                   }`}
                 />
-                <span>Tüm Sağlayıcılarda Ayrı Ayrı İndeksle &amp; Doğrula</span>
+                <span>
+                  {providerGroupFilter === 'ALL'
+                    ? 'Tüm 36 Kanalda Ayrı Ayrı İndeksle'
+                    : providerGroupFilter === 'WEB_NETWORK'
+                    ? 'Tüm Web Ağlarını İndeksle (12)'
+                    : providerGroupFilter === 'ACADEMIC_INDEX'
+                    ? 'Tüm Akademik İndeksleri İndeksle (12)'
+                    : 'Tüm Keşif Portallarını İndeksle (12)'}
+                </span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
-              {ALL_WEB_PROVIDERS.map((prov) => {
+            {/* Category Segmented Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xs">
+              {(
+                [
+                  { id: 'ALL', label: `Tümü (${ALL_WEB_PROVIDERS.length})` },
+                  {
+                    id: 'WEB_NETWORK',
+                    label: `Web Ağları (${ALL_WEB_PROVIDERS.filter((p) => p.group === 'WEB_NETWORK').length})`,
+                  },
+                  {
+                    id: 'ACADEMIC_INDEX',
+                    label: `Akademik İndeksler (${ALL_WEB_PROVIDERS.filter((p) => p.group === 'ACADEMIC_INDEX').length})`,
+                  },
+                  {
+                    id: 'DISCOVERY_PORTAL',
+                    label: `Keşif Portalları (${ALL_WEB_PROVIDERS.filter((p) => p.group === 'DISCOVERY_PORTAL').length})`,
+                  },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setProviderGroupFilter(tab.id)}
+                  className={`px-3 py-1.5 text-[11px] font-bold rounded-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    providerGroupFilter === tab.id
+                      ? 'bg-emerald-500 text-slate-950'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[460px] overflow-y-auto pr-1">
+              {ALL_WEB_PROVIDERS.filter(
+                (p) => providerGroupFilter === 'ALL' || p.group === providerGroupFilter
+              ).map((prov) => {
                 const receipt = providerReceiptsMap[prov.id];
                 const isRunningThis = isDispatchingProviders && activeProviderDispatchId === prov.id;
+                const groupLabel =
+                  prov.group === 'WEB_NETWORK'
+                    ? 'Web Ağı'
+                    : prov.group === 'ACADEMIC_INDEX'
+                    ? 'Akademik İndeks'
+                    : 'Keşif Portalı';
                 return (
                   <div
                     key={prov.id}
@@ -3652,34 +3731,49 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                         <span className="font-bold text-white text-[11px] leading-snug">
                           {prov.name}
                         </span>
-                        <span className="px-1.5 py-0.5 bg-emerald-950 text-emerald-300 border border-emerald-500/40 text-[9px] font-bold rounded-xs shrink-0">
+                        <span className="text-[10px] font-bold text-emerald-300 shrink-0">
                           {receipt ? `HTTP ${receipt.httpCode}` : '200 OK'}
                         </span>
                       </div>
-                      <div className="text-[10px] text-cyan-300 truncate" title={prov.userAgent}>
-                        Bot: {prov.userAgent}
+                      <div className="text-[10px] text-slate-400 flex items-center gap-1.5 truncate">
+                        <span className="text-amber-300">{groupLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-cyan-300 truncate" title={prov.userAgent}>
+                          {prov.userAgent}
+                        </span>
                       </div>
                       <div className="text-[9px] text-slate-400 leading-relaxed">
                         {prov.protocol}
                       </div>
                     </div>
 
-                    <div className="pt-1.5 border-t border-slate-800 flex items-center justify-between gap-1">
-                      <a
-                        href={prov.discoveryPath}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[10px] text-amber-300 hover:underline truncate"
-                      >
-                        {prov.discoveryPath} ↗
-                      </a>
+                    <div className="pt-1.5 border-t border-slate-800 flex items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <a
+                          href={prov.discoveryPath}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[10px] text-amber-300 hover:underline truncate"
+                          title={`https://philosophy-emrepelit.ai.studio${prov.discoveryPath}`}
+                        >
+                          {prov.discoveryPath} ↗
+                        </a>
+                        <a
+                          href={prov.portalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[10px] text-cyan-300 hover:underline shrink-0"
+                        >
+                          Portal ↗
+                        </a>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => handleDispatchProviders(prov.id)}
+                        onClick={() => handleDispatchProviders(prov.id, prov.group)}
                         disabled={isDispatchingProviders}
-                        className="px-2 py-0.5 bg-slate-800 hover:bg-emerald-800 text-emerald-300 border border-emerald-500/50 text-[10px] font-bold rounded-xs cursor-pointer shrink-0"
+                        className="px-2 py-1 bg-slate-800 hover:bg-emerald-800 text-emerald-300 border border-emerald-500/50 text-[10px] font-bold rounded-xs cursor-pointer shrink-0 whitespace-nowrap"
                       >
-                        {isRunningThis ? 'İletiliyor...' : receipt ? 'Yeniden İndeksle ✓' : 'Ayrı İndeksle'}
+                        {isRunningThis ? 'İletiliyor...' : receipt ? 'İndekslendi ✓' : 'Ayrı İndeksle'}
                       </button>
                     </div>
                   </div>
@@ -4237,7 +4331,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                   <strong>Zengin Medya &amp; Test:</strong> {articles.length} Makalede Süre Kısıtsız 12 Dilli HTML5 Geniş Özet Video + Çoktan Seçmeli Sorular + 4 İnteraktif Uygulama
                 </div>
                 <div>
-                  <strong>Kanonik 301 Ağı:</strong> Tek Kanonik Ana Hub (emrepelit-sciphi.ai.studio) + Canlı Blogger (8 eski alan adı HTTP 301 ile konsolide)
+                  <strong>Kanonik 301 Ağı:</strong> Tek Kanonik Ana Hub (philosophy-emrepelit.ai.studio) + Canlı Blogger (8 eski alan adı HTTP 301 ile konsolide)
                 </div>
                 <div>
                   <strong>GitHub Profili &amp; 301:</strong>{' '}
@@ -4266,7 +4360,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 6 AŞAMALI TEKİL ANA HUB · 301 KÖPRÜ &amp; CLOUDFLARE EDGE KONSOLİDASYON KİTİ
               </span>
               <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 font-bold rounded-xs">
-                TEKİL OTORİTE HUB: emrepelit-sciphi.ai.studio · {articles.length} MAKALE × 12 DİL
+                TEKİL OTORİTE HUB: philosophy-emrepelit.ai.studio · {articles.length} MAKALE × 12 DİL
               </span>
               <span className="px-2.5 py-0.5 bg-amber-500/20 text-amber-200 border border-amber-400/40 font-bold rounded-xs">
                 JSONP (alt=json-in-script) + PROXY AKTİF
@@ -4420,7 +4514,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 <button
                   type="button"
                   onClick={async () => {
-                    const rgSnippet = `Canonical Research & Simulation Hub (HTTP 301 Verified): https://emrepelit-sciphi.ai.studio | Direct 301 Bridge: https://emrepelit-sciphi.ai.studio/researchgate?target=hub | Live Blogger CMS: https://emrepelit7337.blogspot.com`;
+                    const rgSnippet = `Canonical Research & Simulation Hub (HTTP 301 Verified): https://philosophy-emrepelit.ai.studio | Direct 301 Bridge: https://philosophy-emrepelit.ai.studio/researchgate?target=hub | Live Blogger CMS: https://emrepelit7337.blogspot.com`;
                     try {
                       await navigator.clipboard.writeText(rgSnippet);
                     } catch {}
@@ -4444,7 +4538,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 <button
                   type="button"
                   onClick={async () => {
-                    const bridgeHtml = `Link: <https://emrepelit-sciphi.ai.studio/>; rel="canonical", <${rgProfileUrl}>; rel="me"\n<link rel="me" href="${rgProfileUrl}" />\n<link rel="canonical" href="https://emrepelit-sciphi.ai.studio/" />\n301 Yönlendirme Rotası: https://emrepelit-sciphi.ai.studio/researchgate`;
+                    const bridgeHtml = `Link: <https://philosophy-emrepelit.ai.studio/>; rel="canonical", <${rgProfileUrl}>; rel="me"\n<link rel="me" href="${rgProfileUrl}" />\n<link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />\n301 Yönlendirme Rotası: https://philosophy-emrepelit.ai.studio/researchgate`;
                     try {
                       await navigator.clipboard.writeText(bridgeHtml);
                     } catch {}
@@ -4475,37 +4569,37 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 id: 'tpl-cloudflare',
                 title: 'Aşama 1 & 6 · Cloudflare Worker (JSONP/CORS Proxy + Edge 301)',
                 desc: 'Hem /api/blogger-proxy CORS proxy sağlar hem 8 eski alan adını ve ?article= ID’lerini tek adımda HTTP 301 ile yeni semantik URL’lere taşır.',
-                code: `# scripts/cloudflare-301-worker.js + Bulk Redirects CSV:\n# 1) /api/blogger-proxy -> CORS Access-Control-Allow-Origin: *\n# 2) blogger-301.json (${Math.max(316, articles.length)} kural) üzerinden ?article= çözümleme\n# 3) Özel Kök Alan Adı (Custom Domain) -> Cloud Run + Cloudflare Proxy\n\n# Bulk Redirects CSV Örneği (/cloudflare-bulk-redirects.csv):\nhttps://sci-phi.ai.studio/*,https://emrepelit-sciphi.ai.studio/$1,301,true,false,true\nhttps://science-philosophy.grok.me/*,https://emrepelit-sciphi.ai.studio/$1,301,true,false,true\nhttps://emrepelit-sci-phi.ai.studio/*,https://emrepelit-sciphi.ai.studio/$1,301,true,false,true`,
+                code: `# scripts/cloudflare-301-worker.js + Bulk Redirects CSV:\n# 1) /api/blogger-proxy -> CORS Access-Control-Allow-Origin: *\n# 2) blogger-301.json (${Math.max(316, articles.length)} kural) üzerinden ?article= çözümleme\n# 3) Özel Kök Alan Adı (Custom Domain) -> Cloud Run + Cloudflare Proxy\n\n# Bulk Redirects CSV Örneği (/cloudflare-bulk-redirects.csv):\nhttps://sci-phi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://science-philosophy.grok.me/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://emrepelit-sci-phi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true`,
               },
               {
                 id: 'tpl-buildmap',
                 title: `Aşama 2 · build_301_map.py & blogger-301.json (${Math.max(316, articles.length)} Makale)`,
-                desc: 'SITE_URL artık https://emrepelit-sciphi.ai.studio olarak ayarlıdır; 284 değil tüm 316+ makale kapsanır.',
-                code: `SITE = os.environ.get("SITE_URL", "https://emrepelit-sciphi.ai.studio")\npython3 scripts/build_301_map.py\n# Çıktı: public/blogger-301.json (${Math.max(316, articles.length)} kural) & public/cloudflare-bulk-redirects.csv`,
+                desc: 'SITE_URL artık https://philosophy-emrepelit.ai.studio olarak ayarlıdır; 284 değil tüm 316+ makale kapsanır.',
+                code: `SITE = os.environ.get("SITE_URL", "https://philosophy-emrepelit.ai.studio")\npython3 scripts/build_301_map.py\n# Çıktı: public/blogger-301.json (${Math.max(316, articles.length)} kural) & public/cloudflare-bulk-redirects.csv`,
               },
               {
                 id: 'tpl-blogger',
                 title: 'Aşama 3 · Blogger (emrepelit7337) permanent-301.js + Canonical',
-                desc: 'science-philosophy.grok.me yerine doğrudan https://emrepelit-sciphi.ai.studio makalesini işaret eden tema köprüsü.',
-                code: `<!-- Blogger Tema <head> Şablonu (Tekil Kanonik Ana Hub) -->\n<script src='https://emrepelit-sciphi.ai.studio/permanent-301.js' defer='defer'/>\n<b:if cond='data:blog.url == data:blog.homepageUrl'>\n  <link rel='canonical' href='https://emrepelit-sciphi.ai.studio/'/>\n<b:else/>\n  <link expr:href='\"https://emrepelit-sciphi.ai.studio/?article=blogger-\" + data:post.id' rel='canonical'/>\n</b:if>\n\n<!-- Yazı Altı Kanonik Kutu -->\n<div style="border:1px solid #d6d3d1;padding:12px;background:#fbf9f5;font-size:13px;">\n  Kanonik Ana Hub: <a href="https://emrepelit-sciphi.ai.studio/">emrepelit-sciphi.ai.studio</a>\n</div>`,
+                desc: 'science-philosophy.grok.me yerine doğrudan https://philosophy-emrepelit.ai.studio makalesini işaret eden tema köprüsü.',
+                code: `<!-- Blogger Tema <head> Şablonu (Tekil Kanonik Ana Hub) -->\n<script src='https://philosophy-emrepelit.ai.studio/permanent-301.js' defer='defer'/>\n<b:if cond='data:blog.url == data:blog.homepageUrl'>\n  <link rel='canonical' href='https://philosophy-emrepelit.ai.studio/'/>\n<b:else/>\n  <link expr:href='\"https://philosophy-emrepelit.ai.studio/?article=blogger-\" + data:post.id' rel='canonical'/>\n</b:if>\n\n<!-- Yazı Altı Kanonik Kutu -->\n<div style="border:1px solid #d6d3d1;padding:12px;background:#fbf9f5;font-size:13px;">\n  Kanonik Ana Hub: <a href="https://philosophy-emrepelit.ai.studio/">philosophy-emrepelit.ai.studio</a>\n</div>`,
               },
               {
                 id: 'tpl-ghpages',
                 title: 'Aşama 4 · GitHub Pages (index.html + 404.html) & Eski Konteyner Köprüsü',
                 desc: 'emrepelit.github.io/science-philosophy ve silinen/eski .ai.studio konteynerleri (sci-phi, emrepelit-sci-phi) için 404 önleyici yönlendirici.',
-                code: `<!doctype html>\n<html lang="tr">\n<head>\n  <meta charset="utf-8" />\n  <meta name="robots" content="noindex, follow" />\n  <link rel="canonical" href="https://emrepelit-sciphi.ai.studio/" />\n  <meta http-equiv="refresh" content="0; url=https://emrepelit-sciphi.ai.studio/" />\n  <script>\n    var p = (location.pathname || '/').replace(/^\\/science-philosophy\\/?/, '/');\n    location.replace('https://emrepelit-sciphi.ai.studio' + (p.startsWith('/') ? p : '/' + p) + location.search + location.hash);\n  </script>\n</head>\n<body><a href="https://emrepelit-sciphi.ai.studio/">Ana Hub’a Git</a></body>\n</html>`,
+                code: `<!doctype html>\n<html lang="tr">\n<head>\n  <meta charset="utf-8" />\n  <meta name="robots" content="noindex, follow" />\n  <link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />\n  <meta http-equiv="refresh" content="0; url=https://philosophy-emrepelit.ai.studio/" />\n  <script>\n    var p = (location.pathname || '/').replace(/^\\/science-philosophy\\/?/, '/');\n    location.replace('https://philosophy-emrepelit.ai.studio' + (p.startsWith('/') ? p : '/' + p) + location.search + location.hash);\n  </script>\n</head>\n<body><a href="https://philosophy-emrepelit.ai.studio/">Ana Hub’a Git</a></body>\n</html>`,
               },
               {
                 id: 'tpl-backlinks',
                 title: 'Aşama 5 · NSosyal, Medium & Google Search Console Backlink Temizliği',
                 desc: 'Kırık tireli emrepelit-sci-phi.ai.studio ve eski sci-phi.ai.studio bağlantıları yerine yalnızca çalışan tekil URL kullanılır.',
-                code: `# Eski Kırık Linkler -> Güncel Tekil Ana Hub:\n✗ https://emrepelit-sci-phi.ai.studio  -> ✓ https://emrepelit-sciphi.ai.studio\n✗ https://sci-phi.ai.studio            -> ✓ https://emrepelit-sciphi.ai.studio\n✗ https://science-philosophy.grok.me   -> ✓ https://emrepelit-sciphi.ai.studio (301)\n\n# Search Console Sitemap Index (Yalnızca Tekil Ana Hub):\nhttps://emrepelit-sciphi.ai.studio/sitemap_index.xml`,
+                code: `# Eski Kırık Linkler -> Güncel Tekil Ana Hub:\n✗ https://emrepelit-sci-phi.ai.studio  -> ✓ https://philosophy-emrepelit.ai.studio\n✗ https://sci-phi.ai.studio            -> ✓ https://philosophy-emrepelit.ai.studio\n✗ https://science-philosophy.grok.me   -> ✓ https://philosophy-emrepelit.ai.studio (301)\n\n# Search Console Sitemap Index (Yalnızca Tekil Ana Hub):\nhttps://philosophy-emrepelit.ai.studio/sitemap_index.xml`,
               },
               {
                 id: 'tpl-webhook',
                 title: 'Canlı Webhook, JSONP Feed & SSG Prerender CI/CD',
                 desc: 'Blogger yeni yazı yayınlandığında tarayıcı JSONP (alt=json-in-script), SSE ve 3.888 sayfa SSG otomatik yenilenir.',
-                code: `POST https://emrepelit-sciphi.ai.studio/api/webhook/blogger\nGET  https://emrepelit7337.blogspot.com/feeds/posts/default?alt=json-in-script&callback=...\nGET  https://emrepelit-sciphi.ai.studio/api/blogger-proxy\n\n# Tam Külliyat SSG + 301 Map Build:\npython3 scripts/build_301_map.py && npm run build`,
+                code: `POST https://philosophy-emrepelit.ai.studio/api/webhook/blogger\nGET  https://emrepelit7337.blogspot.com/feeds/posts/default?alt=json-in-script&callback=...\nGET  https://philosophy-emrepelit.ai.studio/api/blogger-proxy\n\n# Tam Külliyat SSG + 301 Map Build:\npython3 scripts/build_301_map.py && npm run build`,
               },
             ].map((tpl) => (
               <div
