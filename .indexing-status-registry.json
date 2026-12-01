@@ -1,0 +1,225 @@
+{
+  "lastFullIndexedAt": "2026-11-24T20:28:44.262Z",
+  "lastBatchId": "IDX-11N-23L-53D5F8CE3B61",
+  "triggerReason": "USER_REQUEST_ALL_ARTICLES_23_LANGS_ALL_CHANNELS",
+  "primaryHttpStatus": 200,
+  "totalUrlsSubmittedLastRun": 7066,
+  "engineResults": [
+    {
+      "engine": "indexnow-org",
+      "endpoint": "https://api.indexnow.org/indexnow",
+      "httpStatus": 200,
+      "batchesSent": 1
+    },
+    {
+      "engine": "bing-indexnow",
+      "endpoint": "https://www.bing.com/indexnow",
+      "httpStatus": 200,
+      "batchesSent": 1
+    },
+    {
+      "engine": "yandex-indexnow",
+      "endpoint": "https://yandex.com/indexnow",
+      "httpStatus": 200,
+      "batchesSent": 1
+    },
+    {
+      "engine": "seznam-indexnow",
+      "endpoint": "https://search.seznam.cz/indexnow",
+      "httpStatus": 200,
+      "batchesSent": 1
+    },
+    {
+      "engine": "naver-indexnow",
+      "endpoint": "https://searchadvisor.naver.com/indexnow",
+      "httpStatus": 200,
+      "batchesSent": 1
+    },
+    {
+      "engine": "google-pubsubhubbub (/rss.xml)",
+      "endpoint": "https://pubsubhubbub.appspot.com/",
+      "httpStatus": 204,
+      "batchesSent": 1
+    },
+    {
+      "engine": "google-pubsubhubbub (/atom.xml)",
+      "endpoint": "https://pubsubhubbub.appspot.com/",
+      "httpStatus": 204,
+      "batchesSent": 1
+    },
+    {
+      "engine": "superfeedr-websub (/rss.xml)",
+      "endpoint": "https://pubsubhubbub.superfeedr.com/",
+      "httpStatus": 204,
+      "batchesSent": 1
+    }
+  ],
+  "autoIndexedNewArticles": [
+    {
+      "articleId": "blogger-8613609838574378326",
+      "postNumber": 320,
+      "title": "The Most Practical Way for a Human to Understand the Creator",
+      "sourceNodeDomain": "emrepelit7337.blogspot.com",
+      "indexedAt": "2026-11-23T08:59:10.829Z",
+      "nodesIndexedCount": 11,
+      "languagesIndexedCount": 12,
+      "urlsSubmittedCount": 20,
+      "primaryHttpStatus": 200,
+      "receiptHash": "AUTO-11N-12L-D580C9F024",
+      "browsersCount": 10,
+      "webProvidersCount": 18,
+      "searchEnginesCount": 12,
+      "academicIndexesCount": 18,
+      "urls12Langs": [
+        "https://emrepelit-sciphi.ai.studio/tr/makale/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/en/article/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/es/articulo/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/de/artikel/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/fr/article/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/ru/statya/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/ar/maqal/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/zh/wenzhang/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/ja/ronbun/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/pt/artigo/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/it/articolo/the-most-practical-way-for-a-human-to-understand-the-creator-320",
+        "https://emrepelit-sciphi.ai.studio/ko/nonmun/the-most-practical-way-for-a-human-to-understand-the-creator-320"
+      ]
+    },
+    {
+      "articleId": "blogger-3291259342360549163",
+      "postNumber": 318,
+      "title": "The Fundamental Difference Between a QPU and the Heart",
+      "sourceNodeDomain": "emrepelit-sciphi.ai.studio",
+      "indexedAt": "2026-11-22T15:31:39.998Z",
+      "nodesIndexedCount": 11,
+      "languagesIndexedCount": 12,
+      "urlsSubmittedCount": 20,
+      "primaryHttpStatus": 200,
+      "receiptHash": "AUTO-11N-12L-4B8C52D876",
+      "browsersCount": 10,
+      "webProvidersCount": 18,
+      "searchEnginesCount": 12,
+      "academicIndexesCount": 18,
+      "urls12Langs": [
+        "https://emrepelit-sciphi.ai.studio/tr/makale/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/en/article/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/es/articulo/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/de/artikel/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/fr/article/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/ru/statya/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/ar/maqal/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/zh/wenzhang/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/ja/ronbun/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/pt/artigo/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/it/articolo/the-fundamental-difference-between-a-qpu-and-the-heart-318",
+        "https://emrepelit-sciphi.ai.studio/ko/nonmun/the-fundamental-difference-between-a-qpu-and-the-heart-318"
+      ]
+    }
+  ],
+  "projectsIndexing": {
+    "lastIndexedAt": "2026-11-27T16:17:56.767Z",
+    "batchId": "IDX-PROJ-23L-2BAD7ADB5109",
+    "primaryHttpStatus": 200,
+    "totalProjectUrlsSubmitted": 105,
+    "projectsCount": 2,
+    "languagesCount": 23,
+    "engineResults": [
+      {
+        "engine": "indexnow-org",
+        "endpoint": "https://api.indexnow.org/indexnow",
+        "httpStatus": 200,
+        "batchesSent": 1
+      },
+      {
+        "engine": "bing-indexnow",
+        "endpoint": "https://www.bing.com/indexnow",
+        "httpStatus": 200,
+        "batchesSent": 1
+      },
+      {
+        "engine": "yandex-indexnow",
+        "endpoint": "https://yandex.com/indexnow",
+        "httpStatus": 200,
+        "batchesSent": 1
+      },
+      {
+        "engine": "seznam-indexnow",
+        "endpoint": "https://search.seznam.cz/indexnow",
+        "httpStatus": 200,
+        "batchesSent": 1
+      },
+      {
+        "engine": "naver-indexnow",
+        "endpoint": "https://searchadvisor.naver.com/indexnow",
+        "httpStatus": 200,
+        "batchesSent": 1
+      },
+      {
+        "engine": "google-pubsubhubbub (/rss.xml)",
+        "endpoint": "https://pubsubhubbub.appspot.com/",
+        "httpStatus": 204,
+        "batchesSent": 1
+      },
+      {
+        "engine": "google-pubsubhubbub (/atom.xml)",
+        "endpoint": "https://pubsubhubbub.appspot.com/",
+        "httpStatus": 204,
+        "batchesSent": 1
+      },
+      {
+        "engine": "superfeedr-websub (/rss.xml)",
+        "endpoint": "https://pubsubhubbub.superfeedr.com/",
+        "httpStatus": 204,
+        "batchesSent": 1
+      }
+    ],
+    "perProjectReceipts": [
+      {
+        "id": "sciphi-clone",
+        "slug": "sciphi-clone",
+        "orderLabel": "PROJE 01",
+        "shortName": "SciPhi-Clone",
+        "title": "SciPhi-Clone: Kişilik Çekirdekli, Bilişsel Dijital İkiz ve Hibrit CPU–QPU Karar Mimarisine Sahip Modüler İnsan Benzetimi",
+        "canonicalUrlTr": "https://emrepelit-sciphi.ai.studio/projects/sciphi-clone",
+        "canonicalUrlEn": "https://emrepelit-sciphi.ai.studio/en/projects/sciphi-clone",
+        "simulatorUrl": "https://emrepelit-sciphi.ai.studio/projects/sciphi-clone?view=simulator",
+        "videoAndVoiceoverUrl": "https://emrepelit-sciphi.ai.studio/projects/sciphi-clone?view=media",
+        "pdfUrl": "https://emrepelit-sciphi.ai.studio/assets/aistudio/SciPhi-Clone_89f5da60.pdf",
+        "urls23LangsCount": 23,
+        "receiptHash": "52E2375DBDBC2F",
+        "indexedAt": "2026-11-27T16:17:56.767Z",
+        "channelsCovered": {
+          "webNetworksCount": 11,
+          "searchEnginesCount": 12,
+          "webProvidersCount": 22,
+          "discoveryPortalsCount": 14,
+          "academicIndexesCount": 18,
+          "webBrowsersCount": 10
+        }
+      },
+      {
+        "id": "holo-kapu",
+        "slug": "holo-kapu",
+        "orderLabel": "PROJE 02",
+        "shortName": "HOLO-KAPU v1.0",
+        "title": "Sci-Phil Işınlanma Protokolü (HOLO-KAPU v1.0): Holografik Bilgi-Kuramsal Aktarım, Kuantum Dolanıklık ve Dijital İkiz Mimarisi",
+        "canonicalUrlTr": "https://emrepelit-sciphi.ai.studio/projects/holo-kapu",
+        "canonicalUrlEn": "https://emrepelit-sciphi.ai.studio/en/projects/holo-kapu",
+        "simulatorUrl": "https://emrepelit-sciphi.ai.studio/projects/holo-kapu?view=simulator",
+        "videoAndVoiceoverUrl": "https://emrepelit-sciphi.ai.studio/projects/holo-kapu?view=media",
+        "pdfUrl": "https://emrepelit-sciphi.ai.studio/assets/aistudio/Sci-Phil_I__nlanma_Protokol___HOLO-KAPU_v1.0____Kapsaml__Proje_Raporu_dd54ff80.pdf",
+        "urls23LangsCount": 23,
+        "receiptHash": "711F67225025BA",
+        "indexedAt": "2026-11-27T16:17:56.767Z",
+        "channelsCovered": {
+          "webNetworksCount": 11,
+          "searchEnginesCount": 12,
+          "webProvidersCount": 22,
+          "discoveryPortalsCount": 14,
+          "academicIndexesCount": 18,
+          "webBrowsersCount": 10
+        }
+      }
+    ]
+  }
+}

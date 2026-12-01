@@ -1,0 +1,600 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Noto Sans Arabic", Georgia, serif;
+  --font-prose: "Source Serif 4", "Noto Sans Arabic", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Arabic", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .font-academic-body {
+    font-family: var(--font-prose);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cross-Browser WCAG 2.1 AA Keyboard Focus Indicator */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #1E3A8A;
+    outline-offset: 2px;
+  }
+}
+
+/* Skip to Main Content Accessibility Link */
+.skip-to-content {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 9999;
+  padding: 0.625rem 1.25rem;
+  background-color: #1E3A8A;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid #F59E0B;
+  border-radius: 0.125rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  left: 0.75rem;
+}
+
+/* ============================================================================
+   E2: High-Contrast Dark / Night Academic Reading Mode (.theme-dark-reader)
+   ============================================================================ */
+.theme-dark-reader {
+  background-color: #0B1120 !important;
+  color: #E2E8F0 !important;
+}
+
+.theme-dark-reader header[role="banner"] {
+  background-color: rgba(15, 23, 42, 0.96) !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+.theme-dark-reader .bg-white,
+.theme-dark-reader .bg-white\/95,
+.theme-dark-reader .bg-\[\#FBF9F5\],
+.theme-dark-reader .bg-\[\#FBF9F5\]\/95 {
+  background-color: #111827 !important;
+  color: #E2E8F0 !important;
+}
+
+.theme-dark-reader .bg-\[\#F2EFE7\],
+.theme-dark-reader .bg-\[\#F5F2EB\],
+.theme-dark-reader .bg-stone-100,
+.theme-dark-reader .bg-stone-200,
+.theme-dark-reader .bg-stone-200\/80,
+.theme-dark-reader .bg-stone-200\/90 {
+  background-color: #1E293B !important;
+  color: #E2E8F0 !important;
+}
+
+.theme-dark-reader .bg-amber-50\/95,
+.theme-dark-reader .bg-amber-50,
+.theme-dark-reader .bg-indigo-50\/90,
+.theme-dark-reader .bg-indigo-50,
+.theme-dark-reader .bg-emerald-50\/90,
+.theme-dark-reader .bg-emerald-50,
+.theme-dark-reader .bg-blue-50 {
+  background-color: #162033 !important;
+  color: #E2E8F0 !important;
+}
+
+.theme-dark-reader .border-stone-200,
+.theme-dark-reader .border-stone-300,
+.theme-dark-reader .border-stone-200\/80,
+.theme-dark-reader .border-amber-300,
+.theme-dark-reader .border-emerald-300,
+.theme-dark-reader .border-indigo-300,
+.theme-dark-reader .border-blue-300 {
+  border-color: #334155 !important;
+}
+
+.theme-dark-reader .text-stone-950,
+.theme-dark-reader .text-stone-900,
+.theme-dark-reader .text-stone-800 {
+  color: #F1F5F9 !important;
+}
+
+.theme-dark-reader .text-stone-700,
+.theme-dark-reader .text-stone-600 {
+  color: #CBD5E1 !important;
+}
+
+.theme-dark-reader .text-stone-500,
+.theme-dark-reader .text-stone-400 {
+  color: #94A3B8 !important;
+}
+
+.theme-dark-reader .text-\[\#1E3A8A\],
+.theme-dark-reader .text-indigo-950,
+.theme-dark-reader .text-indigo-900 {
+  color: #93C5FD !important;
+}
+
+.theme-dark-reader .text-emerald-950,
+.theme-dark-reader .text-emerald-900,
+.theme-dark-reader .text-emerald-800 {
+  color: #6EE7B7 !important;
+}
+
+.theme-dark-reader .text-amber-950,
+.theme-dark-reader .text-amber-900 {
+  color: #FCD34D !important;
+}
+
+.theme-dark-reader input[type="search"],
+.theme-dark-reader input[type="text"],
+.theme-dark-reader select,
+.theme-dark-reader textarea {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+/* Preserve dark text on bright amber CTA buttons in dark mode */
+.theme-dark-reader .bg-amber-400,
+.theme-dark-reader .bg-amber-500,
+.theme-dark-reader .bg-emerald-400 {
+  color: #020617 !important;
+}
+
+.theme-dark-reader a:focus-visible,
+.theme-dark-reader button:focus-visible,
+.theme-dark-reader input:focus-visible,
+.theme-dark-reader select:focus-visible {
+  outline-color: #60A5FA;
+}
+
+/* ============================================================================
+   UX1: Focus / Zen Reading Mode (.ux-focus-mode)
+   ============================================================================ */
+.ux-focus-mode header[role="banner"],
+.ux-focus-mode footer,
+.ux-focus-mode main#main-content > section:not(#corpus),
+.ux-focus-mode #blogger-bridge,
+.ux-focus-mode #indexing-social,
+.ux-focus-mode #ai-studio,
+.ux-focus-mode #control-cloud,
+.ux-focus-mode #interactive-apps-suite,
+.ux-focus-mode #homepage-qa-objection-engine,
+.ux-focus-mode #interactive-arena,
+.ux-focus-mode #emre-pelit-cv {
+  display: none !important;
+}
+
+.ux-focus-mode main#main-content {
+  max-width: 56rem !important;
+  margin-inline: auto !important;
+  padding-top: 3.5rem !important;
+}
+
+/* ============================================================================
+   E6: Clean Academic Print / PDF Output (@media print)
+   ============================================================================ */
+@media print {
+  @page {
+    margin: 1.6cm 1.8cm;
+    size: A4 portrait;
+  }
+
+  html,
+  body,
+  #top,
+  .theme-dark-reader {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+    overflow: visible !important;
+  }
+
+  .no-print,
+  header[role="banner"],
+  footer,
+  [role="progressbar"],
+  .skip-to-content,
+  #blogger-bridge,
+  #indexing-social,
+  #ai-studio,
+  #control-cloud,
+  #interactive-apps-suite,
+  #homepage-qa-objection-engine,
+  #interactive-arena,
+  #emre-pelit-cv,
+  nav[aria-label="Makale Külliyatı Sayfalama"] {
+    display: none !important;
+  }
+
+  main#main-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* When printing a single targeted article, hide all unrelated articles & non-corpus sections */
+  body.printing-single-article main#main-content > section:not(#corpus),
+  body.printing-single-article #corpus > div:first-child,
+  body.printing-single-article article:not([data-print-target="true"]) {
+    display: none !important;
+  }
+
+  article {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 0 1.5rem 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+  }
+
+  article h3 {
+    font-size: 20pt !important;
+    line-height: 1.25 !important;
+    color: #000000 !important;
+    margin-bottom: 0.4rem !important;
+  }
+
+  article p,
+  article li {
+    color: #111827 !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .katex-display,
+  .katex,
+  pre,
+  blockquote,
+  figure,
+  aside {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+
+  button {
+    display: none !important;
+  }
+}
+
+/* Performance: Defer layout & paint of off-screen article cards and heavy sections until scrolled near viewport */
+.article-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 920px;
+}
+
+.below-fold-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Smooth GPU-composited micro-transitions for responsive, fluid UI feel */
+.fluid-panel {
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* ============================================================================
+   Sci-Phil Content-Appropriate Scientific & Editorial Motion System
+   100% Self-Hosted CSS/SVG · Zero External CDNs · Compositor-Only · WCAG 2.1 AAA
+   ============================================================================ */
+@keyframes sciphi-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sciphi-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sciphi-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes sciphi-dash-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 48;
+  }
+}
+
+@keyframes sciphi-holo-breathe {
+  0%,
+  100% {
+    transform: scale(0.975);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes sciphi-editorial-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sciphi-modal-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sciphi-banner-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sciphi-orbit-slow {
+  animation: sciphi-orbit-cw 34s linear infinite;
+  will-change: transform;
+}
+
+.sciphi-orbit-reverse {
+  animation: sciphi-orbit-ccw 24s linear infinite;
+  will-change: transform;
+}
+
+.sciphi-dash-flow {
+  animation: sciphi-dash-flow 7.5s linear infinite;
+}
+
+.sciphi-dash-flow-reverse {
+  animation: sciphi-dash-flow-reverse 9.5s linear infinite;
+}
+
+.sciphi-wave-stroke {
+  stroke-dasharray: 6 6;
+  animation: sciphi-dash-flow 11s linear infinite;
+}
+
+.sciphi-wave-stroke-reverse {
+  stroke-dasharray: 5 7;
+  animation: sciphi-dash-flow-reverse 13s linear infinite;
+}
+
+.sciphi-holo-breathe {
+  animation: sciphi-holo-breathe 5.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.sciphi-editorial-enter {
+  animation: sciphi-editorial-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sciphi-modal-settle {
+  animation: sciphi-modal-settle 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sciphi-banner-rise {
+  animation: sciphi-banner-rise 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sciphi-card-lift {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.sciphi-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.22);
+}
+
+.sciphi-btn-press {
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.sciphi-btn-press:active {
+  transform: scale(0.985);
+}
+
+.sciphi-plate-zoom {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.sciphi-plate-zoom:hover {
+  transform: scale(1.018);
+}
+
+/* Per-Article Topic-Matched Kinetic Animations (Compositor-Only, Zero External CDN) */
+@keyframes sciphi-topic-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(7px, -6px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes sciphi-topic-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes sciphi-topic-scan {
+  0% {
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(262px);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+}
+
+.sciphi-topic-orbit {
+  animation: sciphi-orbit-cw 18s linear infinite;
+  will-change: transform;
+}
+
+.sciphi-topic-orbit-rev {
+  animation: sciphi-orbit-ccw 15s linear infinite;
+  will-change: transform;
+}
+
+.sciphi-topic-breathe {
+  animation: sciphi-holo-breathe 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.sciphi-topic-dash {
+  animation: sciphi-dash-flow 8s linear infinite;
+}
+
+.sciphi-topic-dash-rev {
+  animation: sciphi-dash-flow-reverse 9.2s linear infinite;
+}
+
+.sciphi-topic-drift {
+  animation: sciphi-topic-drift 5.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sciphi-topic-sway {
+  animation: sciphi-topic-sway 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.sciphi-topic-scan {
+  animation: sciphi-topic-scan 7.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.sciphi-anim-paused *,
+.sciphi-anim-paused *::before,
+.sciphi-anim-paused *::after {
+  animation-play-state: paused !important;
+}
+
+/* Explicit User Reduced-Motion Preference Toggle (KVKK/GDPR Privacy-Safe Local Accessibility Mode) */
+.sciphi-reduced-motion,
+.sciphi-reduced-motion *,
+.sciphi-reduced-motion *::before,
+.sciphi-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.sciphi-reduced-motion .sciphi-card-lift:hover,
+.sciphi-reduced-motion .sciphi-plate-zoom:hover {
+  transform: none !important;
+}
+
+
+
+
+

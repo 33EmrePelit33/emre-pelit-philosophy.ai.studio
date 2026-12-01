@@ -1,0 +1,8 @@
+{
+  "name": "Science \u0026 Philosophy | Emre Pelit",
+  "description": "A multilingual, cloud-based platform for automated academic content generation, analysis, and synchronized research network management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

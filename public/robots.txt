@@ -1,0 +1,100 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Scholar
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: SeznamBot
+Allow: /
+
+User-agent: Qwantify
+Allow: /
+
+User-agent: Ecosia
+Allow: /
+
+User-agent: ia_archiver
+Allow: /
+
+# AI Search & Academic Knowledge Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: SemanticScholarBot
+Allow: /
+
+User-agent: OpenAlex
+Allow: /
+
+User-agent: COREBot
+Allow: /
+
+User-agent: BASEBot
+Allow: /
+
+User-agent: OpenAIRE
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /*?section=
+
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap_index.xml
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap.xml
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap-articles.xml
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap-scholar.xml
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/sitemap-projects.xml
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/rss.xml
+Sitemap: https://ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app/atom.xml
