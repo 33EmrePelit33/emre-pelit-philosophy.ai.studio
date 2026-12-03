@@ -55,6 +55,7 @@ import type { TaxonomyTreeResult } from '../utils/recursiveTopicTaxonomy';
 import type { CorpusPriorityQueueIndex } from '../utils/articlePriorityQueue';
 import { MathFormula } from './MathFormula';
 import { CitationExportBox } from './CitationExportBox';
+import { ArticleCommentsSection } from './ArticleCommentsSection';
 
 interface ArticleAnalysisModalProps {
   article: Article | null;
@@ -2950,6 +2951,14 @@ export const ArticleAnalysisModal: React.FC<ArticleAnalysisModalProps> = ({
             language={analysisLang}
             defaultExpanded={true}
             onQuestionAskedMeasured={onAnalysisMeasured}
+          />
+
+          {/* 6. MODERATED READER COMMENTS BOX (emrepelit39@gmail.com APPROVAL · KVKK/GDPR COMPLIANT) */}
+          <ArticleCommentsSection
+            articleId={article.id}
+            articleTitle={getLocalizedText(article.title, analysisLang)}
+            language={analysisLang}
+            compact={true}
           />
 
           {/* Conceptual Comprehension Priority Queue Beneath Opened Article */}

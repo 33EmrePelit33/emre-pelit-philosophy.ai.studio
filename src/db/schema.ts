@@ -92,6 +92,37 @@ export const userBookmarks = pgTable(
   (table) => [uniqueIndex('user_bookmarks_uid_article_idx').on(table.userUid, table.articleId)]
 );
 
+// Moderated per-article reader comments (pending -> emailed to emrepelit39@gmail.com -> approved shown publicly)
+export const articleComments = pgTable('article_comments', {
+  id: serial('id').primaryKey(),
+  commentUid: text('comment_uid').notNull().unique(),
+  articleId: text('article_id').notNull(),
+  articleTitle: text('article_title').notNull(),
+  authorName: text('author_name').notNull(),
+  authorAffiliation: text('author_affiliation').default('').notNull(),
+  authorEmail: text('author_email').default('').notNull(),
+  commentText: text('comment_text').notNull(),
+  status: text('status').default('pending').notNull(),
+  kvkkConsentAccepted: boolean('kvkk_consent_accepted').default(false).notNull(),
+  kvkkConsentAt: timestamp('kvkk_consent_at').defaultNow().notNull(),
+  emailDelivered: boolean('email_delivered').default(false).notNull(),
+  emailProvider: text('email_provider').default('outbox').notNull(),
+  moderationTokenHash: text('moderation_token_hash').default('').notNull(),
+  moderatedAt: timestamp('moderated_at'),
+  moderatedBy: text('moderated_by').default('').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+// KVKK & GDPR compliant opt-in anonymized visitor geography, education level, and sector/industry counts (zero PII)
+export const visitorDemographics = pgTable('visitor_demographics', {
+  id: serial('id').primaryKey(),
+  regionCode: text('region_code').notNull(),
+  educationLevel: text('education_level').notNull(),
+  sectorCode: text('sector_code').notNull(),
+  kvkkConsentAccepted: boolean('kvkk_consent_accepted').default(true).notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 export const usersRelations = relations(users, ({ many }) => ({
   bookmarks: many(userBookmarks),
   analyticsEvents: many(analyticsEvents),

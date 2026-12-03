@@ -1,8 +1,8 @@
 {
   "success": true,
   "published": true,
-  "sealToken": "ACTIVE-301-PUB-80C0B5C5410E",
-  "syncedAt": "2026-12-01T20:17:36.603Z",
+  "sealToken": "ACTIVE-301-PUB-CA878C346933",
+  "syncedAt": "2026-12-03T10:40:56.298Z",
   "soleAuthorityConsolidationHub": "https://philosophy-emrepelit.ai.studio",
   "authorityConsolidationPercent": 100,
   "authorityConsolidation": {

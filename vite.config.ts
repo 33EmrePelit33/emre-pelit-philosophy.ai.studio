@@ -94,7 +94,8 @@ export default defineConfig(({ command }) => {
       dedupe: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
     },
     optimizeDeps: {
-      entries: ['index.html', 'src/**/*.{ts,tsx}'],
+      entries: ['index.html'],
+      noDiscovery: true,
       include: [
         'react',
         'react-dom',
@@ -105,7 +106,6 @@ export default defineConfig(({ command }) => {
         'katex',
         'firebase/app',
         'firebase/auth',
-        'motion/react',
       ],
     },
     server: {

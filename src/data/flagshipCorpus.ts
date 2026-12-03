@@ -21,7 +21,7 @@ import type {
   FactualAuditStatus,
   SimulationType,
 } from '../types';
-import { DEFAULT_CANONICAL_ORIGIN } from '../utils/canonicalConfig';
+import { DEFAULT_CANONICAL_ORIGIN } from '../utils/canonicalConfig.ts';
 
 const REFERENCE_BANKS: Record<string, string[]> = {
   quantumFoundations: [

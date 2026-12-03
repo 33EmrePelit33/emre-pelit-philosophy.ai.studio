@@ -107,9 +107,10 @@
 
 .theme-dark-reader .bg-white,
 .theme-dark-reader .bg-white\/95,
+.theme-dark-reader .bg-white\/90,
 .theme-dark-reader .bg-\[\#FBF9F5\],
 .theme-dark-reader .bg-\[\#FBF9F5\]\/95 {
-  background-color: rgba(17, 24, 39, 0.92) !important;
+  background-color: rgba(15, 23, 42, 0.86) !important;
   color: #E2E8F0 !important;
 }
 
@@ -200,17 +201,24 @@
   outline-color: #60A5FA;
 }
 
-/* Subtle matte paper softening over the ambient laboratory canvas in light themes */
+/* Crisp translucent editorial surfaces over the clearly visible cosmic galaxy photograph */
 #top:not(.theme-dark-reader):not(.ux-focus-mode) main#main-content > section > div.bg-white,
 #top:not(.theme-dark-reader):not(.ux-focus-mode) article.bg-white {
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(4px);
+  background-color: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(8px);
+}
+
+#top.theme-dark-reader:not(.ux-focus-mode) main#main-content > section > div.bg-white,
+#top.theme-dark-reader:not(.ux-focus-mode) article.bg-white {
+  background-color: rgba(11, 17, 32, 0.82) !important;
+  backdrop-filter: blur(8px);
 }
 
 /* ============================================================================
    UX1: Focus / Zen Reading Mode (.ux-focus-mode)
    ============================================================================ */
-.ux-focus-mode .lab-ambient-backdrop {
+.ux-focus-mode .lab-ambient-backdrop,
+.ux-focus-mode .galaxy-ambient-backdrop {
   opacity: 0 !important;
   display: none !important;
 }

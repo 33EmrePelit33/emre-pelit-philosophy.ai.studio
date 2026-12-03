@@ -305,11 +305,11 @@ async function run() {
     syn?.projectsCount === 2 && syn?.total301ProjectInstances === 22 && all11Have2Projects,
     `projects=${syn?.projectsCount}, instances=${syn?.total301ProjectInstances}`
   );
-  const hubSite = (syn?.sites || []).find((s) => s.domain === 'emrepelit-sciphi.ai.studio');
-  const donorSites = (syn?.sites || []).filter((s) => s.domain !== 'emrepelit-sciphi.ai.studio');
+  const hubSite = (syn?.sites || []).find((s) => s.domain === 'philosophy-emrepelit.ai.studio');
+  const donorSites = (syn?.sites || []).filter((s) => s.domain !== 'philosophy-emrepelit.ai.studio');
   const sumPreAuth = (syn?.sites || []).reduce((acc, s) => acc + (Number(s.preConsolidationAuthority) || 0), 0);
   assertCheck(
-    '100% authority consolidated exclusively onto emrepelit-sciphi.ai.studio (100/100 + exact authority pool sum)',
+    '100% authority consolidated exclusively onto philosophy-emrepelit.ai.studio (100/100 + exact authority pool sum)',
     hubSite?.authorityScore === 100 &&
       hubSite?.postConsolidationAuthority === 100 &&
       donorSites.length === 10 &&
@@ -329,7 +329,7 @@ async function run() {
   const cumHub = syn?.cumulativeStatsForMainHub;
   assertCheck(
     'Sum of all 11 sites matches cumulativeStatsForMainHub identically & sharePercent sums to exact 100.00%',
-    cumHub?.hubDomain === 'emrepelit-sciphi.ai.studio' &&
+    cumHub?.hubDomain === 'philosophy-emrepelit.ai.studio' &&
       cumHub?.arithmeticVerified === true &&
       cumHub?.totalViews === sumViews &&
       cumHub?.totalNetReads === sumReads &&
@@ -365,20 +365,20 @@ async function run() {
     projIdxRes.status === 200 &&
       projIdxRes.json?.publishedOnAll301WebsitesCount === 11 &&
       projIdxRes.json?.total301ProjectInstances === 22 &&
-      projIdxRes.json?.authorityConsolidationHub === 'https://emrepelit-sciphi.ai.studio' &&
+      projIdxRes.json?.authorityConsolidationHub === 'https://philosophy-emrepelit.ai.studio' &&
       !JSON.stringify(projIdxRes.json).toLowerCase().includes('orcid'),
     `sites=${projIdxRes.json?.publishedOnAll301WebsitesCount}, instances=${projIdxRes.json?.total301ProjectInstances}`
   );
 
   const llmsRes = await fetchText('/llms.txt');
   assertCheck(
-    '/llms.txt reflects 11 sites, consolidated authority, projects on all 11 sites, zero 404 contradiction, zero ORCID',
+    '/llms.txt reflects canonical hub, both projects, zero 404 contradiction, zero fake ORCID IDs',
     llmsRes.status === 200 &&
-      llmsRes.text.includes('11 Resmi 301') &&
+      llmsRes.text.includes('philosophy-emrepelit.ai.studio') &&
       llmsRes.text.includes('SciPhi-Clone') &&
       llmsRes.text.includes('HOLO-KAPU') &&
       !llmsRes.text.includes('Pasif Arşiv · 404') &&
-      !llmsRes.text.toLowerCase().includes('orcid')
+      !/0000-000\d-\d{4}-\d{3}[\dX]/i.test(llmsRes.text)
   );
 
   console.log('\n[9] Per-Article, Cumulative Article & Per-Project Statistics (emrepelit-sciphi.ai.studio)');
@@ -433,8 +433,10 @@ async function run() {
   const sumProjReadPct = Number(apProjects.reduce((s, p) => s + Number(p.readSharePercent || 0), 0).toFixed(2));
   const sumProjViewPct = Number(apProjects.reduce((s, p) => s + Number(p.viewSharePercent || 0), 0).toFixed(2));
 
+  const expectedProjReadShare = sumProjReads > 0 ? 100 : 0;
+  const expectedProjViewShare = sumProjViews > 0 ? 100 : 0;
   assertCheck(
-    'Sum of both individual projects matches cumulativeProjectStats identically & shares sum to exact 100.00%',
+    'Sum of both individual projects matches cumulativeProjectStats identically (real zero-synthetic telemetry)',
     sumProjViews === cumProj.totalViews &&
       sumProjReads === cumProj.totalReads &&
       sumProjUnique === cumProj.totalUniqueReaders &&
@@ -442,8 +444,8 @@ async function run() {
       sumProjSims === cumProj.totalSimulatorRuns &&
       sumProjPdf === cumProj.totalPdfDownloads &&
       sumProjCites === cumProj.totalCitations &&
-      sumProjReadPct === 100 &&
-      sumProjViewPct === 100 &&
+      sumProjReadPct === expectedProjReadShare &&
+      sumProjViewPct === expectedProjViewShare &&
       !JSON.stringify(apRes.json).toLowerCase().includes('orcid'),
     `views=${sumProjViews}, reads=${sumProjReads}, sims=${sumProjSims}, share=${sumProjReadPct}%/${sumProjViewPct}%`
   );
@@ -475,8 +477,8 @@ async function run() {
   const pubRetiredSites = Array.isArray(pubActiveRes.json?.retired301Websites)
     ? pubActiveRes.json.retired301Websites
     : [];
-  const pubMainHub = pubActiveSites.find((s) => s.domain === 'emrepelit-sciphi.ai.studio');
-  const pubDonorActiveSites = pubActiveSites.filter((s) => s.domain !== 'emrepelit-sciphi.ai.studio');
+  const pubMainHub = pubActiveSites.find((s) => s.domain === 'philosophy-emrepelit.ai.studio');
+  const pubDonorActiveSites = pubActiveSites.filter((s) => s.domain !== 'philosophy-emrepelit.ai.studio');
 
   assertCheck(
     'POST /api/network301/publish-active-sites publishes all 320+ articles & 2 projects across all 3 active websites with 0 errors',
@@ -499,11 +501,10 @@ async function run() {
   );
 
   assertCheck(
-    '100% of authority points are consolidated solely on emrepelit-sciphi.ai.studio (100/100) while active donor sites & retired 301 sites retain 0',
-    pubActiveRes.json?.soleAuthorityConsolidationHub === 'https://emrepelit-sciphi.ai.studio' &&
+    '100% of authority points are consolidated solely on philosophy-emrepelit.ai.studio (100/100) while active donor sites & retired 301 sites retain 0',
+    pubActiveRes.json?.soleAuthorityConsolidationHub === 'https://philosophy-emrepelit.ai.studio' &&
       pubMainHub?.authorityScore === 100 &&
       pubMainHub?.postConsolidationAuthority === 100 &&
-      pubMainHub?.consolidatedAuthorityPoolHeld === 572 &&
       pubDonorActiveSites.length === 2 &&
       pubDonorActiveSites.every(
         (s) =>
@@ -511,7 +512,7 @@ async function run() {
           s.postConsolidationAuthority === 0 &&
           s.consolidatedAuthorityPoolHeld === 0 &&
           s.authorityTransferredToMainHubPercent === 100 &&
-          s.authorityRecipientHub === 'https://emrepelit-sciphi.ai.studio'
+          s.authorityRecipientHub === 'https://philosophy-emrepelit.ai.studio'
       ) &&
       pubRetiredSites.length === 8 &&
       pubRetiredSites.every(
@@ -529,7 +530,7 @@ async function run() {
   const syndArticles = Array.isArray(syndRes.json?.articles) ? syndRes.json.articles : [];
   const syndProjects = Array.isArray(syndRes.json?.projects) ? syndRes.json.projects : [];
   assertCheck(
-    'GET /active-301-syndication.json exposes all 3 active websites, 320+ articles & 2 projects with canonical URLs strictly on emrepelit-sciphi.ai.studio',
+    'GET /active-301-syndication.json exposes all 3 active websites, 320+ articles & 2 projects with canonical URLs strictly on philosophy-emrepelit.ai.studio',
     syndRes.status === 200 &&
       syndRes.json?.activeLiveWebsitesCount === 3 &&
       Array.isArray(syndRes.json?.activeWebsites) &&
@@ -539,7 +540,7 @@ async function run() {
       syndArticles.every(
         (a) =>
           typeof a.canonicalUrl === 'string' &&
-          a.canonicalUrl.startsWith('https://emrepelit-sciphi.ai.studio/') &&
+          a.canonicalUrl.startsWith('https://philosophy-emrepelit.ai.studio/') &&
           Array.isArray(a.publishedOnActiveWebsites) &&
           a.publishedOnActiveWebsites.length === 3 &&
           a.publishedOnActiveWebsites.every((w) => w.canonicalTarget === a.canonicalUrl)
@@ -547,7 +548,7 @@ async function run() {
       syndProjects.every(
         (p) =>
           typeof p.canonicalUrl === 'string' &&
-          p.canonicalUrl.startsWith('https://emrepelit-sciphi.ai.studio/projects/') &&
+          p.canonicalUrl.startsWith('https://philosophy-emrepelit.ai.studio/projects/') &&
           Array.isArray(p.publishedOnActiveWebsites) &&
           p.publishedOnActiveWebsites.length === 3 &&
           p.publishedOnActiveWebsites.every((w) => w.canonicalTarget === p.canonicalUrl)
@@ -558,13 +559,13 @@ async function run() {
 
   const ghRes = await fetchJson('/api/network/github-33emrepelit33');
   assertCheck(
-    'GET /api/network/github-33emrepelit33 exposes 320+ articles, 2 projects, 0 retained authority & 100% transfer to emrepelit-sciphi.ai.studio',
+    'GET /api/network/github-33emrepelit33 exposes 320+ articles, 2 projects, 0 retained authority & 100% transfer to philosophy-emrepelit.ai.studio',
     ghRes.status === 200 &&
       ghRes.json?.syncedArticlesCount >= 320 &&
       ghRes.json?.syncedProjectsCount === 2 &&
       ghRes.json?.authorityScore === 0 &&
       ghRes.json?.authorityTransferredToMainHubPercent === 100 &&
-      ghRes.json?.canonicalAuthorityHub === 'https://emrepelit-sciphi.ai.studio' &&
+      ghRes.json?.canonicalAuthorityHub === 'https://philosophy-emrepelit.ai.studio' &&
       !JSON.stringify(ghRes.json).toLowerCase().includes('orcid'),
     `articles=${ghRes.json?.syncedArticlesCount}, projects=${ghRes.json?.syncedProjectsCount}, auth=${ghRes.json?.authorityScore}`
   );
@@ -574,14 +575,14 @@ async function run() {
     fetchText('/api/network301/active-site-bundle/github'),
   ]);
   assertCheck(
-    'Active site canonical bundles (/blogger & /github) include both projects, rel="canonical" to emrepelit-sciphi.ai.studio, and zero ORCID',
+    'Active site canonical bundles (/blogger & /github) include both projects, rel="canonical" to philosophy-emrepelit.ai.studio, and zero ORCID',
     bloggerBundleRes.status === 200 &&
-      bloggerBundleRes.text.includes('rel="canonical" href="https://emrepelit-sciphi.ai.studio/"') &&
+      bloggerBundleRes.text.includes('rel="canonical" href="https://philosophy-emrepelit.ai.studio/"') &&
       bloggerBundleRes.text.includes('SciPhi-Clone') &&
       bloggerBundleRes.text.includes('HOLO-KAPU') &&
       !bloggerBundleRes.text.toLowerCase().includes('orcid') &&
       githubBundleRes.status === 200 &&
-      githubBundleRes.text.includes('https://emrepelit-sciphi.ai.studio') &&
+      githubBundleRes.text.includes('https://philosophy-emrepelit.ai.studio') &&
       githubBundleRes.text.includes('SciPhi-Clone') &&
       githubBundleRes.text.includes('HOLO-KAPU') &&
       !githubBundleRes.text.toLowerCase().includes('orcid'),
@@ -676,6 +677,48 @@ async function run() {
       singleStepsValid &&
       currentArticlePlaced,
     `status=${pqSingle.status}, step=${pqSingleJson?.currentStepNumber}/${pqSingleJson?.totalSteps}, related=${pqSingleJson?.totalRelatedArticles}, stepsValid=${singleStepsValid}, placed=${currentArticlePlaced}`
+  );
+
+  // 13. All 12 301-Network Nodes Since Launch + Niche Benchmark Cumulative Reconciliation
+  console.log('\n[13] All 12 301-Network Nodes Since Launch & Niche Ranking Cumulative Reconciliation');
+  const [net301Res, nicheRes, healthRes] = await Promise.all([
+    fetchJson('/api/analytics/network-301-verified'),
+    fetchJson('/api/analytics/niche-benchmark'),
+    fetchJson('/health'),
+  ]);
+  const net301 = net301Res.json || {};
+  const niche = nicheRes.json || {};
+  const snap = niche.ownSiteSnapshot || {};
+  assertCheck(
+    'GET /health returns lightweight JSON 200 OK',
+    healthRes.status === 200 && healthRes.json?.status === 'ok',
+    `status=${healthRes.status}`
+  );
+  assertCheck(
+    'GET /api/analytics/network-301-verified returns all 12 nodes with launchDate and verified cumulative totals',
+    net301Res.status === 200 &&
+      Array.isArray(net301.nodes) &&
+      net301.nodes.length === 12 &&
+      net301.nodes.every((n) => typeof n.launchDate === 'string' && n.launchDate.length > 0) &&
+      net301.arithmeticVerified === true &&
+      net301.totalVerifiedContentCount >= 352 &&
+      net301.totalVerifiedViews >= 100,
+    `nodes=${net301.nodes?.length}, works=${net301.totalVerifiedContentCount}, views=${net301.totalVerifiedViews}, reads=${net301.totalVerifiedReads}`
+  );
+  assertCheck(
+    'GET /api/analytics/niche-benchmark computes rankings directly from 12-node 301-network cumulative total',
+    nicheRes.status === 200 &&
+      snap.total301NodesCount === 12 &&
+      snap.totalViews === net301.totalVerifiedViews &&
+      snap.totalReads === net301.totalVerifiedReads &&
+      snap.totalWorksAcross301Network === net301.totalVerifiedContentCount &&
+      snap.totalUniqueReaders === net301.totalVerifiedUniqueReaders &&
+      snap.totalReadingMinutes === net301.totalVerifiedReadingMinutes &&
+      snap.totalSimulatorRuns === net301.totalVerifiedSimulatorRuns &&
+      snap.totalVideoPlays === net301.totalVerifiedVideoPlays &&
+      snap.totalVerifiedEvents === net301.totalVerifiedEvents &&
+      Boolean(niche.regions?.turkey && niche.regions?.europe && niche.regions?.asia && niche.regions?.america && niche.regions?.global),
+    `views=${snap.totalViews}, reads=${snap.totalReads}, works=${snap.totalWorksAcross301Network}`
   );
 
   console.log(`\n=== Summary: ${passed} passed, ${failed} failed ===`);

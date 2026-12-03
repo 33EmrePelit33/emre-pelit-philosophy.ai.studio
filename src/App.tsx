@@ -108,6 +108,9 @@ const ArticleSimulation = lazy(() =>
 const ArticleQuestionModule = lazy(() =>
   import('./components/ArticleQuestionModule').then((m) => ({ default: m.ArticleQuestionModule }))
 );
+const ArticleCommentsSection = lazy(() =>
+  import('./components/ArticleCommentsSection').then((m) => ({ default: m.ArticleCommentsSection }))
+);
 const ArticleQuizModule = lazy(() =>
   import('./components/ArticleQuizModule').then((m) => ({ default: m.ArticleQuizModule }))
 );
@@ -3976,13 +3979,28 @@ export default function App() {
     try {
       if (typeof EventSource !== 'undefined') {
         liveEvents = new EventSource('/api/live/events');
-        liveEvents.addEventListener('blogger-sync', () => {
+        liveEvents.addEventListener('blogger-sync', (ev) => {
           void handleSyncBloggerRef.current?.(false, false);
           void syncCloudAnalyticsState(false);
-        });
-        liveEvents.addEventListener('node-article-published', (ev) => {
           try {
             const parsed = JSON.parse((ev as MessageEvent).data || '{}');
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'blogger-sync', ...parsed },
+              })
+            );
+          } catch {
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'blogger-sync' },
+              })
+            );
+          }
+        });
+        liveEvents.addEventListener('node-article-published', (ev) => {
+          let parsed: any = {};
+          try {
+            parsed = JSON.parse((ev as MessageEvent).data || '{}');
             if (parsed && (parsed.networkNodes || parsed.appInteractionTotals)) {
               applyMonotonicServerAnalyticsSnapshot(parsed, false);
             }
@@ -3994,6 +4012,11 @@ export default function App() {
           } catch {
             // ignore parse error
           }
+          window.dispatchEvent(
+            new CustomEvent('sciphil:analytics-data-updated', {
+              detail: { event: 'node-article-published', ...parsed },
+            })
+          );
           void handleSyncBloggerRef.current?.(false, false);
           void syncCloudAnalyticsState(false);
         });
@@ -4028,8 +4051,14 @@ export default function App() {
           }
         });
         liveEvents.addEventListener('analytics-sync', (ev) => {
+          let parsed: any = {};
           try {
-            const parsed = JSON.parse((ev as MessageEvent).data || '{}');
+            parsed = JSON.parse((ev as MessageEvent).data || '{}');
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'analytics-sync', ...parsed },
+              })
+            );
             if (parsed && (parsed.networkNodes || parsed.appInteractionTotals || parsed.articleStatsBoosts)) {
               applyMonotonicServerAnalyticsSnapshot(parsed, false);
               if (parsed.payload) {
@@ -4043,6 +4072,38 @@ export default function App() {
             // fallback to full pull
           }
           void syncCloudAnalyticsState(false);
+        });
+        liveEvents.addEventListener('network301-node-updated', (ev) => {
+          try {
+            const parsed = JSON.parse((ev as MessageEvent).data || '{}');
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'network301-node-updated', ...parsed },
+              })
+            );
+          } catch {
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'network301-node-updated' },
+              })
+            );
+          }
+        });
+        liveEvents.addEventListener('analytics-30min-check', (ev) => {
+          try {
+            const parsed = JSON.parse((ev as MessageEvent).data || '{}');
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'analytics-30min-check', ...parsed },
+              })
+            );
+          } catch {
+            window.dispatchEvent(
+              new CustomEvent('sciphil:analytics-data-updated', {
+                detail: { event: 'analytics-30min-check' },
+              })
+            );
+          }
         });
         liveEvents.onerror = () => {
           // Gracefully ignore SSE disruption under strict privacy extensions
@@ -6037,8 +6098,8 @@ export default function App() {
         </section>
 
         {/* Institutional Hero Section with Self-Hosted Quantum Orbital & Golden-Phi Ambient Vector */}
-        <section className="sciphi-editorial-enter relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-10 border-b border-stone-300">
-          <div className="lg:col-span-7 flex flex-col gap-6">
+        <section className="sciphi-editorial-enter relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-10 border-b border-stone-300/60">
+          <div className="lg:col-span-7 flex flex-col gap-6 bg-white/90 backdrop-blur-md border border-stone-300/90 p-5 sm:p-6 shadow-md rounded-xs">
             <div className="relative space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="space-y-3 flex-1 min-w-0">
@@ -8478,6 +8539,18 @@ export default function App() {
                       {mersinColophonText}
                     </p>
                   )}
+
+                  {/* Per-Article Moderated Reader Comment Box (emrepelit39@gmail.com Approval · KVKK & GDPR Compliant) */}
+                  <div className="no-print">
+                    <Suspense fallback={null}>
+                      <ArticleCommentsSection
+                        articleId={article.id}
+                        articleTitle={title}
+                        language={language}
+                        compact={!isExpanded}
+                      />
+                    </Suspense>
+                  </div>
 
                   {/* Conceptual Comprehension Priority Queue & Same-Classification-Level Articles Beneath Every Opened Article */}
                   {isExpanded && (

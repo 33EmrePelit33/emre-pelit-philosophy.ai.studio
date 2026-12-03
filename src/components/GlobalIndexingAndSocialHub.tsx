@@ -54,11 +54,17 @@ const ALL_10_WEB_BROWSERS = [
   { id: 'firefox', short: 'Firefox', full: 'Mozilla Firefox (Gecko / DuckDuckGo & OpenSearch)' },
   { id: 'safari', short: 'Safari', full: 'Apple Safari (WebKit / Applebot Spotlight)' },
   { id: 'brave', short: 'Brave', full: 'Brave Browser (Brave Independent Search)' },
-  { id: 'opera', short: 'Opera', full: 'Opera Browser (Blink / W3C WebManifest)' },
+  { id: 'opera', short: 'Opera/GX', full: 'Opera & Opera GX (Blink / W3C WebManifest)' },
   { id: 'yandex', short: 'Yandex', full: 'Yandex Browser (Yandex Webmaster Direct)' },
   { id: 'vivaldi', short: 'Vivaldi', full: 'Vivaldi Browser (Chromium Academic Standards)' },
   { id: 'samsung', short: 'Samsung', full: 'Samsung Internet (Mobile Blink / WebAPK)' },
   { id: 'arc', short: 'Arc/Chromium', full: 'Arc & Chromium Academic Browsers' },
+  { id: 'duckduckgo', short: 'DuckDuckGo', full: 'DuckDuckGo Browser (Privacy Search & IndexNow)' },
+  { id: 'tor', short: 'Tor Browser', full: 'Tor Browser (Gecko ESR Zero-Tracker SSR)' },
+  { id: 'huawei', short: 'Huawei', full: 'Huawei Browser (Petal Search & Mobile Manifest)' },
+  { id: 'uc', short: 'UC Browser', full: 'UC Browser (Asia-Pacific Mobile Discovery)' },
+  { id: 'whale', short: 'Naver Whale', full: 'Naver Whale Browser (Korea/Asia IndexNow)' },
+  { id: 'zen', short: 'Zen/LibreWolf', full: 'Waterfox, LibreWolf & Zen Browser (OpenSearch)' },
 ] as const;
 
 const ALL_12_SEARCH_ENGINES = [
