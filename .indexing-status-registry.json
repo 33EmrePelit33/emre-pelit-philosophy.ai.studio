@@ -135,9 +135,9 @@
     }
   ],
   "projectsIndexing": {
-    "lastIndexedAt": "2026-12-02T22:19:26.662Z",
-    "batchId": "IDX-PROJ-23L-C6EE75F3E55C",
-    "primaryHttpStatus": 403,
+    "lastIndexedAt": "2026-12-03T21:14:59.054Z",
+    "batchId": "IDX-PROJ-23L-73A6E1E41498",
+    "primaryHttpStatus": 200,
     "totalProjectUrlsSubmitted": 42,
     "projectsCount": 2,
     "languagesCount": 23,
@@ -145,39 +145,37 @@
       {
         "engine": "indexnow-org",
         "endpoint": "https://api.indexnow.org/indexnow",
-        "httpStatus": 403,
+        "httpStatus": 200,
         "batchesSent": 1
       },
       {
         "engine": "bing-indexnow",
         "endpoint": "https://www.bing.com/indexnow",
-        "httpStatus": 403,
+        "httpStatus": 200,
         "batchesSent": 1
       },
       {
         "engine": "yandex-indexnow",
         "endpoint": "https://yandex.com/indexnow",
-        "httpStatus": null,
-        "batchesSent": 0,
-        "error": "TIMEOUT"
+        "httpStatus": 403,
+        "batchesSent": 1
       },
       {
         "engine": "seznam-indexnow",
         "endpoint": "https://search.seznam.cz/indexnow",
-        "httpStatus": 200,
+        "httpStatus": 403,
         "batchesSent": 1
       },
       {
         "engine": "naver-indexnow",
         "endpoint": "https://searchadvisor.naver.com/indexnow",
-        "httpStatus": null,
-        "batchesSent": 0,
-        "error": "TIMEOUT"
+        "httpStatus": 403,
+        "batchesSent": 1
       },
       {
         "engine": "yep-indexnow",
         "endpoint": "https://indexnow.yep.com/indexnow",
-        "httpStatus": 200,
+        "httpStatus": 422,
         "batchesSent": 1
       },
       {
@@ -206,9 +204,10 @@
       },
       {
         "engine": "wayback-machine-spn",
-        "endpoint": "https://web.archive.org/save/https://philosophy-emrepelit.ai.studio/",
-        "httpStatus": 429,
-        "batchesSent": 1
+        "endpoint": "https://web.archive.org/save/https://emrepelit-sciphi.ai.studio/",
+        "httpStatus": null,
+        "batchesSent": 0,
+        "error": "TIMEOUT"
       }
     ],
     "perProjectReceipts": [
@@ -218,21 +217,21 @@
         "orderLabel": "PROJE 01",
         "shortName": "SciPhi-Clone",
         "title": "SciPhi-Clone: Kişilik Çekirdekli, Bilişsel Dijital İkiz ve Hibrit CPU–QPU Karar Mimarisine Sahip Modüler İnsan Benzetimi",
-        "canonicalUrlTr": "https://philosophy-emrepelit.ai.studio/projects/sciphi-clone",
-        "canonicalUrlEn": "https://philosophy-emrepelit.ai.studio/en/projects/sciphi-clone",
-        "simulatorUrl": "https://philosophy-emrepelit.ai.studio/projects/sciphi-clone?view=simulator",
-        "videoAndVoiceoverUrl": "https://philosophy-emrepelit.ai.studio/projects/sciphi-clone?view=media",
-        "pdfUrl": "https://philosophy-emrepelit.ai.studio/assets/aistudio/SciPhi-Clone_89f5da60.pdf",
+        "canonicalUrlTr": "https://emrepelit-sciphi.ai.studio/projects/sciphi-clone",
+        "canonicalUrlEn": "https://emrepelit-sciphi.ai.studio/en/projects/sciphi-clone",
+        "simulatorUrl": "https://emrepelit-sciphi.ai.studio/projects/sciphi-clone?view=simulator",
+        "videoAndVoiceoverUrl": "https://emrepelit-sciphi.ai.studio/projects/sciphi-clone?view=media",
+        "pdfUrl": "https://emrepelit-sciphi.ai.studio/assets/aistudio/SciPhi-Clone_89f5da60.pdf",
         "urls23LangsCount": 23,
-        "receiptHash": "276967043E0D7B",
-        "indexedAt": "2026-12-02T22:19:26.662Z",
+        "receiptHash": "30E3A5D7B69A38",
+        "indexedAt": "2026-12-03T21:14:59.054Z",
         "channelsCovered": {
-          "webNetworksCount": 11,
+          "webNetworksCount": 12,
           "searchEnginesCount": 12,
           "webProvidersCount": 22,
           "discoveryPortalsCount": 14,
           "academicIndexesCount": 18,
-          "webBrowsersCount": 10
+          "webBrowsersCount": 16
         }
       },
       {
@@ -241,21 +240,21 @@
         "orderLabel": "PROJE 02",
         "shortName": "HOLO-KAPU v1.0",
         "title": "Sci-Phil Işınlanma Protokolü (HOLO-KAPU v1.0): Holografik Bilgi-Kuramsal Aktarım, Kuantum Dolanıklık ve Dijital İkiz Mimarisi",
-        "canonicalUrlTr": "https://philosophy-emrepelit.ai.studio/projects/holo-kapu",
-        "canonicalUrlEn": "https://philosophy-emrepelit.ai.studio/en/projects/holo-kapu",
-        "simulatorUrl": "https://philosophy-emrepelit.ai.studio/projects/holo-kapu?view=simulator",
-        "videoAndVoiceoverUrl": "https://philosophy-emrepelit.ai.studio/projects/holo-kapu?view=media",
-        "pdfUrl": "https://philosophy-emrepelit.ai.studio/assets/aistudio/Sci-Phil_I__nlanma_Protokol___HOLO-KAPU_v1.0____Kapsaml__Proje_Raporu_dd54ff80.pdf",
+        "canonicalUrlTr": "https://emrepelit-sciphi.ai.studio/projects/holo-kapu",
+        "canonicalUrlEn": "https://emrepelit-sciphi.ai.studio/en/projects/holo-kapu",
+        "simulatorUrl": "https://emrepelit-sciphi.ai.studio/projects/holo-kapu?view=simulator",
+        "videoAndVoiceoverUrl": "https://emrepelit-sciphi.ai.studio/projects/holo-kapu?view=media",
+        "pdfUrl": "https://emrepelit-sciphi.ai.studio/assets/aistudio/Sci-Phil_I__nlanma_Protokol___HOLO-KAPU_v1.0____Kapsaml__Proje_Raporu_dd54ff80.pdf",
         "urls23LangsCount": 23,
-        "receiptHash": "50EF9EB5E8658A",
-        "indexedAt": "2026-12-02T22:19:26.662Z",
+        "receiptHash": "537AAC60A9A2D6",
+        "indexedAt": "2026-12-03T21:14:59.054Z",
         "channelsCovered": {
-          "webNetworksCount": 11,
+          "webNetworksCount": 12,
           "searchEnginesCount": 12,
           "webProvidersCount": 22,
           "discoveryPortalsCount": 14,
           "academicIndexesCount": 18,
-          "webBrowsersCount": 10
+          "webBrowsersCount": 16
         }
       }
     ]

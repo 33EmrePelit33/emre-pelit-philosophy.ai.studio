@@ -5,7 +5,8 @@
  */
 
 const BASE_URL = (process.env.E2E_BASE_URL || 'http://127.0.0.1:3000').replace(/\/+$/, '');
-const LANGUAGES = ['tr', 'en', 'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja', 'pt', 'it', 'ko'];
+const CANONICAL_LANGUAGES = ['tr', 'en'];
+const RETIRED_UNTRANSLATED_LANGUAGES = ['fi', 'ga', 'rm', 'ms', 'ta', 'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja'];
 
 let passed = 0;
 let failed = 0;
@@ -26,6 +27,12 @@ async function fetchText(path) {
   const res = await fetch(`${BASE_URL}${path}`, { redirect: 'follow' });
   const text = await res.text();
   return { status: res.status, headers: res.headers, text };
+}
+
+async function fetchNoRedirect(path) {
+  const res = await fetch(`${BASE_URL}${path}`, { redirect: 'manual' });
+  const text = await res.text().catch(() => '');
+  return { status: res.status, headers: res.headers, location: res.headers.get('location') || '', text };
 }
 
 async function fetchJson(path, options = {}) {
@@ -54,25 +61,33 @@ async function run() {
   assertCheck('Native dark/light color-scheme meta present', root.text.includes('name="color-scheme"'));
   assertCheck('HTML lang attribute present for accessibility', /<html[^>]+lang="/i.test(root.text));
 
-  // 2. All 12 Language Roots
-  console.log('\n2. All 12 Language Routes');
-  const langChecks = await Promise.all(
-    LANGUAGES.map(async (lang) => {
-      const target = lang === 'tr' ? '/' : `/${lang}/`;
-      const res = await fetchText(target);
-      return { lang, status: res.status, hasHtml: res.text.includes('<!doctype html') || res.text.includes('<html') };
+  // 2. Canonical TR & EN Routes + HTTP 301 Consolidation of Retired Untranslated Languages
+  console.log('\n2. Canonical TR & EN Routes & HTTP 301 Consolidation of Untranslated Language Paths');
+  for (const lang of CANONICAL_LANGUAGES) {
+    const target = lang === 'tr' ? '/' : `/${lang}/`;
+    const res = await fetchText(target);
+    const hasHtml = res.text.includes('<!doctype html') || res.text.includes('<html');
+    assertCheck(`Canonical language route ${target} returns HTTP 200 HTML`, res.status === 200 && hasHtml, `status=${res.status}`);
+  }
+  const retiredChecks = await Promise.all(
+    RETIRED_UNTRANSLATED_LANGUAGES.map(async (lang) => {
+      const res = await fetchNoRedirect(`/${lang}/`);
+      return { lang, status: res.status, location: res.location };
     })
   );
-  for (const lc of langChecks) {
-    assertCheck(`Language route /${lc.lang}/ returns HTTP 200 HTML`, lc.status === 200 && lc.hasHtml, `status=${lc.status}`);
-  }
+  assertCheck(
+    'All retired untranslated language roots (/fi/, /ga/, /rm/, /ms/, /ta/, /es/, /de/, etc.) permanently HTTP 301 redirect to canonical TR/EN',
+    retiredChecks.every((c) => c.status === 301 && c.location.length > 0),
+    `checked=${retiredChecks.length}, sample=${retiredChecks[0]?.lang}->${retiredChecks[0]?.status}:${retiredChecks[0]?.location}`
+  );
 
   // 3. Discovery & Sitemap Feeds
   console.log('\n3. Sitemaps, RSS, Atom & Robots');
   for (const endpoint of [
     '/sitemap_index.xml',
-    '/sitemap-12-languages.xml',
-    '/sitemap-turkish-12-languages.xml',
+    '/sitemap.xml',
+    '/sitemap-lang-tr.xml',
+    '/sitemap-lang-en.xml',
     '/rss.xml',
     '/atom.xml',
     '/robots.txt',
@@ -81,6 +96,10 @@ async function run() {
   ]) {
     const r = await fetchText(endpoint);
     assertCheck(`${endpoint} returns HTTP 200 non-empty`, r.status === 200 && r.text.trim().length > 10, `bytes=${r.text.length}`);
+  }
+  for (const legacySm of ['/sitemap-23-languages.xml', '/sitemap-12-languages.xml', '/sitemap-turkish-12-languages.xml']) {
+    const r = await fetchNoRedirect(legacySm);
+    assertCheck(`Legacy sitemap ${legacySm} permanently consolidates via HTTP 301`, r.status === 301 && r.location.includes('sitemap'), `status=${r.status}, loc=${r.location}`);
   }
 
   const gscExact = await fetchText('/google5d3436c931b6024c.html');
@@ -95,14 +114,14 @@ async function run() {
     `exact=${gscExact.status}/${gscExact.text.length}B, fakeGoogle=${gscFakeProbe.status}, fakeHtml=${randomHtmlProbe.status}`
   );
 
-  // 4. Multilingual SSR Article FAQPage JSON-LD & Microdata Verification
-  console.log('\n4. Multilingual Article SSR FAQPage JSON-LD & Schema Microdata');
-  const sm12 = await fetchText('/sitemap-12-languages.xml');
-  const sampleEnMatch = sm12.text.match(/https?:\/\/[^<"]+(\/en\/article\/[^<"]+)/);
+  // 4. Bilingual (TR & EN) SSR Article FAQPage JSON-LD & Microdata Verification
+  console.log('\n4. Canonical TR & EN Article SSR FAQPage JSON-LD & Schema Microdata');
+  const smEn = await fetchText('/sitemap-lang-en.xml');
+  const sampleEnMatch = smEn.text.match(/https?:\/\/[^<"]+(\/en\/article\/[^<"]+)/);
   const sampleEnPath = sampleEnMatch ? sampleEnMatch[1] : '/en/article/the-fundamental-difference-between-a-qpu-and-the-heart-318';
   const sampleSlug = sampleEnPath.replace(/^\/en\/article\//, '');
 
-  for (const lang of ['en', 'tr', 'de', 'ja', 'ar']) {
+  for (const lang of ['en', 'tr']) {
     const artRes = await fetchText(`/${lang}/article/${sampleSlug}`);
     const hasFaqJsonLd = artRes.text.includes('"@type":"FAQPage"');
     const hasFaqMicrodata = artRes.text.includes('itemtype="https://schema.org/FAQPage"');
@@ -113,13 +132,20 @@ async function run() {
       `status=${artRes.status}`
     );
   }
+  const retiredArticleRes = await fetchNoRedirect(`/fi/article/${sampleSlug}`);
+  assertCheck(
+    `Retired untranslated article path /fi/article/${sampleSlug.slice(0, 24)}… returns HTTP 301 to canonical TR/EN`,
+    retiredArticleRes.status === 301 && retiredArticleRes.location.includes('/article/'),
+    `status=${retiredArticleRes.status}, loc=${retiredArticleRes.location}`
+  );
 
   // 5. G1, G2, G3 & G4 API Health Checks
   console.log('\n5. Backend API Health (G1 Translation Cache, G2 SMTP Status, G3 Webmaster API, G4 Auth Guard)');
   const cacheStats = await fetchJson('/api/ai/translation-cache/stats');
   assertCheck(
-    'G1 /api/ai/translation-cache/stats responds with 12 languages',
-    cacheStats.status === 200 && cacheStats.json?.success === true && cacheStats.json?.supportedLanguagesCount === 12
+    'G1 /api/ai/translation-cache/stats responds with 2 canonical languages (TR & EN)',
+    cacheStats.status === 200 && cacheStats.json?.success === true && cacheStats.json?.supportedLanguagesCount === 2,
+    `langs=${cacheStats.json?.supportedLanguagesCount}`
   );
 
   const ownerStatus = await fetchJson('/api/security/owner-status');
@@ -272,28 +298,30 @@ async function run() {
     );
   }
 
-  // 8. 301 Network Project Publication, 100% Authority Consolidation & Exact 11-Site + Cumulative Analytics Math
-  console.log('\n[8] 301 Network Projects, 100% Authority Consolidation & Exact Analytics Math');
+  // 8. 301 Network Project Publication, 100% Authority Consolidation & Exact 12-Site + Cumulative Analytics Math
+  console.log('\n[8] 301 Network Projects (12 Nodes), 100% Authority Consolidation onto philosophy-emrepelit.ai.studio');
   const synRes = await fetchJson('/api/network301/syndication-status');
   const syn = synRes.json;
   assertCheck(
-    'GET /api/network301/syndication-status returns all 11 websites (3 live + 8 HTTP 301)',
+    'GET /api/network301/syndication-status returns all 12 websites (3 live including philosophy-emrepelit.ai.studio + 9 HTTP 301 including emrepelit-sciphi.ai.studio)',
     synRes.status === 200 &&
-      syn?.totalSitesCount === 11 &&
+      syn?.totalSitesCount === 12 &&
       syn?.liveSitesCount === 3 &&
-      syn?.redirect301SitesCount === 8 &&
+      syn?.redirect301SitesCount === 9 &&
       Array.isArray(syn?.sites) &&
-      syn.sites.length === 11,
+      syn.sites.length === 12 &&
+      syn.sites.some((s) => s.domain === 'philosophy-emrepelit.ai.studio' && s.isLiveWebsite) &&
+      syn.sites.some((s) => s.domain === 'emrepelit-sciphi.ai.studio' && s.httpStatus === 301),
     `sites=${syn?.sites?.length}, live=${syn?.liveSitesCount}, 301=${syn?.redirect301SitesCount}`
   );
   const liveHttp200Count = (syn?.sites || []).filter((s) => s.isLiveWebsite && s.httpStatus === 200).length;
   const retiredHttp301Count = (syn?.sites || []).filter((s) => !s.isLiveWebsite && s.httpStatus === 301).length;
   assertCheck(
-    'All 3 live websites report HTTP 200 and all 8 retired websites report HTTP 301',
-    liveHttp200Count === 3 && retiredHttp301Count === 8,
+    'All 3 live websites report HTTP 200 and all 9 retired 301 nodes report HTTP 301',
+    liveHttp200Count === 3 && retiredHttp301Count === 9,
     `live200=${liveHttp200Count}, retired301=${retiredHttp301Count}`
   );
-  const all11Have2Projects = (syn?.sites || []).every(
+  const all12Have2Projects = (syn?.sites || []).every(
     (s) =>
       s.projectsPublishedCount === 2 &&
       Array.isArray(s.publishedProjects) &&
@@ -301,21 +329,21 @@ async function run() {
       s.publishedProjects.some((p) => p.slug === 'holo-kapu')
   );
   assertCheck(
-    'Both projects (SciPhi-Clone & HOLO-KAPU v1.0) published across ALL 11 301-network websites (22 instances)',
-    syn?.projectsCount === 2 && syn?.total301ProjectInstances === 22 && all11Have2Projects,
+    'Both projects (SciPhi-Clone & HOLO-KAPU v1.0) published across ALL 12 301-network websites (24 instances)',
+    syn?.projectsCount === 2 && syn?.total301ProjectInstances === 24 && all12Have2Projects,
     `projects=${syn?.projectsCount}, instances=${syn?.total301ProjectInstances}`
   );
   const hubSite = (syn?.sites || []).find((s) => s.domain === 'philosophy-emrepelit.ai.studio');
   const donorSites = (syn?.sites || []).filter((s) => s.domain !== 'philosophy-emrepelit.ai.studio');
   const sumPreAuth = (syn?.sites || []).reduce((acc, s) => acc + (Number(s.preConsolidationAuthority) || 0), 0);
   assertCheck(
-    '100% authority consolidated exclusively onto philosophy-emrepelit.ai.studio (100/100 + exact authority pool sum)',
+    '100% authority consolidated exclusively onto philosophy-emrepelit.ai.studio (100/100 + 11 donor nodes)',
     hubSite?.authorityScore === 100 &&
       hubSite?.postConsolidationAuthority === 100 &&
-      donorSites.length === 10 &&
+      donorSites.length === 11 &&
       donorSites.every((s) => s.authorityScore === 0 && s.authorityTransferredToMainHubPercent === 100) &&
       syn?.authorityConsolidation?.consolidatedAuthorityPoolTotal === sumPreAuth,
-    `hubScore=${hubSite?.authorityScore}, pool=${syn?.authorityConsolidation?.consolidatedAuthorityPoolTotal}, sumPre=${sumPreAuth}`
+    `hubScore=${hubSite?.authorityScore}, donors=${donorSites.length}, pool=${syn?.authorityConsolidation?.consolidatedAuthorityPoolTotal}`
   );
   const sumViews = (syn?.sites || []).reduce((acc, s) => acc + (Number(s.totalViewsSinceLaunch) || 0), 0);
   const sumReads = (syn?.sites || []).reduce((acc, s) => acc + (Number(s.netReadsSinceLaunch) || 0), 0);
@@ -327,8 +355,9 @@ async function run() {
     (syn?.sites || []).reduce((acc, s) => acc + (Number(s.sharePercent) || 0), 0).toFixed(2)
   );
   const cumHub = syn?.cumulativeStatsForMainHub;
+  const shareSumOk = sumReads === 0 ? sumShares === 0 : Math.abs(sumShares - 100) < 0.01;
   assertCheck(
-    'Sum of all 11 sites matches cumulativeStatsForMainHub identically & sharePercent sums to exact 100.00%',
+    'Sum of all 12 sites matches cumulativeStatsForMainHub identically on philosophy-emrepelit.ai.studio',
     cumHub?.hubDomain === 'philosophy-emrepelit.ai.studio' &&
       cumHub?.arithmeticVerified === true &&
       cumHub?.totalViews === sumViews &&
@@ -337,7 +366,7 @@ async function run() {
       cumHub?.totalAudioMinutes === sumAudioMins &&
       cumHub?.totalUniqueReaders === sumUnique &&
       cumHub?.totalSimulatorRuns === sumSims &&
-      Math.abs(sumShares - 100) < 0.01,
+      shareSumOk,
     `views=${sumViews}, reads=${sumReads}, readMins=${sumReadMins}, shareSum=${sumShares}%`
   );
 
@@ -347,13 +376,13 @@ async function run() {
     body: JSON.stringify({}),
   });
   assertCheck(
-    'POST /api/seo/maximize-301-authority publishes 2 projects across 11 sites in 23 langs with 0 errors',
+    'POST /api/seo/maximize-301-authority publishes 2 projects across 12 sites in canonical TR & EN with 0 errors',
     maxAuthRes.status === 200 &&
       maxAuthRes.json?.maximized === true &&
-      maxAuthRes.json?.totalSitesMaximized === 11 &&
+      maxAuthRes.json?.totalSitesMaximized === 12 &&
       maxAuthRes.json?.totalProjectsPerSite === 2 &&
-      maxAuthRes.json?.total301ProjectInstances === 22 &&
-      maxAuthRes.json?.languagesCount === 23 &&
+      maxAuthRes.json?.total301ProjectInstances === 24 &&
+      maxAuthRes.json?.languagesCount === 2 &&
       maxAuthRes.json?.authorityConsolidatedExclusivelyOnMainHub === true &&
       maxAuthRes.json?.publicationErrorsRemaining === 0,
     `sites=${maxAuthRes.json?.totalSitesMaximized}, projInstances=${maxAuthRes.json?.total301ProjectInstances}, langs=${maxAuthRes.json?.languagesCount}`
@@ -361,10 +390,10 @@ async function run() {
 
   const projIdxRes = await fetchJson('/projects-index.json');
   assertCheck(
-    '/projects-index.json exposes all 11 301 websites and 100% authority consolidation hub',
+    '/projects-index.json exposes all 12 301 websites and 100% authority consolidation hub philosophy-emrepelit.ai.studio',
     projIdxRes.status === 200 &&
-      projIdxRes.json?.publishedOnAll301WebsitesCount === 11 &&
-      projIdxRes.json?.total301ProjectInstances === 22 &&
+      projIdxRes.json?.publishedOnAll301WebsitesCount === 12 &&
+      projIdxRes.json?.total301ProjectInstances === 24 &&
       projIdxRes.json?.authorityConsolidationHub === 'https://philosophy-emrepelit.ai.studio' &&
       !JSON.stringify(projIdxRes.json).toLowerCase().includes('orcid'),
     `sites=${projIdxRes.json?.publishedOnAll301WebsitesCount}, instances=${projIdxRes.json?.total301ProjectInstances}`
@@ -372,7 +401,7 @@ async function run() {
 
   const llmsRes = await fetchText('/llms.txt');
   assertCheck(
-    '/llms.txt reflects canonical hub, both projects, zero 404 contradiction, zero fake ORCID IDs',
+    '/llms.txt reflects canonical hub philosophy-emrepelit.ai.studio, both projects, zero 404 contradiction, zero fake ORCID IDs',
     llmsRes.status === 200 &&
       llmsRes.text.includes('philosophy-emrepelit.ai.studio') &&
       llmsRes.text.includes('SciPhi-Clone') &&
@@ -381,7 +410,7 @@ async function run() {
       !/0000-000\d-\d{4}-\d{3}[\dX]/i.test(llmsRes.text)
   );
 
-  console.log('\n[9] Per-Article, Cumulative Article & Per-Project Statistics (emrepelit-sciphi.ai.studio)');
+  console.log('\n[9] Per-Article, Cumulative Article & Per-Project Statistics (philosophy-emrepelit.ai.studio)');
   const apRes = await fetchJson('/api/analytics/articles-and-projects');
   const apArticles = Array.isArray(apRes.json?.articles) ? apRes.json.articles : [];
   const apProjects = Array.isArray(apRes.json?.projects) ? apRes.json.projects : [];
@@ -501,7 +530,7 @@ async function run() {
   );
 
   assertCheck(
-    '100% of authority points are consolidated solely on philosophy-emrepelit.ai.studio (100/100) while active donor sites & retired 301 sites retain 0',
+    '100% of authority points are consolidated solely on philosophy-emrepelit.ai.studio (100/100) while 2 active donor sites & 9 retired 301 sites retain 0',
     pubActiveRes.json?.soleAuthorityConsolidationHub === 'https://philosophy-emrepelit.ai.studio' &&
       pubMainHub?.authorityScore === 100 &&
       pubMainHub?.postConsolidationAuthority === 100 &&
@@ -514,7 +543,8 @@ async function run() {
           s.authorityTransferredToMainHubPercent === 100 &&
           s.authorityRecipientHub === 'https://philosophy-emrepelit.ai.studio'
       ) &&
-      pubRetiredSites.length === 8 &&
+      pubRetiredSites.length === 9 &&
+      pubRetiredSites.some((s) => s.domain === 'emrepelit-sciphi.ai.studio') &&
       pubRetiredSites.every(
         (s) =>
           s.httpStatus === 301 &&
@@ -695,19 +725,20 @@ async function run() {
     `status=${healthRes.status}`
   );
   assertCheck(
-    'GET /api/analytics/network-301-verified returns all 12 nodes with launchDate and verified cumulative totals',
+    'GET /api/analytics/network-301-verified returns all 12 nodes with launchDate="24 Nisan 2026" and verified cumulative totals',
     net301Res.status === 200 &&
       Array.isArray(net301.nodes) &&
       net301.nodes.length === 12 &&
-      net301.nodes.every((n) => typeof n.launchDate === 'string' && n.launchDate.length > 0) &&
+      net301.nodes.every((n) => n.launchDate === '24 Nisan 2026') &&
       net301.arithmeticVerified === true &&
       net301.totalVerifiedContentCount >= 352 &&
       net301.totalVerifiedViews >= 100,
     `nodes=${net301.nodes?.length}, works=${net301.totalVerifiedContentCount}, views=${net301.totalVerifiedViews}, reads=${net301.totalVerifiedReads}`
   );
   assertCheck(
-    'GET /api/analytics/niche-benchmark computes rankings directly from 12-node 301-network cumulative total',
+    'GET /api/analytics/niche-benchmark computes rankings directly from 12-node 301-network cumulative total on philosophy-emrepelit.ai.studio',
     nicheRes.status === 200 &&
+      niche.website === 'https://philosophy-emrepelit.ai.studio' &&
       snap.total301NodesCount === 12 &&
       snap.totalViews === net301.totalVerifiedViews &&
       snap.totalReads === net301.totalVerifiedReads &&
@@ -719,6 +750,118 @@ async function run() {
       snap.totalVerifiedEvents === net301.totalVerifiedEvents &&
       Boolean(niche.regions?.turkey && niche.regions?.europe && niche.regions?.asia && niche.regions?.america && niche.regions?.global),
     `views=${snap.totalViews}, reads=${snap.totalReads}, works=${snap.totalWorksAcross301Network}`
+  );
+
+  // 14. 301 Main Hub Headers, Social Publishing Engine & 3P OAuth2 Verification
+  console.log('\n[14] 301 Main Hub Consolidation Headers, Social Publishing & 3P OAuth2');
+  const rootLinkHeader = root.headers.get('link') || '';
+  const rootMainHubHeader = root.headers.get('x-301-network-main-hub') || '';
+  const rootNodeHeader = root.headers.get('x-301-network-node') || '';
+  assertCheck(
+    'Root HTTP headers declare X-301-Network-Main-Hub=https://philosophy-emrepelit.ai.studio, node=philosophy-emrepelit.ai.studio & Link rel="canonical"',
+    rootMainHubHeader === 'https://philosophy-emrepelit.ai.studio' &&
+      rootNodeHeader === 'philosophy-emrepelit.ai.studio' &&
+      rootLinkHeader.includes('<https://philosophy-emrepelit.ai.studio/>; rel="canonical"'),
+    `hub=${rootMainHubHeader}, node=${rootNodeHeader}`
+  );
+
+  const [socialChRes, xOauthRes] = await Promise.all([
+    fetchJson('/api/social/channels-status'),
+    fetchJson('/api/social/oauth/x/url'),
+  ]);
+  assertCheck(
+    'GET /api/social/channels-status reports all 9 Direct-API-capable channels & OAuth providers',
+    socialChRes.status === 200 &&
+      socialChRes.json?.success === true &&
+      socialChRes.json?.totalDirectApiCapable === 9 &&
+      Boolean(socialChRes.json?.channels?.x) &&
+      Boolean(socialChRes.json?.channels?.linkedin) &&
+      Boolean(socialChRes.json?.channels?.github),
+    `capable=${socialChRes.json?.totalDirectApiCapable}, connected=${socialChRes.json?.directApiConnectedCount}`
+  );
+
+  assertCheck(
+    'GET /api/social/oauth/x/url returns HTTP 200 with valid /api/social/oauth/x/callback redirectUri',
+    xOauthRes.status === 200 &&
+      typeof xOauthRes.json?.redirectUri === 'string' &&
+      xOauthRes.json.redirectUri.endsWith('/api/social/oauth/x/callback'),
+    `redirectUri=${xOauthRes.json?.redirectUri}`
+  );
+
+  const pubSocialRes = await fetchJson('/api/social/publish-approved', {
+    method: 'POST',
+    body: JSON.stringify({
+      language: 'tr',
+      defaultUsername: '@emrepelit109',
+      platforms: [
+        {
+          id: 'soc-x-twitter',
+          platformName: 'X (Twitter)',
+          username: '@emrepelit109',
+          title: 'Bilim & Felsefe',
+          content: '352 eser ve 2 Ar-Ge projesi https://philosophy-emrepelit.ai.studio adresinde.',
+          hashtags: '#Bilim #Felsefe',
+          maxChars: 280,
+          shareIntentUrl: 'https://twitter.com/intent/tweet?text=Test',
+        },
+      ],
+    }),
+  });
+  assertCheck(
+    'POST /api/social/publish-approved processes rich object payloads with exact username attribution',
+    pubSocialRes.status === 200 &&
+      pubSocialRes.json?.success === true &&
+      pubSocialRes.json?.approvedCount === 1 &&
+      Array.isArray(pubSocialRes.json?.results) &&
+      pubSocialRes.json.results[0]?.username === '@emrepelit109' &&
+      pubSocialRes.json?.canonicalMainHub === 'https://philosophy-emrepelit.ai.studio',
+    `approved=${pubSocialRes.json?.approvedCount}, user=${pubSocialRes.json?.results?.[0]?.username}`
+  );
+
+  // 15. Strategic Improvement Roadmap Credibility, Two-Track, Citation Guard & 24 Nisan 2026 301 Audit Across All 12 Nodes
+  console.log('\n[15] Strategic Improvement Roadmap Verification Across All 12 Nodes (Identifiers, Citations, Two-Track, Zero-Hype, 24 Nisan 2026)');
+  const demoRes = await fetchJson('/api/analytics/audience-demographics');
+  const combinedCredibilityText = `${root.text}\n${JSON.stringify(acIndex.json || {})}\n${JSON.stringify(demoRes.json || {})}`;
+  assertCheck(
+    'Zero occurrences of invalid ISSN 2980-7337, invalid ORCID 0009-0000-8391-4210, fake institute title, or Silikon Vadisi hype',
+    !combinedCredibilityText.includes('2980-7337') &&
+      !combinedCredibilityText.includes('0009-0000-8391-4210') &&
+      !combinedCredibilityText.includes('Bilim ve Felsefe Merkezi Enstitüsü') &&
+      !combinedCredibilityText.includes('Silikon Vadisi'),
+    `demoStatus=${demoRes.status}`
+  );
+
+  const acArticles = Array.isArray(acIndex.json?.articles) ? acIndex.json.articles : [];
+  const theologyEssay = acArticles.find((a) =>
+    /tövbe|garaudy|dua|ibadet|iman/i.test(String(a.title || ''))
+  );
+  const theologyCites = Array.isArray(theologyEssay?.priorResearchFoundation)
+    ? theologyEssay.priorResearchFoundation.map((x) => String(x)).join(' ')
+    : '';
+  assertCheck(
+    'Strict in-text citation guard prevents mechanical Planck/Gödel/Friston injection on unrelated theology/essay entries',
+    acArticles.length > 0 &&
+      acArticles.every((a) => Boolean(a.publicationTrack)) &&
+      (!theologyEssay || !/(Max Planck|Kurt Gödel|Karl Friston|John Stewart Bell)/i.test(theologyCites)),
+    `works=${acArticles.length}, sampleTheology=${theologyEssay?.title?.slice(0, 36) || 'none'}, cites=${theologyEssay?.priorResearchFoundation?.length ?? 0}`
+  );
+
+  assertCheck(
+    'All 12 301-network nodes report 6/6 Strategic Roadmap compliance and launchDate="24 Nisan 2026"',
+    syn?.roadmapComplianceAppliedAll12Nodes === true &&
+      Array.isArray(syn?.sites) &&
+      syn.sites.length === 12 &&
+      syn.sites.every(
+        (s) =>
+          s.launchDate === '24 Nisan 2026' &&
+          s.roadmapCompliance?.canonicalMainHub === 'https://philosophy-emrepelit.ai.studio' &&
+          s.roadmapCompliance?.roadmapRulesAppliedCount === 6
+      ) &&
+      net301.earliestNodeLaunchDate === '24 Nisan 2026' &&
+      Array.isArray(net301.nodes) &&
+      net301.nodes.length === 12 &&
+      net301.arithmeticVerified === true,
+    `since=${net301.earliestNodeLaunchDate}, nodes=${net301.nodes?.length}, roadmapAll12=${syn?.roadmapComplianceAppliedAll12Nodes}`
   );
 
   console.log(`\n=== Summary: ${passed} passed, ${failed} failed ===`);

@@ -1,5 +1,6 @@
 # HTTP 301 Permanent Redirects — 100% Authority Consolidation onto https://philosophy-emrepelit.ai.studio
-# Covers ALL Articles (320+) & ALL Research Projects (PROJE 01: SciPhi-Clone & PROJE 02: HOLO-KAPU v1.0)
+# Covers ALL Unified Canonical Works (TR/EN) & Open-Source R&D Projects (SciPhi-Clone & HOLO-KAPU v1.0)
+https://emrepelit-sciphi.ai.studio/* https://philosophy-emrepelit.ai.studio/:splat 301!
 https://science-philosophy.grok.me/* https://philosophy-emrepelit.ai.studio/:splat 301!
 https://sci-phi.ai.studio/* https://philosophy-emrepelit.ai.studio/:splat 301!
 https://sci-phil.ai.studio/* https://philosophy-emrepelit.ai.studio/:splat 301!
@@ -8,14 +9,41 @@ https://science-philosophy-emre-pelit.ai.studio/* https://philosophy-emrepelit.a
 https://emre-pelit-sci-phil.ai.studio/* https://philosophy-emrepelit.ai.studio/:splat 301!
 https://emrepelit.github.io/science-philosophy/* https://philosophy-emrepelit.ai.studio/:splat 301!
 https://emrepelit-sci-phi.ai.studio/* https://philosophy-emrepelit.ai.studio/:splat 301!
+https://emrepelit-sciphil.ai.studio/* https://philosophy-emrepelit.ai.studio/:splat 301!
 
-# SPA Fallback Rules (prevents PERMISSION_DENIED / 404 on /archive, /projects and 23-language subpaths)
+# Close Untranslated Language Prefixes Across All Nodes (92x URL Duplication Eliminated — Strictly TR & EN)
+/fi/* /en/:splat 301!
+/ga/* /en/:splat 301!
+/rm/* /en/:splat 301!
+/ms/* /en/:splat 301!
+/ta/* /en/:splat 301!
+/lb/* /en/:splat 301!
+/es/* /en/:splat 301!
+/de/* /en/:splat 301!
+/fr/* /en/:splat 301!
+/ru/* /en/:splat 301!
+/ar/* /en/:splat 301!
+/zh/* /en/:splat 301!
+/ja/* /en/:splat 301!
+/pt/* /en/:splat 301!
+/it/* /en/:splat 301!
+/ko/* /en/:splat 301!
+/no/* /en/:splat 301!
+/is/* /en/:splat 301!
+/da/* /en/:splat 301!
+/sv/* /en/:splat 301!
+/nl/* /en/:splat 301!
+
+# SPA Fallback Rules (TR & EN Canonical Routes)
 /archive /index.html 200
-/:lang/archive /index.html 200
+/tr/archive /index.html 200
+/en/archive /index.html 200
 /projects /index.html 200
 /projects/:slug /index.html 200
-/:lang/projects /index.html 200
-/:lang/projects/:slug /index.html 200
-/:lang/projeler /index.html 200
-/:lang/projeler/:slug /index.html 200
+/tr/projects /index.html 200
+/tr/projects/:slug /index.html 200
+/en/projects /index.html 200
+/en/projects/:slug /index.html 200
+/tr/projeler /index.html 200
+/tr/projeler/:slug /index.html 200
 /* /index.html 200

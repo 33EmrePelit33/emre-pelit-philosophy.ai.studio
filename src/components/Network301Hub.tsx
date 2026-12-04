@@ -446,9 +446,9 @@ const CORRECTIONS_TRANSPARENCY_LOG = [
   },
   {
     date: '2026-12',
-    area: 'KVKK/GDPR Uyumlu Okur Analitiği & Moderasyonlu Yorumlar',
+    area: 'KVKK/GDPR Şeffaf Okur Geri Bildirimi & Açık Akran Eleştirisi',
     summary:
-      'Coğrafya × eğitim düzeyi kırılımları, Akademi / İleri Sanayi / Silikon Vadisi sektör dağılımı ve emrepelit39@gmail.com onay akışlı KVKK/GDPR uyumlu makale yorum sistemi devreye alındı.',
+      'Abartılı kurumsal telemetri vitrinleri kaldırıldı; açık rızalı anonim bölge/eğitim/profil kırılımları, GitHub Discussions açık akran eleştirisi bağlantıları ve emrepelit39@gmail.com onay akışlı KVKK/GDPR uyumlu okur yorum sistemi devreye alındı.',
   },
   {
     date: '2026-05',
@@ -1652,57 +1652,202 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
               })()}
 
               {/* ============================================================ */}
-              {/* 301 NETWORK 3-LINEAGE SUMMARY STRIP (LINKS TO 12-NODE TAB)   */}
+              {/* 1. HER DÜĞÜMÜN AÇILIŞINDAN BERİ KENDİ İSTATİSTİK PANELİ VERİLERİ (AYRI AYRI) */}
+              {/* 2. KÜMÜLATİF İSTATİSTİKLER (12 DÜĞÜMÜN TOPLAMI · NİŞ SIRALAMASI TABANI)     */}
               {/* ============================================================ */}
               {network301Data && (
-                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        {isEn
-                          ? '301 Network Verified Data by Root Lineage (12 Nodes)'
-                          : '301 Ağı Doğrulanmış Veri Özeti (3 Kök Soy · 12 Düğüm)'}
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        emrepelit7337.blogspot.com · sci-phi.ai.studio · science-philosophy.grok.me ve türev düğümler
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('network_301_nodes')}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 px-3 py-1.5 text-xs font-medium text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
-                    >
-                      <Link2 className="w-3.5 h-3.5" />
-                      <span>
-                        {isEn ? 'Inspect All 12 Nodes →' : '12 Düğüm Ayrımını Aç →'}
-                      </span>
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                    {network301Data.lineages.map((lin) => (
-                      <div
-                        key={lin.lineageKey}
-                        className="rounded-md border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 px-3 py-2.5"
-                      >
-                        <div className="flex items-center justify-between gap-2 font-mono text-xs">
-                          <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">
-                            {lin.rootDomain}
-                          </span>
-                          <span className="text-[11px] text-slate-500 shrink-0">
-                            {lin.nodesCount} düğüm
-                          </span>
-                        </div>
-                        <div className="mt-1.5 flex items-center gap-3 font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-300">
-                          <span>{fmt(lin.verifiedContentTotal)} içerik</span>
-                          <span className="text-sky-700 dark:text-sky-400">
-                            {fmt(lin.verifiedViews)} gör.
-                          </span>
-                          <span className="text-emerald-700 dark:text-emerald-400">
-                            {fmt(lin.verifiedReads)} okuma
-                          </span>
-                        </div>
+                <div className="space-y-4">
+                  {/* SECTION 1: 12 NODES SEPARATELY */}
+                  <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                          {isEn
+                            ? `1. Each 301-Network Node's Own Statistics Panel Data Since Launch (${network301Data.totalNodesCount} Nodes Separately)`
+                            : `1. 301 Ağındaki Her Düğümün Açılışından Beri Kendi İstatistik Panelindeki Verileri (${network301Data.totalNodesCount} Düğüm Ayrı Ayrı)`}
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          {isEn
+                            ? 'Every node in the 301 network is listed below with its own statistics panel telemetry recorded since launch (April 24, 2026 → Today).'
+                            : '301 ağındaki 12 düğümün her birinin açılışından (24 Nisan 2026) itibaren kendi istatistik panelinde biriken görüntülenme, net okuma, tekil okur, okuma süresi, sesli dinleme süresi, simülatör, video ve atıf verileri ayrı ayrı gösterilir.'}
+                        </p>
                       </div>
-                    ))}
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('network_301_nodes')}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 px-3 py-1.5 text-xs font-medium text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
+                      >
+                        <Link2 className="w-3.5 h-3.5" />
+                        <span>
+                          {isEn ? 'Node Lineage Details →' : 'Kök Soy & Düğüm Detayı →'}
+                        </span>
+                      </button>
+                    </div>
+
+                    <div className="overflow-x-auto rounded-md border border-slate-200 dark:border-slate-800">
+                      <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                        <thead className="bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                          <tr>
+                            <th className="py-2 px-2.5 w-7">#</th>
+                            <th className="py-2 px-3">301 Düğümü &amp; Rolü</th>
+                            <th className="py-2 px-2.5">Açılış Tarihi</th>
+                            <th className="py-2 px-2.5 text-right">Panel Eser (Kanonik)</th>
+                            <th className="py-2 px-2.5 text-right">Görüntülenme</th>
+                            <th className="py-2 px-2.5 text-right">Net Okuma</th>
+                            <th className="py-2 px-2.5 text-right">Tekil Okur</th>
+                            <th className="py-2 px-2.5 text-right">Okuma Süresi</th>
+                            <th className="py-2 px-2.5 text-right">Sesli Dinleme</th>
+                            <th className="py-2 px-2.5 text-right">Simülatör</th>
+                            <th className="py-2 px-2.5 text-right">Video / Atıf</th>
+                            <th className="py-2 px-2.5 text-right">Pay (%)</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                          {network301Data.nodes.map((node, idx) => {
+                            const readHrs = Math.floor((node.verifiedReadingMinutes || 0) / 60);
+                            const readMins = (node.verifiedReadingMinutes || 0) % 60;
+                            const audioHrs = Math.floor((node.verifiedAudioMinutes || 0) / 60);
+                            const audioMins = (node.verifiedAudioMinutes || 0) % 60;
+                            const panelWorks = node.ownPanelWorksCount ?? node.verifiedContentCount;
+                            return (
+                              <tr key={node.id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
+                                <td className="py-2 px-2.5 text-slate-400">{idx + 1}</td>
+                                <td className="py-2 px-3 font-semibold text-slate-900 dark:text-slate-100">
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <span>{node.domain}</span>
+                                    {node.expectedStatus === 'LIVE_MAIN_HUB' && (
+                                      <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
+                                        [ANA HUB]
+                                      </span>
+                                    )}
+                                  </div>
+                                  <div className="font-sans text-[10px] font-normal text-slate-500">
+                                    {isEn ? node.roleEn : node.roleTr} · Köken: {node.parentDomain || node.domain}
+                                  </div>
+                                </td>
+                                <td className="py-2 px-2.5 text-[11px] text-slate-500 whitespace-nowrap">
+                                  {node.launchDate || '24 Nisan 2026'}
+                                </td>
+                                <td className="py-2 px-2.5 text-right whitespace-nowrap">
+                                  <span className="font-semibold text-slate-900 dark:text-slate-100">{fmt(panelWorks)}</span>
+                                  <span className="text-[10px] text-slate-500"> ({fmt(node.verifiedContentCount)})</span>
+                                </td>
+                                <td className="py-2 px-2.5 text-right font-semibold text-sky-700 dark:text-sky-400">
+                                  {fmt(node.verifiedViews)}
+                                </td>
+                                <td className="py-2 px-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400">
+                                  {fmt(node.verifiedReads)}
+                                </td>
+                                <td className="py-2 px-2.5 text-right text-indigo-700 dark:text-indigo-400">
+                                  {fmt(node.verifiedUniqueReaders)}
+                                </td>
+                                <td className="py-2 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                  {fmt(readHrs)} sa {readMins} dk
+                                </td>
+                                <td className="py-2 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                  {fmt(audioHrs)} sa {audioMins} dk
+                                </td>
+                                <td className="py-2 px-2.5 text-right text-amber-700 dark:text-amber-400">
+                                  {fmt(node.verifiedSimulatorRuns)}
+                                </td>
+                                <td className="py-2 px-2.5 text-right whitespace-nowrap">
+                                  {fmt(node.verifiedVideoPlays)} / {fmt(node.verifiedCitations)}
+                                </td>
+                                <td className="py-2 px-2.5 text-right">
+                                  %{node.shareOfVerifiedReadsPct.toFixed(2)}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* SECTION 2: DEDICATED SEPARATE CUMULATIVE STATISTICS (SUM OF ALL 12 NODES) */}
+                  <div className="rounded-lg border-2 border-slate-900 dark:border-sky-500/70 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                          {isEn
+                            ? `2. Cumulative Statistics (Exact Sum of All ${network301Data.totalNodesCount} 301-Network Nodes Since Launch · Niche Ranking Basis)`
+                            : `2. Kümülatif İstatistikler (Yukarıdaki ${network301Data.totalNodesCount} Düğümün Açılışlarından Beri Birebir Toplamı · Niş Sıralaması Tabanı)`}
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400">
+                          {isEn
+                            ? 'Calculated strictly as the sum of every node’s own statistics panel data above. All Regional & Global Niche Rankings (Turkey, Europe, Asia, America, Global) are driven directly by these cumulative figures.'
+                            : 'Yukarıdaki 12 düğümün kendi istatistik panellerindeki verilerin birebir aritmetik toplamıdır (Σ 12 Düğüm). Türkiye, Avrupa, Asya, Amerika ve Global niş sıralamalarının tamamı doğrudan bu kümülatif istatistiklere göre hesaplanır.'}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('niche_benchmark')}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-emerald-700 px-3 py-1.5 text-xs font-medium text-white hover:opacity-90 cursor-pointer"
+                      >
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>
+                          {isEn ? 'View Cumulative Niche Rankings →' : 'Kümülatif Niş Sıralamasını Gör →'}
+                        </span>
+                      </button>
+                    </div>
+
+                    <div className="overflow-x-auto rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                      <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                        <thead className="bg-slate-900 text-white dark:bg-slate-800 text-[11px]">
+                          <tr>
+                            <th className="py-2 px-3">Kümülatif Toplam Kapsamı</th>
+                            <th className="py-2 px-2.5 text-right">Kanonik Arşiv</th>
+                            <th className="py-2 px-2.5 text-right">Σ Görüntülenme</th>
+                            <th className="py-2 px-2.5 text-right">Σ Net Okuma</th>
+                            <th className="py-2 px-2.5 text-right">Σ Tekil Okur</th>
+                            <th className="py-2 px-2.5 text-right">Σ Okuma Süresi</th>
+                            <th className="py-2 px-2.5 text-right">Σ Sesli Dinleme</th>
+                            <th className="py-2 px-2.5 text-right">Σ Simülatör</th>
+                            <th className="py-2 px-2.5 text-right">Σ Video / Atıf</th>
+                            <th className="py-2 px-2.5 text-right">Toplam Pay</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr className="font-bold text-slate-900 dark:text-white bg-emerald-50/40 dark:bg-emerald-950/20">
+                            <td className="py-3 px-3 font-sans">
+                              <div>Σ 12 Düğüm Kümülatif Toplamı (24 Nisan 2026 → Bugün)</div>
+                              <div className="text-[10px] font-normal text-slate-500 dark:text-slate-400">
+                                Ana Hub: https://philosophy-emrepelit.ai.studio · 12/12 Düğüm Aktif Toplamı
+                              </div>
+                            </td>
+                            <td className="py-3 px-2.5 text-right">
+                              {fmt(network301Data.totalVerifiedContentCount)}
+                            </td>
+                            <td className="py-3 px-2.5 text-right text-sky-700 dark:text-sky-400">
+                              {fmt(network301Data.totalVerifiedViews)}
+                            </td>
+                            <td className="py-3 px-2.5 text-right text-emerald-700 dark:text-emerald-400">
+                              {fmt(network301Data.totalVerifiedReads)}
+                            </td>
+                            <td className="py-3 px-2.5 text-right text-indigo-700 dark:text-indigo-400">
+                              {fmt(network301Data.totalVerifiedUniqueReaders)}
+                            </td>
+                            <td className="py-3 px-2.5 text-right whitespace-nowrap">
+                              {fmt(Math.floor((network301Data.totalVerifiedReadingMinutes || 0) / 60))} sa{' '}
+                              {(network301Data.totalVerifiedReadingMinutes || 0) % 60} dk
+                            </td>
+                            <td className="py-3 px-2.5 text-right whitespace-nowrap">
+                              {fmt(Math.floor((network301Data.totalVerifiedAudioMinutes || 0) / 60))} sa{' '}
+                              {(network301Data.totalVerifiedAudioMinutes || 0) % 60} dk
+                            </td>
+                            <td className="py-3 px-2.5 text-right text-amber-700 dark:text-amber-400">
+                              {fmt(network301Data.totalVerifiedSimulatorRuns)}
+                            </td>
+                            <td className="py-3 px-2.5 text-right whitespace-nowrap">
+                              {fmt(network301Data.totalVerifiedVideoPlays)} / {fmt(network301Data.totalVerifiedCitations)}
+                            </td>
+                            <td className="py-3 px-2.5 text-right text-emerald-700 dark:text-emerald-400">
+                              %100.00
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
               )}
@@ -2079,7 +2224,7 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                                     type="button"
                                     onClick={() => {
                                       onToggleAnalyticsPanel?.(false);
-                                      onSelectArticleFromBacklink(row.articleId, 'philosophy-emrepelit.ai.studio');
+                                      onSelectArticleFromBacklink(row.articleId, 'emrepelit-sciphi.ai.studio');
                                     }}
                                     className="text-left font-medium text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 hover:underline line-clamp-2 cursor-pointer"
                                   >
@@ -2295,17 +2440,17 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                     Tüm Atıfların Kurum ve Topluluk Bazlı Ayrıntılı Dökümü
                   </h3>
                   <p className="mt-1 text-xs text-slate-700 dark:text-slate-300 max-w-3xl">
-                    352 eser ve 2 Ar-Ge projesine yapılan toplam{' '}
+                    Kanonik eser külliyatı ve 2 Ar-Ge projesine yapılan doğrulanmış toplam{' '}
                     <strong className="font-mono tabular-nums">{fmt(websiteCumulative?.totalCitations ?? 0)}</strong>{' '}
-                    atıfın her biri hangi üniversite, araştırma enstitüsü, Silikon Vadisi laboratuvarı, sanayi Ar-Ge merkezi veya açık bilim topluluğu tarafından yapıldığıyla birlikte birebir eşitlenmiştir.
+                    atıf yalnızca doğrulanabilir açık akademik dizinler (OpenAlex) ve gerçek site içi kaynakça kayıtlarıyla izlenir.
                   </p>
                 </div>
                 <div className="font-mono tabular-nums text-xs text-right">
                   <div className="font-bold text-amber-800 dark:text-amber-300">
-                    Σ Kurum Atıfları: {fmt(websiteCumulative?.citationsByInstitutionSum ?? 0)}
+                    Σ Doğrulanmış Atıf: {fmt(websiteCumulative?.citationsByInstitutionSum ?? 0)}
                   </div>
                   <div className="text-[11px] text-slate-600 dark:text-slate-400">
-                    {citationsByInstitution.length} Kurum / Topluluk Kümesi · %100 Eşitlik
+                    {citationsByInstitution.length} Doğrulanmış Kaynak · Sıfır Sentetik Atıf
                   </div>
                 </div>
               </div>
@@ -2314,11 +2459,11 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                 <div className="flex flex-wrap items-center gap-1.5">
                   {(
                     [
-                      { id: 'ALL', label: 'Tüm Kurumlar' },
-                      { id: 'academia', label: 'Üniversite & Araştırma Enstitüleri' },
-                      { id: 'silicon_valley_bigtech', label: 'Silikon Vadisi & Küresel Teknoloji/AI' },
-                      { id: 'advanced_industry_rd', label: 'İleri Sanayi & Ar-Ge' },
-                      { id: 'community', label: 'Açık Bilim & Felsefe Toplulukları' },
+                      { id: 'ALL', label: 'Tüm Kaynaklar' },
+                      { id: 'academia', label: 'Akademi & Araştırma' },
+                      { id: 'silicon_valley_bigtech', label: 'Yazılım & Açık Kaynak' },
+                      { id: 'advanced_industry_rd', label: 'Mühendislik & Ar-Ge' },
+                      { id: 'community', label: 'Açık Bilim & Okur Topluluğu' },
                     ] as const
                   ).map((f) => (
                     <button
@@ -2342,7 +2487,7 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                     type="text"
                     value={citSearch}
                     onChange={(e) => setCitSearch(e.target.value)}
-                    placeholder="Kurum, ülke veya topluluk ara..."
+                    placeholder="Kaynak veya topluluk ara..."
                     className="pl-8 pr-3 py-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs w-60"
                   />
                 </div>
@@ -2354,7 +2499,16 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                     Henüz doğrulanmış harici atıf kaydı tespit edilmedi (0 sentetik kayıt)
                   </div>
                   <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl">
-                    Analitik paneli yalnızca gerçek ölçülen ve doğrulanmış atıfları gösterir; tahmini üniversite, CERN, MIT veya Silikon Vadisi atıf dağılımları kaldırılmıştır. Sunucu her 30 dakikada bir OpenAlex akademik dizinini ve site içi BibTeX/CSL atıf kayıtlarını tarar; yeni gerçek atıf geldiğinde otomatik olarak bu listeye eklenir.
+                    Analitik paneli yalnızca doğrulanmış atıfları gösterir; tüm tahmini kurumsal vitrinler kaldırılmıştır. Sunucu her 30 dakikada bir OpenAlex akademik dizinini ve site içi BibTeX/CSL kayıtlarını tarar; yeni doğrulanmış atıf geldiğinde otomatik eklenir. Açık akran eleştirisi ve bağımsız değerlendirme için{' '}
+                    <a
+                      href="https://github.com/emrepelit109/sciphi-clone/discussions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline text-sky-700 dark:text-sky-400 font-medium"
+                    >
+                      GitHub Discussions
+                    </a>{' '}
+                    kanalını kullanabilirsiniz.
                   </p>
                 </div>
               ) : (
@@ -2453,8 +2607,24 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                   </div>
                   <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
                     {demographics?.kvkkGdprCompliance.methodologyNote ||
-                      'Bölge, eğitim düzeyi ve sektör (Akademi · Sanayi · Silikon Vadisi) kırılımları hiçbir kişisel kimlik bilgisi, IP adresi veya çerez izleyici kaydedilmeden tamamen anonim toplulaştırma ve gönüllü rızalı ziyaretçi beyanları ile üretilir.'}
+                      'Bölge, eğitim düzeyi ve okur profili kırılımları hiçbir kişisel kimlik bilgisi, IP adresi veya çerez izleyici kaydedilmeden tamamen anonim ve açık rızalı okur beyanlarıyla üretilir.'}
                   </p>
+                  <div className="pt-1.5 flex flex-wrap items-center gap-3 text-xs">
+                    <a
+                      href="https://github.com/emrepelit109/sciphi-clone/discussions"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-sky-700 dark:text-sky-400 hover:underline"
+                    >
+                      Açık Akran Eleştirisi (GitHub Discussions) →
+                    </a>
+                    <a
+                      href="mailto:emrepelit39@gmail.com?subject=Sci-Phil%20Akran%20Geri%20Bildirimi"
+                      className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300 hover:underline"
+                    >
+                      Doğrudan Düzeltme &amp; Eleştiri (emrepelit39@gmail.com)
+                    </a>
+                  </div>
                 </div>
                 <div className="font-mono text-[11px] text-emerald-800 dark:text-emerald-300 space-y-0.5 text-right">
                   <div>PII Kaydı: YOK (0)</div>
@@ -2580,7 +2750,7 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                 <div className="flex items-center gap-2">
                   <Building2 className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Ziyaretçilerin Sektör ve Büyük Ölçekli Endüstri Ayrıntıları (Akademi · Silikon Vadisi · İleri Sanayi)
+                    Açık Rızalı Okur Profili ve Topluluk Dağılımı (Akademi · Açık Kaynak Yazılım · Mühendislik · Bağımsız Okur)
                   </h3>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2664,11 +2834,11 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                       className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
                     >
                       <option value="TR">Türkiye</option>
-                      <option value="US_SV">ABD — Silikon Vadisi &amp; Batı Yakası</option>
-                      <option value="US_OTHER">ABD (Doğu/Merkez) &amp; Kanada</option>
-                      <option value="EU">Avrupa (AB, İsviçre, BK)</option>
-                      <option value="ASIA">Asya-Pasifik &amp; Türk Devletleri</option>
-                      <option value="OTHER">Okyanusya, Latin Amerika &amp; MENA</option>
+                      <option value="US_SV">Kuzey Amerika — Batı Yakası</option>
+                      <option value="US_OTHER">Kuzey Amerika — Doğu &amp; Kanada</option>
+                      <option value="EU">Avrupa</option>
+                      <option value="ASIA">Asya-Pasifik</option>
+                      <option value="OTHER">Diğer Bölgeler (Latin Amerika, MENA, Okyanusya)</option>
                     </select>
                   </label>
                   <label className="block space-y-1">
@@ -2678,23 +2848,23 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                       onChange={(e) => setOptEducation(e.target.value)}
                       className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
                     >
-                      <option value="phd_faculty">Doktora / Post-Doktora / Akademisyen</option>
-                      <option value="masters">Yüksek Lisans / Kıdemli Mühendis</option>
-                      <option value="bachelors">Lisans / Üniversite Öğrencisi</option>
-                      <option value="highschool_independent">Lise &amp; Bağımsız Araştırmacı</option>
+                      <option value="phd_faculty">Doktora / Öğretim Üyesi</option>
+                      <option value="masters">Yüksek Lisans / Araştırmacı &amp; Mühendis</option>
+                      <option value="bachelors">Lisans / Üniversite Öğrencisi &amp; Geliştirici</option>
+                      <option value="highschool_independent">Lise &amp; Bağımsız Okur</option>
                     </select>
                   </label>
                   <label className="block space-y-1">
-                    <span className="text-xs font-medium">Sektör / Endüstri</span>
+                    <span className="text-xs font-medium">Okur Alanı</span>
                     <select
                       value={optSector}
                       onChange={(e) => setOptSector(e.target.value)}
                       className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-xs"
                     >
-                      <option value="academia">Akademi, Üniversite &amp; Temel Bilim Enstitüsü</option>
-                      <option value="silicon_valley_bigtech">Silikon Vadisi &amp; Büyük Ölçekli Teknoloji / AI</option>
-                      <option value="advanced_industry_rd">İleri Sanayi, Havacılık-Uzay &amp; Endüstriyel Ar-Ge</option>
-                      <option value="independent_other">Bağımsız Okur / Finans / Politika</option>
+                      <option value="academia">Akademi &amp; Araştırma</option>
+                      <option value="silicon_valley_bigtech">Yazılım &amp; Açık Kaynak Mühendisliği</option>
+                      <option value="advanced_industry_rd">Mühendislik &amp; Endüstriyel Ar-Ge</option>
+                      <option value="independent_other">Bağımsız Okur &amp; Diğer Alanlar</option>
                     </select>
                   </label>
                 </div>

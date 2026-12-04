@@ -48,6 +48,10 @@ import {
 import { FLAGSHIP_ARTICLES, FLAGSHIP_CORPUS_STATS } from './data/flagshipCorpus';
 import { syncVerifiableAnalyticsScripts } from './lib/verifiableAnalytics';
 import { getCanonicalOrigin } from './utils/canonicalConfig';
+import {
+  classifyArticlePublicationTrack,
+  PUBLICATION_TRACKS,
+} from './utils/publicationTracks';
 import { SciPhiCloneOpenSourcePanel } from './components/SciPhiCloneOpenSourcePanel';
 import {
   ACTIVE_LIVE_WEBSITES,
@@ -1655,7 +1659,7 @@ export default function App() {
     }
     return false;
   });
-  const [groupMultilingualWorks, setGroupMultilingualWorks] = useState<boolean>(false);
+  const [groupMultilingualWorks, setGroupMultilingualWorks] = useState<boolean>(true);
   const [printingArticleId, setPrintingArticleId] = useState<string | null>(null);
   const [bookmarkTransferNotice, setBookmarkTransferNotice] = useState<string>('');
   const [isBroadcasting12Langs, setIsBroadcasting12Langs] = useState<boolean>(false);
@@ -3420,7 +3424,7 @@ export default function App() {
       if (parts.length === 0) return;
 
       handleRecordAnalyticsMeasurement(
-        'emrepelit-sciphi.ai.studio',
+        'philosophy-emrepelit.ai.studio',
         {
           targetArticleId: artId,
           viewsDelta: payload.playsDelta > 0 ? 1 : 0,
@@ -3664,7 +3668,7 @@ export default function App() {
     const isLangChange = prevTrackedLangRef.current !== language;
     prevTrackedLangRef.current = language;
     handleRecordAnalyticsMeasurement(
-      'emrepelit-sciphi.ai.studio',
+      'philosophy-emrepelit.ai.studio',
       {
         viewsDelta: 1,
         readsDelta: 0,
@@ -3694,7 +3698,7 @@ export default function App() {
       return;
     }
     handleRecordAnalyticsMeasurement(
-      'emrepelit-sciphi.ai.studio',
+      'philosophy-emrepelit.ai.studio',
       { viewsDelta: 0, readsDelta: 0 },
       'SEARCH_FILTER',
       `Uygulama Etkileşimi: Kategori / Kaynak Filtresi ("${selectedCategory}" · Kaynak: ${sourceFilter})`,
@@ -3707,7 +3711,7 @@ export default function App() {
       setActiveModalAnalysisArticle(article);
       const readMins = Math.max(1, article.readTimeMinutes || 5);
       handleRecordAnalyticsMeasurement(
-        'emrepelit-sciphi.ai.studio',
+        'philosophy-emrepelit.ai.studio',
         {
           viewsDelta: 1,
           readsDelta: 1,
@@ -4537,7 +4541,7 @@ export default function App() {
       const targetArt = articles.find((a) => a.id === id);
       const readMins = Math.max(1, targetArt?.readTimeMinutes || 5);
       handleRecordAnalyticsMeasurement(
-        'emrepelit-sciphi.ai.studio',
+        'philosophy-emrepelit.ai.studio',
         {
           viewsDelta: 1,
           readsDelta: 1,
@@ -4620,7 +4624,7 @@ export default function App() {
     const targetLang = targetLangOverride || language;
     setTranslatingId(article.id);
     handleRecordAnalyticsMeasurement(
-      'emrepelit-sciphi.ai.studio',
+      'philosophy-emrepelit.ai.studio',
       {
         readsDelta: 1,
         viewsDelta: 1,
@@ -4681,7 +4685,7 @@ export default function App() {
 
   const handleDownloadBibtex = (article: Article) => {
     handleRecordAnalyticsMeasurement(
-      'emrepelit-sciphi.ai.studio',
+      'philosophy-emrepelit.ai.studio',
       {
         readsDelta: 1,
         viewsDelta: 1,
@@ -5142,9 +5146,17 @@ export default function App() {
         }
       }
 
+      const artPublicationTrack = classifyArticlePublicationTrack({
+        title: getLocalizedText(art.title, 'tr'),
+        category: art.category,
+        abstract: getLocalizedText(art.abstract, 'tr'),
+        editorialTrack: art.editorialTrack,
+      });
       const matchesTrack =
         selectedEditorialTrack === 'ALL' ||
-        (art.editorialTrack || 'philosophy-kalam') === selectedEditorialTrack;
+        (selectedEditorialTrack === 'technical-simulation'
+          ? artPublicationTrack === 'open_rd_lab'
+          : artPublicationTrack === 'theology_metaphysics');
       if (!matchesTrack) continue;
       const matchesCat = selectedCategory === 'ALL' || art.category === selectedCategory;
       if (!matchesCat) continue;
@@ -6314,7 +6326,7 @@ export default function App() {
                   compact
                   onAudioMeasured={(artId, minsDelta) =>
                     handleRecordAnalyticsMeasurement(
-                      'emrepelit-sciphi.ai.studio',
+                      'philosophy-emrepelit.ai.studio',
                       {
                         readsDelta: 1,
                         viewsDelta: 1,
@@ -6480,7 +6492,7 @@ export default function App() {
                 const isAudio = lower.includes('ses') || lower.includes('dinle') || lower.includes('narrat');
                 const isSim = lower.includes('simülatör') || lower.includes('örnekleme') || lower.includes('faz 1');
                 handleRecordAnalyticsMeasurement(
-                  'emrepelit-sciphi.ai.studio',
+                  'philosophy-emrepelit.ai.studio',
                   {
                     targetArticleId: `project:${resolvedProjectId}`,
                     viewsDelta: 1,
@@ -6515,7 +6527,7 @@ export default function App() {
               onJumpToArticle={(artId) => handleJumpToArticle(artId)}
               onQuestionAskedMeasured={(artId) =>
                 handleRecordAnalyticsMeasurement(
-                  'emrepelit-sciphi.ai.studio',
+                  'philosophy-emrepelit.ai.studio',
                   {
                     readsDelta: 1,
                     viewsDelta: 1,
@@ -6548,7 +6560,7 @@ export default function App() {
             }}
             onArenaPlayedMeasured={(summary, _score) =>
               handleRecordAnalyticsMeasurement(
-                'emrepelit-sciphi.ai.studio',
+                'philosophy-emrepelit.ai.studio',
                 {
                   viewsDelta: 1,
                 },
@@ -7189,8 +7201,8 @@ export default function App() {
                 {t.nav.articles} ({currentLangMeta.nativeName})
               </h2>
 
-              {/* Step 3: Clear Editorial Genre Separation (Bilim Felsefesi & Kelam Denemeleri vs Teknik Tasarım & Simülasyon Notları) */}
-              <div className="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Editöryal Tür Ayrımı">
+              {/* Step 4: Explicit Two-Track Architectural Separation (Theology/Metaphysics Essays vs Open-Source R&D Lab) */}
+              <div className="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="İki Şeritli Yayın Mimarisi">
                 <button
                   type="button"
                   onClick={() => {
@@ -7204,8 +7216,8 @@ export default function App() {
                   }`}
                 >
                   {language === 'en'
-                    ? `All Flagship Works (${articles.length})`
-                    : `Tüm Amiral Gemisi Eserler (${articles.length})`}
+                    ? `All Canonical Works (${workClustersData.clusters.length || articles.length})`
+                    : `Tüm Kanonik Eserler (${workClustersData.clusters.length || articles.length})`}
                 </button>
                 <button
                   type="button"
@@ -7220,8 +7232,8 @@ export default function App() {
                   }`}
                 >
                   {language === 'en'
-                    ? `Philosophy of Science & Kalam Essays (${FLAGSHIP_CORPUS_STATS.philosophyKalamCount})`
-                    : `Bilim Felsefesi ve Kelam Denemeleri (${FLAGSHIP_CORPUS_STATS.philosophyKalamCount})`}
+                    ? `Track A: ${PUBLICATION_TRACKS.theology_metaphysics.labelEn}`
+                    : `Şerit A: ${PUBLICATION_TRACKS.theology_metaphysics.labelTr}`}
                 </button>
                 <button
                   type="button"
@@ -7236,8 +7248,8 @@ export default function App() {
                   }`}
                 >
                   {language === 'en'
-                    ? `Technical Design & Simulation Notes (${FLAGSHIP_CORPUS_STATS.technicalSimulationCount})`
-                    : `Teknik Tasarım ve Simülasyon Notları (${FLAGSHIP_CORPUS_STATS.technicalSimulationCount})`}
+                    ? `Track B: ${PUBLICATION_TRACKS.open_rd_lab.labelEn}`
+                    : `Şerit B: ${PUBLICATION_TRACKS.open_rd_lab.labelTr}`}
                 </button>
                 <button
                   type="button"
@@ -7255,6 +7267,32 @@ export default function App() {
                       : 'Konu Ayıracı & Kavram Haritası'}
                   </span>
                 </button>
+              </div>
+              <div className="mt-2 rounded-sm border border-stone-200 bg-stone-50/90 px-3 py-2 text-[11px] text-stone-600 leading-relaxed">
+                {selectedEditorialTrack === 'philosophy-kalam' ? (
+                  <span>
+                    <strong className="text-stone-900">
+                      {language === 'en' ? PUBLICATION_TRACKS.theology_metaphysics.labelEn : PUBLICATION_TRACKS.theology_metaphysics.labelTr}:
+                    </strong>{' '}
+                    {language === 'en' ? PUBLICATION_TRACKS.theology_metaphysics.scopeNoteEn : PUBLICATION_TRACKS.theology_metaphysics.scopeNoteTr}
+                  </span>
+                ) : selectedEditorialTrack === 'technical-simulation' ? (
+                  <span>
+                    <strong className="text-emerald-900">
+                      {language === 'en' ? PUBLICATION_TRACKS.open_rd_lab.labelEn : PUBLICATION_TRACKS.open_rd_lab.labelTr}:
+                    </strong>{' '}
+                    {language === 'en' ? PUBLICATION_TRACKS.open_rd_lab.scopeNoteEn : PUBLICATION_TRACKS.open_rd_lab.scopeNoteTr}
+                  </span>
+                ) : (
+                  <span>
+                    <strong className="text-stone-900">
+                      {language === 'en' ? 'Two-Track Editorial Separation (TR & EN):' : 'İki Şeritli Yayın Ayrımı (TR & EN):'}
+                    </strong>{' '}
+                    {language === 'en'
+                      ? 'Personal Philosophy of Religion & Metaphysical Essays (Track A) are architecturally separated from the Open-Source Cognitive Digital Twin & Simulation R&D Lab (Track B: SciPhi-Clone Phase 1 LightRAG+Neo4j/Inspect AI/Butlin 14-indicator + HOLO-KAPU v1.0). Translations are unified under single canonical work IDs.'
+                      : 'Kişisel Din Felsefesi ve Metafizik Denemeleri (Şerit A) ile Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı (Şerit B: SciPhi-Clone Faz 1 LightRAG+Neo4j/Inspect AI/Butlin 14-gösterge + HOLO-KAPU v1.0) mimari olarak ayrılmıştır; aynı eserin TR/EN sürümleri tek kanonik eser kimliği altında birleştirilir.'}
+                  </span>
+                )}
               </div>
             </div>
 
@@ -7838,7 +7876,7 @@ export default function App() {
                               voicePersona={gatewayConfig.defaultVoicePersona}
                               onAudioMeasured={(artId, minsDelta) =>
                                 handleRecordAnalyticsMeasurement(
-                                  'emrepelit-sciphi.ai.studio',
+                                  'philosophy-emrepelit.ai.studio',
                                   {
                                     readsDelta: 1,
                                     viewsDelta: 1,
@@ -8163,7 +8201,7 @@ export default function App() {
                             onJumpToArticle={(artId) => handleJumpToArticle(artId)}
                             onQuestionAskedMeasured={(artId) =>
                               handleRecordAnalyticsMeasurement(
-                                'emrepelit-sciphi.ai.studio',
+                                'philosophy-emrepelit.ai.studio',
                                 {
                                   readsDelta: 1,
                                   viewsDelta: 1,
@@ -8202,7 +8240,7 @@ export default function App() {
                     language={language}
                     onQuizCompleted={(artId, correctCount, totalCount) =>
                       handleRecordAnalyticsMeasurement(
-                        'emrepelit-sciphi.ai.studio',
+                        'philosophy-emrepelit.ai.studio',
                         {
                           viewsDelta: 1,
                           readsDelta: 1,
@@ -8226,7 +8264,7 @@ export default function App() {
                         onOpenFullAnalysisModal={(art) => handleOpenAnalysisModal(art)}
                         onSimulationMeasured={(artId, simType) =>
                           handleRecordAnalyticsMeasurement(
-                            'emrepelit-sciphi.ai.studio',
+                            'philosophy-emrepelit.ai.studio',
                             {
                               simulatorRunsDelta: 1,
                             },
@@ -8246,7 +8284,7 @@ export default function App() {
                         language={language}
                         onQuizCompletedMeasured={(artId, correctCount, totalCount) =>
                           handleRecordAnalyticsMeasurement(
-                            'emrepelit-sciphi.ai.studio',
+                            'philosophy-emrepelit.ai.studio',
                             {
                               viewsDelta: 1,
                               readsDelta: 1,
@@ -8269,7 +8307,7 @@ export default function App() {
                         getAuthToken={getFreshFirebaseIdToken}
                         onExamCompletedMeasured={(artId, examScore, correctCount) =>
                           handleRecordAnalyticsMeasurement(
-                            'emrepelit-sciphi.ai.studio',
+                            'philosophy-emrepelit.ai.studio',
                             {
                               viewsDelta: 1,
                               readsDelta: 1,
@@ -8736,7 +8774,7 @@ export default function App() {
               onJumpToArticle={(artId) => handleJumpToArticle(artId)}
               onAppInteractionMeasured={(appId, summary) =>
                 handleRecordAnalyticsMeasurement(
-                  'emrepelit-sciphi.ai.studio',
+                  'philosophy-emrepelit.ai.studio',
                   {
                     simulatorRunsDelta: 1,
                   },
@@ -8781,7 +8819,7 @@ export default function App() {
               onOpenFullAnalysisModal={(art) => handleOpenAnalysisModal(art)}
               onAnalyticsMeasured={(metricSummary, simRunsDelta, readsDelta) =>
                 handleRecordAnalyticsMeasurement(
-                  'emrepelit-sciphi.ai.studio',
+                  'philosophy-emrepelit.ai.studio',
                   {
                     readsDelta,
                     simulatorRunsDelta: simRunsDelta,
@@ -8833,7 +8871,7 @@ export default function App() {
             onClose={() => setActiveModalAnalysisArticle(null)}
             onAudioMeasured={(artId, minsDelta) =>
               handleRecordAnalyticsMeasurement(
-                'emrepelit-sciphi.ai.studio',
+                'philosophy-emrepelit.ai.studio',
                 {
                   readsDelta: 1,
                   viewsDelta: 1,
@@ -8846,7 +8884,7 @@ export default function App() {
             }
             onAnalysisMeasured={(artId) =>
               handleRecordAnalyticsMeasurement(
-                'emrepelit-sciphi.ai.studio',
+                'philosophy-emrepelit.ai.studio',
                 {
                   readsDelta: 1,
                   viewsDelta: 1,
@@ -8878,7 +8916,7 @@ export default function App() {
             </div>
             <div>
               {APP_CHROME_I18N[language].network301FooterLabel}{' '}
-              philosophy-emrepelit.ai.studio (Canlı Ana Hub · HTTP 200) · emrepelit7337.blogspot.com (Canlı Blogger CMS · HTTP 200) · Emekli 301 → Hub: science-philosophy.grok.me · sci-phi.ai.studio · sci-phil.ai.studio · science-philosophy.ai.studio · science-philosophy-emre-pelit.ai.studio · emre-pelit-sci-phil.ai.studio · emrepelit-sci-phi.ai.studio · Pasif Arşiv (404): emrepelit.github.io/science-philosophy
+              philosophy-emrepelit.ai.studio (Canlı Ana Hub · HTTP 200) · emrepelit7337.blogspot.com (Canlı Blogger CMS · HTTP 200) · github.com/33EmrePelit33 (Canlı GitHub · HTTP 200) · Emekli 301 → Ana Hub: emrepelit-sciphi.ai.studio · science-philosophy.grok.me · sci-phi.ai.studio · sci-phil.ai.studio · science-philosophy.ai.studio · science-philosophy-emre-pelit.ai.studio · emre-pelit-sci-phil.ai.studio · emrepelit-sci-phi.ai.studio · emrepelit.github.io/science-philosophy
             </div>
             <div className="font-mono text-[11px] text-stone-700 pt-0.5 flex flex-wrap items-center gap-2">
               <span>YouTube:</span>

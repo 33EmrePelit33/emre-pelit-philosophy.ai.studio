@@ -2265,20 +2265,36 @@ export function computeArticleScientificAnalysis(
     },
   ];
 
-  // Filter strictly prior researches (< articleYear) and score by keyword + simulation type match
+  // Strict In-Text Citation Guard:
+  // Never mechanically inject fixed physicist/philosopher blocks (e.g., Planck/Bell or Gödel/Turing/Friston)
+  // unless the article text itself explicitly mentions that author or cites their work directly.
   const lowerCorpus = fullTextCorpus.toLowerCase();
+  const extractAuthorTokens = (nameStr: string): string[] =>
+    nameStr
+      .toLowerCase()
+      .split(/[^a-zçğıöşü]+/i)
+      .filter((tok) => tok.length >= 4 && !['albert', 'john', 'david', 'alan', 'peter', 'karl', 'claude', 'kurt', 'robert', 'stephen', 'roger', 'leonard', 'max', 'niels', 'werner', 'thomas', 'emmy', 'edward', 'ilya', 'boris', 'nathan', 'giulio', 'henri', 'andrey', 'ashish', 'marvin', 'edsger', 'steven', 'abdus', 'sheldon', 'jacob', 'gerard', 'juan', 'hermann', 'georges', 'francois', 'françois', 'stewart', 'norton'].includes(tok));
+
+  const isExplicitlyMentionedInText = (nameStr: string): boolean => {
+    const tokens = extractAuthorTokens(nameStr);
+    if (tokens.length === 0) return false;
+    return tokens.some((surname) => {
+      const escaped = surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(?:^|[^a-zçğıöşü])${escaped}(?:$|[^a-zçğıöşü])`, 'i').test(lowerCorpus);
+    });
+  };
+
   const scoredResearches = researchCatalog
     .filter((item) => {
       if (item.year >= articleYear) return false;
-      if (isSoftware) return item.simTypes.includes('software');
-      return !item.simTypes.includes('software') || item.simTypes.includes(article.simulation.type);
+      if (!isExplicitlyMentionedInText(item.scientistName)) return false;
+      return true;
     })
-    .map((item, idx) => {
-      let score = item.simTypes.includes(article.simulation.type) ? 12 : 2;
+    .map((item) => {
+      let score = 10;
       for (const tg of item.tags) {
-        if (lowerCorpus.includes(tg)) score += 5;
+        if (lowerCorpus.includes(tg)) score += 3;
       }
-      score += ((seed + idx * 7) % 5) * 0.25;
       return { item, score };
     })
     .sort((a, b) => b.score - a.score)
@@ -2287,45 +2303,42 @@ export function computeArticleScientificAnalysis(
   const priorScientificResearches: PriorScientificResearchItem[] = scoredResearches.map(
     ({ item }, idx) => ({
       researchCode: isTr
-        ? `ÖNCEKİ-ARAŞTIRMA-0${idx + 1} · ${item.year}`
-        : `PRIOR-RESEARCH-0${idx + 1} · ${item.year}`,
+        ? `METİN-İÇİ-ATIF-0${idx + 1} · ${item.year}`
+        : `IN-TEXT-CITATION-0${idx + 1} · ${item.year}`,
       scientistName: item.scientistName,
       scientistInstitutionAndHonor: isTr ? item.institutionTr : item.institutionEn,
       eraAndYear: isTr ? item.eraTr : item.eraEn,
       researchTitle: isTr ? item.titleTr : item.titleEn,
       scientificContributionAndFindings: isTr ? item.findingTr : item.findingEn,
       relevanceToThisArticle: isTr
-        ? `"${title}" makalesiyle doğrudan bağı: ${item.scientistName} tarafından ${item.year} yılında ortaya konulan bu bilimsel zemin, Emre Pelit’in "${kw1}" ve "${kw2}" ekseninde kurduğu kuramsal modeli (${article.category}) doğrudan besleyen temel tarihsel dayanaklardan biridir.`
-        : `Direct Relevance to "${title}": This ${item.year} landmark study by ${item.scientistName} forms a foundational scientific pillar informing Emre Pelit’s formulation of "${kw1}" and "${kw2}" in ${article.category}.`,
+        ? `Metin içi doğrudan referans: Bu makale metninde ${item.scientistName} (${item.year}) tartışması fiilen yer almaktadır.`
+        : `Direct in-text reference: This essay explicitly discusses ${item.scientistName} (${item.year}).`,
     })
   );
 
   const scoredConsensuses = consensusCatalog
     .filter((item) => {
       if (item.maxYear >= articleYear) return false;
-      if (isSoftware) return item.simTypes.includes('software');
-      return !item.simTypes.includes('software') || item.simTypes.includes(article.simulation.type);
+      if (!isExplicitlyMentionedInText(item.scientistsTr)) return false;
+      const tagMatches = item.tags.filter((tg) => lowerCorpus.includes(tg)).length;
+      return tagMatches >= 2;
     })
-    .map((item, idx) => {
-      let score = item.simTypes.includes(article.simulation.type) ? 14 : 2;
-      for (const tg of item.tags) {
-        if (lowerCorpus.includes(tg)) score += 4;
-      }
-      score += ((seed + idx * 3) % 4) * 0.2;
-      return { item, score };
+    .map((item) => {
+      const tagMatches = item.tags.filter((tg) => lowerCorpus.includes(tg)).length;
+      return { item, score: tagMatches * 5 };
     })
     .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
+    .slice(0, 2);
 
   const establishedScientificConsensuses: EstablishedConsensusItem[] = scoredConsensuses.map(
     ({ item }, idx) => ({
       consensusCode: isTr
-        ? `YERLEŞİK-KABUL-0${idx + 1}`
-        : `ESTABLISHED-CONSENSUS-0${idx + 1}`,
+        ? `LİTERATÜR-BAĞLAMI-0${idx + 1}`
+        : `LITERATURE-CONTEXT-0${idx + 1}`,
       consensusTitle: isTr ? item.titleTr : item.titleEn,
       establishedUpToPeriod: isTr
-        ? `${article.publishedAt} Tarihine Kadarki Yerleşik Bilimsel Konsensüs`
-        : `Established Scientific Consensus Prior to ${article.publishedAt}`,
+        ? `${article.publishedAt} Tarihli Yayın Bağlamı`
+        : `Publication Context as of ${article.publishedAt}`,
       foundingAndKeyScientists: isTr ? item.scientistsTr : item.scientistsEn,
       orthodoxConsensusStatement: isTr ? item.statementTr : item.statementEn,
       consensusBoundaryAndArticleAdvance: isTr ? item.advanceTr : item.advanceEn,
@@ -2336,9 +2349,14 @@ export function computeArticleScientificAnalysis(
     .map((r) => `${r.scientistName} (${r.eraAndYear.split('·')[0].trim()})`)
     .join(', ');
 
-  const priorLiteratureSynthesisSummary = isTr
-    ? `"${title}" (${article.publishedAt}) makalesi kaleme alınana kadar "${article.category}" ve "${kw1}" alanında bilimsel literatürü şekillendiren başlıca öncü araştırmalar — ${priorResearchersNamesList} tarafından gerçekleştirilen çalışmalar — ile bu konudaki yerleşik kabuller aşağıda tüm araştırma sahibi bilim insanlarının isimleriyle birlikte ayrıntılı biçimde sunulmuştur.`
-    : `Prior to the publication of "${title}" (${article.publishedAt}), the foundational investigations shaping ${article.category} and "${kw1}" — led by ${priorResearchersNamesList} — along with the established scientific consensus up to that date are documented below.`;
+  const priorLiteratureSynthesisSummary =
+    priorScientificResearches.length > 0
+      ? isTr
+        ? `"${title}" (${article.publishedAt}) metninde doğrudan adı geçen ve tartışılan kaynaklar: ${priorResearchersNamesList}. Programatik kategori şablonu uygulanmamıştır.`
+        : `Sources explicitly named and discussed within "${title}" (${article.publishedAt}): ${priorResearchersNamesList}. Programmatic category-template citations are disabled.`
+      : isTr
+        ? `"${title}" (${article.publishedAt}) bağımsız bir deneme metnidir; metin içinde fiilen tartışılmayan harici fizikçi veya filozof şablon listeleri otomatik olarak eklenmemiştir.`
+        : `"${title}" (${article.publishedAt}) is an independent essay; unreferenced external physicist or philosopher citation templates are strictly omitted.`;
 
   const simParamKeys = article.simulation.parameters.map((p) => p.key).join(', ');
   const incompleteFirst = scientificallyIncompleteAspects[0];

@@ -38,6 +38,8 @@ export interface Network301ReferenceItem {
 }
 
 export const OFFICIAL_301_DOMAINS_LIST: string[] = [
+  'philosophy-emrepelit.ai.studio',
+  'emrepelit-sciphi.ai.studio',
   'science-philosophy.grok.me',
   'emrepelit7337.blogspot.com',
   'sci-phi.ai.studio',
@@ -45,9 +47,9 @@ export const OFFICIAL_301_DOMAINS_LIST: string[] = [
   'science-philosophy.ai.studio',
   'science-philosophy-emre-pelit.ai.studio',
   'emre-pelit-sci-phil.ai.studio',
-  'emrepelit-sciphi.ai.studio',
   'emrepelit.github.io/science-philosophy',
   'emrepelit-sci-phi.ai.studio',
+  'github.com/33EmrePelit33',
 ];
 
 export function buildArticle301References(

@@ -145,28 +145,29 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
     slug: 'sciphi-clone',
     shortName: 'SciPhi-Clone',
     title:
-      'SciPhi-Clone: Hibrit CPU–QPU ve Bilişsel Dijital İkiz Tabanlı Etik Klonlama ve Yardımcı Robotik Mimarisi',
+      'SciPhi-Clone: Faz 1 Açık Kaynak Bilişsel Dijital İkiz Çekirdeği ve Deneysel QPU Ablasyon Eklentisi',
     subtitle:
-      'Sıfırdan Bir İnsan İnşa Etmek Tezinden Ölçülebilir Bilişsel-Robotik Dijital Klonlamaya',
+      'LightRAG + Neo4j Bellek Grafiği, Inspect AI Sadakat Testi, Butlin 14-Gösterge Raporu ve Klasik Örnekleme vs. OpenQASM Kıyaslaması',
     author: 'Emre Pelit',
     email: 'emrepelit39@gmail.com',
     website: 'https://philosophy-emrepelit.ai.studio',
-    github: 'https://github.com/emrepelit109',
+    github: 'https://github.com/emrepelit109/sciphi-clone',
     fields: [
-      'Yapay Zekâ',
-      'Oda Sıcaklığında Kuantum Hesaplama',
-      'İnsansı ve Yardımcı Robotik Dijital İkizleri',
-      'Nöro-Etik',
+      'Açık Kaynak Yazılım (JOSS Hedefi)',
+      'LightRAG + Neo4j Bellek Grafiği',
+      'Inspect AI Sadakat Değerlendirmesi',
+      'OpenQASM vs. Klasik Örnekleme Ablasyonu',
+      'Butlin 14-Gösterge Şeffaflığı',
     ],
-    scopeAndDuration: 'Bağımsız Ar-Ge, Açık Kaynak Yazılım ve Simülasyon Taslağı · 12 Ay (3 Faz)',
+    scopeAndDuration: 'Açık Kaynak Ar-Ge Yazılım Çekirdeği (github.com/emrepelit109/sciphi-clone) · 12 Ay (3 Faz)',
     pdfPath: '/assets/aistudio/SciPhi-Clone_89f5da60.pdf',
     pdfFileName: 'SciPhi-Clone_Proje_Taslagi_Emre_Pelit.pdf',
     pdfPages: 11,
-    statusLabel: 'Aktif Ar-Ge Taslağı · Faz 1 Hazır',
+    statusLabel: 'Faz 1 Açık Kaynak Çekirdek & Ablasyon Tasarımı',
     summaryParagraphs: [
-      'SciPhi-Clone, biyolojik üreme klonlamasının hukuki ve etik yasakları ile yıkıcı tam beyin emülasyonunun (zihin yükleme) mevcut bilimsel ve donanımsal imkânsızlıklarını bütünüyle kapsam dışında bırakan; bunun yerine açık rızalı, yasal, etik, ölçülebilir ve 2026 teknolojileriyle doğrudan uygulanabilir bir "Bilişsel-Davranışsal ve Hibrit CPU–QPU Robotik Dijital Klonlama" mimarisi oluşturmayı hedefleyen bağımsız bir Ar-Ge ve yazılım projesidir.',
-      'Proje, philosophy-emrepelit.ai.studio arşivindeki (316+ makale, 214 konu kümesi) özgün kuramsal çerçeveyi doğrudan test edilebilir bir mühendislik tasarımına dönüştürür. Geliştirilecek dört katmanlı platform; öncelikli güvenlik ve akıl yürütme görevlerini üstlenen Kafa CPU katmanını, açık rızalı bireyin yapılandırılmış mülakat ve metin külliyatından üretilen LightRAG + Neo4j 5 Gövde Davranış Diskini, oda sıcaklığında çalışan elmas NV-merkezi kuantum işlemcilerle donanım uyumlu OpenQASM tabanlı QPU olasılık örnekleyicisini ve tarayıcı içi MuJoCo WASM + Three.js simülasyonundan yerel EEG-BCI destekli fiziksel Hugging Face LeRobot + ROS 2 yardımcı robotik koluna uzanan motor icra katmanını tek bir bütünleşik sistemde toplar.',
-      'Sistem ayrıca yerleşik "Bilinç vs. Taklit Denetim Modülü" aracılığıyla yapay zekâ çıktılarının insan bilinci veya özgür iradesi olarak algılanmasını önler; her etkileşimde hem davranışsal tutarlılık oranını hem de fenomenal bilinç yokluğunu şeffaf biçimde raporlar.',
+      'SciPhi-Clone, biyolojik üreme klonlamasını ve yıkıcı tam beyin emülasyonunu bütünüyle kapsam dışında bırakan; bunun yerine github.com/emrepelit109/sciphi-clone üzerinde doğrulanabilir, tekrarlanabilir ve açık kaynaklı bir Faz 1 Bilişsel Dijital İkiz yazılım çekirdeği inşa etmeyi hedefleyen bağımsız bir Ar-Ge projesidir.',
+      'Faz 1 yazılım çekirdeği üç somut bileşene dayanır: (1) LightRAG + Neo4j 5 tabanlı kaynak bağlantılı bellek grafiği, (2) Inspect AI üzerinde çalışan otomatik sadakat (faithfulness) ve kaynak izlenebilirliği test paketi ve (3) Butlin vd. (2025) 14 bilinç göstergesi şeffaflık raporu. Aday eylem örneklemesindeki NV-QPU / OpenQASM 3.0 katmanı bir kuantum üstünlüğü iddiası olarak değil, klasik olasılıksal örneklemeye (MCMC / sıcaklık ölçekli softmax) karşı ölçülebilir biçimde kıyaslanan isteğe bağlı deneysel bir ablasyon eklentisi (ablation plugin) olarak kurgulanmıştır.',
+      'Bu ölçülü ve tekrarlanabilir mühendislik yaklaşımı, projenin açık akran eleştirisine (GitHub Discussions) ve Journal of Open Source Software (JOSS) benzeri hakemli açık kaynak yazılım değerlendirmelerine savunulabilir bir zeminde hazırlanmasını amaçlar.',
     ],
     problemStatementIntro:
       'Dijital ikiz, insansı robotik ve kişiselleştirilmiş yapay zekâ tartışmalarında kavramsal sınırların bulanıklaşması üç temel sorun doğurmaktadır: (1) bilimkurgu düzeyindeki biyolojik veya nöral kopyalama beklentileri, (2) yalnızca kısa sistem istemlerine dayanan yüzeysel ve önyargılı persona botları ve (3) yapay zekâ çıktılarının "şuur" veya "irade" kanıtı gibi sunulmasıyla büyüyen etik/mahremiyet riskleri. SciPhi-Clone, klonlama kavramını bilimsel ve hukuki gerçeklik temelinde üç kategoriye ayırarak yalnızca uygulanabilir ve etik olan üçüncü alanı hedefler:',
@@ -272,15 +273,15 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       },
       {
         layerNumber: 'Katman 03',
-        name: 'Gövde QPU — Kuantum Olasılık Örnekleyici',
-        roleTitle: 'Oda Sıcaklığında NV-QPU Uyumlu OpenQASM Katmanı',
+        name: 'Deneysel Örnekleme Eklentisi — Klasik MCMC/Softmax vs. NV-QPU/OpenQASM Ablasyonu',
+        roleTitle: 'İsteğe Bağlı Deneysel Ablasyon Katmanı (Kuantum Üstünlüğü İddiası Yoktur)',
         summary:
-          'Süperiletken QPU’ların ~15 mK kriyojenik soğutma engeline karşı 18–27 °C oda sıcaklığında çalışan elmas NV-merkezi standardına göre tasarlanır.',
+          'Aday eylem örneklemesinde varsayılan klasik olasılıksal örnekleyiciye (MCMC / sıcaklık ölçekli softmax) karşı yan yana kıyaslanan isteğe bağlı OpenQASM 3.0 deneysel eklentisidir.',
         details: [
-          'Fiziksel Gerçeklenebilirlik: Elmas NV-merkezi (Nitrogen-Vacancy) kuantum işlemciler (ör. Temmuz 2026’da 128 kübitlik SXQ128 ve 2027 Q2 için 512 kübitlik SXQ512 sistemlerini duyuran SAXON Q mimarisi), 18–27 °C (293 K) oda sıcaklığında optik/lazer ve mikrodalga darbeleriyle çalışarak gömülü robotik kullanımını hedefler.',
-          'Yazılım Soyutlaması: Faz 1 aşamasında sıfır donanım maliyetiyle geliştirme yapılabilmesi için Qiskit v2.x ve tarayıcı içi Quirk-E (Rust-WASM) üzerinde çalışan OpenQASM 2.0/3.0 uyumlu donanım-bağımsız simülasyon katmanı kurulur.',
+          'Gerçekçi Konumlandırma (Ablasyon Testi): NV-QPU/OpenQASM katmanı zorunlu bir performans veya bilinç üstünlüğü iddiası olarak sunulmaz. Aynı aday eylem dağılımı hem klasik olasılıksal örnekleyici (sıcaklık ölçekli softmax / MCMC) hem de OpenQASM simülatörüyle çalıştırılarak gecikme, çeşitlilik ve karar tutarlılığı açısından açık ablasyon kıyaslamasına tabi tutulur.',
+          'Açık Kaynak Yazılım Soyutlaması: Faz 1 çekirdeğinde sıfır donanım bağımlılığıyla çalışır; Qiskit / OpenQASM 3.0 eklentisi kapatıldığında çekirdek sistem klasik örnekleyiciyle %100 işlevsel biçimde çalışmaya devam eder.',
         ],
-        stackKeywords: ['OpenQASM 2.0/3.0', 'Elmas NV-QPU (293 K)', 'Qiskit v2.x', 'Quirk-E Rust-WASM'],
+        stackKeywords: ['Klasik Softmax/MCMC Tabanı', 'Ablasyon Testi', 'Opsiyonel OpenQASM 3.0 Eklentisi', 'Inspect AI Kıyaslama'],
       },
       {
         layerNumber: 'Katman 04',
@@ -548,42 +549,42 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       },
     ],
     webLabIntro:
-      'SciPhi-Clone, mevcut React + Node.js (Google AI Studio Build / Cloud Run) mimarisine sahip philosophy-emrepelit.ai.studio platformuna ?tab=sciphi-clone sekmesi olarak entegre edilecek şekilde tasarlanır. Güvenlik gereği GEMINI_API_KEY yalnızca sunucu tarafında saklanır. Sıfır mahremiyet riski taşıyan pilot uygulama olarak yazarın kendi kamuya açık külliyatıyla beslenmiş SciPhi Yazar Dijital İkizi kullanılır.',
+      'SciPhi-Clone Faz 1 yazılım çekirdeği github.com/emrepelit109/sciphi-clone açık kaynak deposu ve philosophy-emrepelit.ai.studio ana merkezindeki ?tab=projects laboratuvarıyla bütünleşik biçimde tasarlanır. GEMINI_API_KEY yalnızca sunucu tarafında saklanır; tüm bellek grafiği, Inspect AI sadakat testleri ve klasik vs. OpenQASM ablasyon betikleri bağımsız araştırmacılar tarafından yerel ortamda yeniden çalıştırılabilir.',
     demoSteps: [
       {
         timeframe: '0:00–0:45',
-        title: 'Profil ve Şeffaflık Kilidi',
+        title: 'LightRAG + Neo4j Bellek Grafiği & Şeffaflık Kilidi',
         description:
-          'Açık rıza rozeti ve 316+ makaleden üretilmiş Neo4j/LightRAG bilgi grafiği görüntülenir.',
+          'Açık rıza kaydı, tekil kanonik eser külliyatından üretilmiş LightRAG + Neo4j 5 bilgi grafiği ve kaynak düğüm izlenebilirliği görüntülenir.',
       },
       {
         timeframe: '0:45–1:30',
-        title: 'Kuantum Karar Anı',
+        title: 'Klasik Örnekleme vs. OpenQASM Ablasyon Kıyaslaması',
         description:
-          'Felsefi veya robotik bir görev girdisi verilir; Quirk-E/WASM panelinde süperpozisyon genliklerinin çöküşü ve Kafa CPU switch-case filtresinin son kararı onaylaması canlı olarak izlenir.',
+          'Aynı senaryo önce klasik sıcaklık ölçekli softmax/MCMC örnekleyiciyle, ardından isteğe bağlı OpenQASM eklentisiyle çalıştırılır; Kafa CPU switch-case güvenlik süzgecinin onayı ve ablasyon metrikleri yan yana karşılaştırılır.',
       },
       {
         timeframe: '1:30–2:15',
-        title: '3B Robotik İcra',
+        title: 'Inspect AI Sadakat Testi & 3B Simülasyon',
         description:
-          'Onaylanan eylem, Gemini 3.8/4 uzamsal anlama çıktısı ve analitik ters kinematik aracılığıyla MuJoCo WASM sahnesindeki insansı robot koluna aktarılır ve fiziksel görev simüle edilir.',
+          'Üretilen yanıtın kaynak düğümlere sadakati Inspect AI değerlendirme paketinde ölçülür ve onaylı motor komutu tarayıcı içi simülasyonda yürütülür.',
       },
       {
         timeframe: '2:15–3:00',
-        title: 'Kaynak ve Şuur Denetimi',
+        title: 'Butlin 14-Gösterge Şeffaflık Raporu',
         description:
-          'Yanıtın hangi makale düğümlerinden türediği, kriptografik filigran durumu ve Bilinç vs. Taklit Karnesi gösterilerek oturum tamamlanır.',
+          'Fenomenal bilinç iddiasının sıfır olduğu, Butlin vd. 14 gösterge karnesi ve JOSS tekrarlanabilirlik çıktısıyla birlikte raporlanır.',
       },
     ],
     phases: [
       {
         phase: 'Faz 1',
         months: 'Ay 1–3',
-        title: 'Yazılım MVP ve Açık Bilim Altyapısı',
+        title: 'Çalışan Açık Kaynak Yazılım Çekirdeği (github.com/emrepelit109/sciphi-clone)',
         deliverables:
-          'Gemini 3.8/4 API geçişi; LightRAG + Neo4j 5 davranış diski; Qiskit v2.x ve Quirk-E (WASM) üzerinde OpenQASM 2.0/3.0 karar modülü; MuJoCo WASM 3B sahnesi; philosophy-emrepelit.ai.studio laboratuvar sekmesi; GitHub–Zenodo kalıcı DataCite DOI kaydı.',
+          'LightRAG + Neo4j 5 bellek grafiği çekirdeği; Inspect AI tabanlı tekrarlanabilir sadakat (faithfulness) test paketi; Butlin vd. 14-gösterge otomatik şeffaflık raporu; klasik olasılıksal örnekleme (softmax/MCMC) ile isteğe bağlı NV-QPU/OpenQASM 3.0 ablasyon kıyaslama betiği; philosophy-emrepelit.ai.studio laboratuvar entegrasyonu ve GitHub Discussions açık akran incelemesi.',
         verificationCriteria:
-          '316+ makalenin %100 graf indekslemesi; karar döngüsünde <350 ms gecikme; tarayıcıda ≥30 FPS fizik simülasyonu.',
+          'Bağımsız geliştiricinin tek komutla (pytest + Inspect AI) çalıştırabildiği açık kaynak depo; kaynak düğüm izlenebilirliğinde ≥%90 sadakat; klasik vs. QPU ablasyon raporu.',
       },
       {
         phase: 'Faz 2',

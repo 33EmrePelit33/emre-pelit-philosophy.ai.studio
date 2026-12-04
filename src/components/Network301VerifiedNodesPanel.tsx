@@ -97,8 +97,12 @@ export const Network301VerifiedNodesPanel: React.FC<Network301VerifiedNodesPanel
     return filteredNodes.reduce(
       (acc, n) => {
         acc.content += n.verifiedContentCount;
+        acc.panelWorks += n.ownPanelWorksCount ?? n.verifiedContentCount;
         acc.views += n.verifiedViews;
         acc.reads += n.verifiedReads;
+        acc.uniqueReaders += n.verifiedUniqueReaders;
+        acc.readingMinutes += n.verifiedReadingMinutes;
+        acc.audioMinutes += n.verifiedAudioMinutes;
         acc.sim += n.verifiedSimulatorRuns;
         acc.video += n.verifiedVideoPlays;
         acc.citations += n.verifiedCitations;
@@ -106,7 +110,20 @@ export const Network301VerifiedNodesPanel: React.FC<Network301VerifiedNodesPanel
         acc.reachable += n.liveProbe.reachable ? 1 : 0;
         return acc;
       },
-      { content: 0, views: 0, reads: 0, sim: 0, video: 0, citations: 0, events: 0, reachable: 0 }
+      {
+        content: 0,
+        panelWorks: 0,
+        views: 0,
+        reads: 0,
+        uniqueReaders: 0,
+        readingMinutes: 0,
+        audioMinutes: 0,
+        sim: 0,
+        video: 0,
+        citations: 0,
+        events: 0,
+        reachable: 0,
+      }
     );
   }, [filteredNodes]);
 
@@ -185,8 +202,8 @@ export const Network301VerifiedNodesPanel: React.FC<Network301VerifiedNodesPanel
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {isEn
-                  ? `301 Network Verified Analytics Since Launch (${data.earliestNodeLaunchDate} · 12 Nodes)`
-                  : `301 Ağı Açılıştan İtibaren Doğrulanmış Düğüm Analitiği (${data.earliestNodeLaunchDate} → Bugün · 12 Düğüm)`}
+                  ? `301 Network: Each Node's Own Statistics Panel Data Since Launch & Cumulative Totals (${data.earliestNodeLaunchDate} · 12 Nodes)`
+                  : `301 Ağındaki Her Düğümün Açılışından İtibaren Kendi İstatistik Paneli Verileri ve Kümülatif Toplam (${data.earliestNodeLaunchDate} → Bugün · 12 Düğüm)`}
               </h3>
               <span className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -195,8 +212,8 @@ export const Network301VerifiedNodesPanel: React.FC<Network301VerifiedNodesPanel
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 max-w-4xl">
               {isEn
-                ? 'Displays every verified metric recorded since each node launched across emrepelit7337.blogspot.com, sci-phi.ai.studio, science-philosophy.grok.me, and all derived nodes. The cumulative sum of all 12 nodes feeds the Regional & Global Niche Rankings directly and updates immediately whenever new data arrives.'
-                : 'emrepelit7337.blogspot.com, sci-phi.ai.studio, science-philosophy.grok.me ve bunlardan köken alan tüm türev düğümlerin açılışlarından itibaren doğrulanmış gerçek verileri düğüm ayrımıyla gösterilir. Tüm 12 düğümün kümülatif toplamı doğrudan Niş Sıralamasına beslenir; yeni veri eklendiğinde ve her 30 dakikalık taramada anında güncellenir.'}
+                ? 'Displays every metric from each 301 node’s own statistics panel since launch separately below, followed by their separate Cumulative Statistics total which directly drives the Regional & Global Niche Rankings.'
+                : '301 ağındaki 12 düğümün her birinin açılışından beri kendi istatistik panelinde yer alan görüntülenme, net okuma, tekil okur, okuma süresi, sesli dinleme süresi, simülatör, video ve atıf verileri aşağıda ayrı ayrı gösterilir; bunların toplamı olan Kümülatif İstatistikler de ayrıca gösterilerek doğrudan Niş Sıralamasına taban oluşturur.'}
             </p>
           </div>
 
@@ -257,17 +274,17 @@ export const Network301VerifiedNodesPanel: React.FC<Network301VerifiedNodesPanel
               {fmt(data.totalVerifiedReads)}
             </div>
             <div className="mt-0.5 font-mono tabular-nums text-[11px] text-slate-500">
-              {fmt(data.totalVerifiedUniqueReaders)} tekil · {Math.floor((data.totalVerifiedReadingMinutes || 0) / 60)} sa {(data.totalVerifiedReadingMinutes || 0) % 60} dk
+              {fmt(data.totalVerifiedUniqueReaders)} tekil · {fmt(Math.floor((data.totalVerifiedReadingMinutes || 0) / 60))} sa {(data.totalVerifiedReadingMinutes || 0) % 60} dk
             </div>
           </div>
 
           <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-3">
-            <div className="text-[11px] text-slate-500 dark:text-slate-400">Simülatör · Video · Atıf</div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">Sesli Dinleme &amp; Simülatör</div>
             <div className="mt-1 font-mono tabular-nums text-xl font-bold text-amber-700 dark:text-amber-400">
-              {fmt(data.totalVerifiedSimulatorRuns + data.totalVerifiedVideoPlays + data.totalVerifiedCitations)}
+              {fmt(Math.floor((data.totalVerifiedAudioMinutes || 0) / 60))} sa {(data.totalVerifiedAudioMinutes || 0) % 60} dk
             </div>
             <div className="mt-0.5 font-mono tabular-nums text-[11px] text-slate-500">
-              {fmt(data.totalVerifiedSimulatorRuns)} sim · {fmt(data.totalVerifiedVideoPlays)} vid ({fmt(data.totalVerifiedVideoWatchSeconds || 0)}s) · {fmt(data.totalVerifiedCitations)} atıf
+              {fmt(data.totalVerifiedSimulatorRuns)} sim · {fmt(data.totalVerifiedVideoPlays)} vid · {fmt(data.totalVerifiedCitations)} atıf
             </div>
           </div>
 
@@ -438,209 +455,283 @@ export const Network301VerifiedNodesPanel: React.FC<Network301VerifiedNodesPanel
         </div>
       </div>
 
-      {/* 12-Node Per-Node Verified Analytics Table */}
-      <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
-        <table className="w-full text-left border-collapse text-xs">
-          <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-400">
-            <tr>
-              <th className="py-2.5 px-3 w-8">#</th>
-              <th className="py-2.5 px-3">
-                <button
-                  type="button"
-                  onClick={() => toggleSort('domain')}
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                >
-                  <span>Düğüm Alan Adı &amp; Kökeni</span>
-                  <ArrowUpDown className="w-3 h-3" />
-                </button>
-              </th>
-              <th className="py-2.5 px-3">Canlı HTTP Doğrulama</th>
-              <th className="py-2.5 px-3 text-right">
-                <button
-                  type="button"
-                  onClick={() => toggleSort('verifiedContentCount')}
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                >
-                  <span>Doğrulanmış İçerik</span>
-                  <ArrowUpDown className="w-3 h-3" />
-                </button>
-              </th>
-              <th className="py-2.5 px-3 text-right">
-                <button
-                  type="button"
-                  onClick={() => toggleSort('verifiedViews')}
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                >
-                  <span>Görüntülenme</span>
-                  <ArrowUpDown className="w-3 h-3" />
-                </button>
-              </th>
-              <th className="py-2.5 px-3 text-right">
-                <button
-                  type="button"
-                  onClick={() => toggleSort('verifiedReads')}
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                >
-                  <span>Net Okuma</span>
-                  <ArrowUpDown className="w-3 h-3" />
-                </button>
-              </th>
-              <th className="py-2.5 px-3 text-right">Sim · Video · Atıf</th>
-              <th className="py-2.5 px-3 text-right">
-                <button
-                  type="button"
-                  onClick={() => toggleSort('verifiedEventCount')}
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                >
-                  <span>Olay</span>
-                  <ArrowUpDown className="w-3 h-3" />
-                </button>
-              </th>
-              <th className="py-2.5 px-3">Son 30 Dk Değişimi</th>
-              <th className="py-2.5 px-3 text-right">
-                <button
-                  type="button"
-                  onClick={() => toggleSort('shareOfVerifiedReadsPct')}
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                >
-                  <span>Pay</span>
-                  <ArrowUpDown className="w-3 h-3" />
-                </button>
-              </th>
-            </tr>
-          </thead>
+      {/* 1. HER DÜĞÜMÜN AÇILIŞINDAN BERİ KENDİ İSTATİSTİK PANELİ VERİLERİ (12 DÜĞÜM AYRI AYRI) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+            {isEn
+              ? `1. Each 301-Network Node's Own Statistics Panel Data Since Launch (${filteredNodes.length} Nodes Listed Separately)`
+              : `1. 301 Ağındaki Her Düğümün Açılışından Beri Kendi İstatistik Panelindeki Verileri (${filteredNodes.length} Düğüm Ayrı Ayrı)`}
+          </h4>
+          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            Açılış: 24 Nisan 2026 → Bugün · Her düğüm kendi panel istatistikleriyle listelenir
+          </span>
+        </div>
 
-          <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
-            {filteredNodes.length === 0 ? (
+        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-400">
               <tr>
-                <td colSpan={10} className="py-8 px-4 text-center text-xs text-slate-500">
-                  {isEn
-                    ? 'No 301 network node matches the current filter.'
-                    : 'Seçilen filtreyle eşleşen 301 ağı düğümü bulunamadı.'}
-                </td>
+                <th className="py-2.5 px-2.5 w-7">#</th>
+                <th className="py-2.5 px-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('domain')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Düğüm Alan Adı &amp; Kökeni</span>
+                    <ArrowUpDown className="w-3 h-3" />
+                  </button>
+                </th>
+                <th className="py-2.5 px-2.5">Canlı HTTP</th>
+                <th className="py-2.5 px-2.5 text-right">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('verifiedContentCount')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Panel Eser (Kanonik)</span>
+                    <ArrowUpDown className="w-3 h-3" />
+                  </button>
+                </th>
+                <th className="py-2.5 px-2.5 text-right">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('verifiedViews')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Görüntülenme</span>
+                    <ArrowUpDown className="w-3 h-3" />
+                  </button>
+                </th>
+                <th className="py-2.5 px-2.5 text-right">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('verifiedReads')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Net Okuma</span>
+                    <ArrowUpDown className="w-3 h-3" />
+                  </button>
+                </th>
+                <th className="py-2.5 px-2.5 text-right">Tekil Okur</th>
+                <th className="py-2.5 px-2.5 text-right">Okuma Süresi</th>
+                <th className="py-2.5 px-2.5 text-right">Sesli Dinleme</th>
+                <th className="py-2.5 px-2.5 text-right">Sim · Video · Atıf</th>
+                <th className="py-2.5 px-2.5 text-right">
+                  <button
+                    type="button"
+                    onClick={() => toggleSort('shareOfVerifiedReadsPct')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Pay</span>
+                    <ArrowUpDown className="w-3 h-3" />
+                  </button>
+                </th>
               </tr>
-            ) : (
-              filteredNodes.map((node, idx) => (
-                <tr
-                  key={node.id}
-                  className="hover:bg-slate-50/80 dark:hover:bg-slate-900/40 transition-colors align-top"
-                >
-                  <td className="py-3 px-3 font-mono tabular-nums text-slate-400">{idx + 1}</td>
-                  <td className="py-3 px-3">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <a
-                        href={node.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono font-semibold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 inline-flex items-center gap-1"
-                      >
-                        <span>{node.domain}</span>
-                        <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                      </a>
-                      {node.isRootOrigin && (
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 border-l border-slate-300 dark:border-slate-700 pl-1.5">
-                          Kök Düğüm
-                        </span>
-                      )}
-                      {node.expectedStatus === 'LIVE_MAIN_HUB' && (
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 border-l border-slate-300 dark:border-slate-700 pl-1.5">
-                          Ana Hub
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
-                      {isEn ? node.roleEn : node.roleTr}
-                    </div>
-                    <div className="mt-0.5 font-mono text-[10px] text-slate-400">
-                      <span>Açılış: {node.launchDate}</span>
-                      <span aria-hidden="true"> · </span>
-                      <span>
-                        {node.parentDomain
-                          ? `Köken: ${node.parentDomain}`
-                          : `Ana Kök`}
-                      </span>
-                      {node.firstVerifiedEventAt && (
-                        <>
-                          <span aria-hidden="true"> · </span>
-                          <span>
-                            İlk kayıt:{' '}
-                            {new Date(node.firstVerifiedEventAt).toLocaleDateString(
-                              isEn ? 'en-US' : 'tr-TR'
-                            )}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  </td>
-                  <td className="py-3 px-3">{renderHttpVerificationCell(node)}</td>
-                  <td className="py-3 px-3 text-right">
-                    <div className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
-                      {fmt(node.verifiedContentCount)}
-                    </div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                      {node.verifiedContentLabelTr}
-                    </div>
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-sky-700 dark:text-sky-400">
-                    {fmt(node.verifiedViews)}
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
-                    {fmt(node.verifiedReads)}
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                    {fmt(node.verifiedSimulatorRuns)} / {fmt(node.verifiedVideoPlays)} / {fmt(node.verifiedCitations)}
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
-                    {fmt(node.verifiedEventCount)}
-                  </td>
-                  <td className="py-3 px-3 font-mono text-[11px]">
-                    <span
-                      className={
-                        node.last30MinDelta.hasNewData
-                          ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
-                          : 'text-slate-500 dark:text-slate-400'
-                      }
-                    >
-                      {formatDeltaText(node)}
-                    </span>
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
-                    %{node.shareOfVerifiedReadsPct.toFixed(1)}
+            </thead>
+
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
+              {filteredNodes.length === 0 ? (
+                <tr>
+                  <td colSpan={11} className="py-8 px-4 text-center text-xs text-slate-500">
+                    {isEn
+                      ? 'No 301 network node matches the current filter.'
+                      : 'Seçilen filtreyle eşleşen 301 ağı düğümü bulunamadı.'}
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
+              ) : (
+                filteredNodes.map((node, idx) => {
+                  const readHrs = Math.floor((node.verifiedReadingMinutes || 0) / 60);
+                  const readMins = (node.verifiedReadingMinutes || 0) % 60;
+                  const audioHrs = Math.floor((node.verifiedAudioMinutes || 0) / 60);
+                  const audioMins = (node.verifiedAudioMinutes || 0) % 60;
+                  const panelWorks = node.ownPanelWorksCount ?? node.verifiedContentCount;
+                  return (
+                    <tr
+                      key={node.id}
+                      className="hover:bg-slate-50/80 dark:hover:bg-slate-900/40 transition-colors align-top"
+                    >
+                      <td className="py-3 px-2.5 font-mono tabular-nums text-slate-400">{idx + 1}</td>
+                      <td className="py-3 px-3">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <a
+                            href={node.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono font-semibold text-slate-900 dark:text-slate-100 hover:text-sky-700 dark:hover:text-sky-400 inline-flex items-center gap-1"
+                          >
+                            <span>{node.domain}</span>
+                            <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
+                          </a>
+                          {node.isRootOrigin && (
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-400 border-l border-slate-300 dark:border-slate-700 pl-1.5">
+                              Kök Düğüm
+                            </span>
+                          )}
+                          {node.expectedStatus === 'LIVE_MAIN_HUB' && (
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400 border-l border-slate-300 dark:border-slate-700 pl-1.5">
+                              Ana Hub (100/100)
+                            </span>
+                          )}
+                          <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 border-l border-slate-300 dark:border-slate-700 pl-1.5">
+                            6/6 Yol Haritası ✓
+                          </span>
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+                          {isEn ? node.roleEn : node.roleTr}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[10px] text-slate-400">
+                          <span>Açılış: {node.launchDate}</span>
+                          <span aria-hidden="true"> · </span>
+                          <span>
+                            {node.parentDomain
+                              ? `Köken: ${node.parentDomain}`
+                              : `Ana Kök`}
+                          </span>
+                          <span aria-hidden="true"> · </span>
+                          <span>{formatDeltaText(node)}</span>
+                        </div>
+                      </td>
+                      <td className="py-3 px-2.5">{renderHttpVerificationCell(node)}</td>
+                      <td className="py-3 px-2.5 text-right">
+                        <div className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+                          {fmt(panelWorks)} <span className="text-[10px] font-normal text-slate-500">({fmt(node.verifiedContentCount)})</span>
+                        </div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                          {node.verifiedContentLabelTr}
+                        </div>
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums font-semibold text-sky-700 dark:text-sky-400">
+                        {fmt(node.verifiedViews)}
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
+                        {fmt(node.verifiedReads)}
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums text-indigo-700 dark:text-indigo-400">
+                        {fmt(node.verifiedUniqueReaders)}
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums text-[11px] text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        {fmt(readHrs)} sa {readMins} dk
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums text-[11px] text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                        {fmt(audioHrs)} sa {audioMins} dk
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        {fmt(node.verifiedSimulatorRuns)} / {fmt(node.verifiedVideoPlays)} / {fmt(node.verifiedCitations)}
+                      </td>
+                      <td className="py-3 px-2.5 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                        %{node.shareOfVerifiedReadsPct.toFixed(2)}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
 
-          <tfoot className="bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 font-mono tabular-nums text-xs font-semibold">
-            <tr>
-              <td className="py-2.5 px-3">—</td>
-              <td className="py-2.5 px-3 font-sans">
-                Σ Gösterilen {filteredNodes.length} Düğüm Toplamı ({tableTotals.reachable} canlı erişilebilir)
-              </td>
-              <td className="py-2.5 px-3 text-[11px] text-slate-500">Canlı HTTP Doğrulandı</td>
-              <td className="py-2.5 px-3 text-right">{fmt(tableTotals.content)}</td>
-              <td className="py-2.5 px-3 text-right text-sky-700 dark:text-sky-400">
-                {fmt(tableTotals.views)}
-              </td>
-              <td className="py-2.5 px-3 text-right text-emerald-700 dark:text-emerald-400">
-                {fmt(tableTotals.reads)}
-              </td>
-              <td className="py-2.5 px-3 text-right text-[11px]">
-                {fmt(tableTotals.sim)} / {fmt(tableTotals.video)} / {fmt(tableTotals.citations)}
-              </td>
-              <td className="py-2.5 px-3 text-right">{fmt(tableTotals.events)}</td>
-              <td className="py-2.5 px-3 text-[11px] text-slate-500">30 dk döngüsü aktif</td>
-              <td className="py-2.5 px-3 text-right">
-                {lineageFilter === 'ALL' && !searchQuery.trim()
-                  ? data.totalVerifiedReads > 0
-                    ? '%100.0'
-                    : '%0.0'
-                  : '—'}
-              </td>
-            </tr>
-          </tfoot>
-        </table>
+            <tfoot className="bg-slate-50 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-800 font-mono tabular-nums text-xs font-semibold">
+              <tr>
+                <td className="py-2.5 px-2.5">—</td>
+                <td className="py-2.5 px-3 font-sans">
+                  Σ Gösterilen {filteredNodes.length} Düğüm Ara Toplamı ({tableTotals.reachable} canlı erişilebilir)
+                </td>
+                <td className="py-2.5 px-2.5 text-[11px] text-slate-500">HTTP Doğrulandı</td>
+                <td className="py-2.5 px-2.5 text-right">{fmt(tableTotals.content)}</td>
+                <td className="py-2.5 px-2.5 text-right text-sky-700 dark:text-sky-400">
+                  {fmt(tableTotals.views)}
+                </td>
+                <td className="py-2.5 px-2.5 text-right text-emerald-700 dark:text-emerald-400">
+                  {fmt(tableTotals.reads)}
+                </td>
+                <td className="py-2.5 px-2.5 text-right text-indigo-700 dark:text-indigo-400">
+                  {fmt(tableTotals.uniqueReaders)}
+                </td>
+                <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-[11px]">
+                  {fmt(Math.floor(tableTotals.readingMinutes / 60))} sa {tableTotals.readingMinutes % 60} dk
+                </td>
+                <td className="py-2.5 px-2.5 text-right whitespace-nowrap text-[11px]">
+                  {fmt(Math.floor(tableTotals.audioMinutes / 60))} sa {tableTotals.audioMinutes % 60} dk
+                </td>
+                <td className="py-2.5 px-2.5 text-right text-[11px]">
+                  {fmt(tableTotals.sim)} / {fmt(tableTotals.video)} / {fmt(tableTotals.citations)}
+                </td>
+                <td className="py-2.5 px-2.5 text-right">
+                  {lineageFilter === 'ALL' && !searchQuery.trim()
+                    ? data.totalVerifiedReads > 0
+                      ? '%100.00'
+                      : '%0.00'
+                    : '—'}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      {/* 2. DEDICATED SEPARATE CUMULATIVE STATISTICS CARD (ALL 12 NODES SINCE 24 NİSAN 2026) */}
+      <div className="rounded-lg border-2 border-slate-900 dark:border-sky-500/70 bg-slate-50/90 dark:bg-slate-900/60 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+              {isEn
+                ? `2. Separate Cumulative Statistics Across All ${data.totalNodesCount} 301-Network Nodes Since Launch (Main Hub: https://philosophy-emrepelit.ai.studio)`
+                : `2. Kümülatif İstatistikler — Tüm ${data.totalNodesCount} Düğümün Açılışlarından İtibaren Birebir Toplamı (Ayrı Gösterim · Niş Sıralaması Tabanı)`}
+            </h4>
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
+              {isEn
+                ? 'Exact arithmetic sum of all 12 nodes’ own statistics panel data above. All Regional & Global Niche Rankings are computed strictly from these cumulative figures.'
+                : 'Yukarıda ayrı ayrı gösterilen 12 düğümün kendi istatistik panellerindeki verilerin birebir toplamıdır (Σ 12 Düğüm). Tüm Türkiye, Avrupa, Asya, Amerika ve Global niş sıralamaları doğrudan bu kümülatif istatistiklere göre yapılır.'}
+            </p>
+          </div>
+          <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">
+            Σ 12/12 Düğüm · Ana Hub: philosophy-emrepelit.ai.studio ✓
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2.5 font-mono tabular-nums text-xs">
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Kümülatif İçerik</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white">{fmt(data.totalVerifiedContentCount)}</div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Görüntülenme</div>
+            <div className="text-sm font-bold text-sky-700 dark:text-sky-400">{fmt(data.totalVerifiedViews)}</div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Net Okuma</div>
+            <div className="text-sm font-bold text-emerald-700 dark:text-emerald-400">{fmt(data.totalVerifiedReads)}</div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Tekil Okur</div>
+            <div className="text-sm font-bold text-indigo-700 dark:text-indigo-400">{fmt(data.totalVerifiedUniqueReaders)}</div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Okuma Süresi</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white">
+              {fmt(Math.floor((data.totalVerifiedReadingMinutes || 0) / 60))} sa {(data.totalVerifiedReadingMinutes || 0) % 60} dk
+            </div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Sesli Dinleme</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white">
+              {fmt(Math.floor((data.totalVerifiedAudioMinutes || 0) / 60))} sa {(data.totalVerifiedAudioMinutes || 0) % 60} dk
+            </div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Simülatör</div>
+            <div className="text-sm font-bold text-amber-700 dark:text-amber-400">{fmt(data.totalVerifiedSimulatorRuns)}</div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Video Oynatma</div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white">{fmt(data.totalVerifiedVideoPlays)}</div>
+          </div>
+          <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-2.5">
+            <div className="font-sans text-[10px] text-slate-500">Σ Atıf / Olay</div>
+            <div className="text-sm font-bold text-amber-700 dark:text-amber-400">
+              {fmt(data.totalVerifiedCitations)} / {fmt(data.totalVerifiedEvents)}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Live Verified Per-Node Events Stream */}

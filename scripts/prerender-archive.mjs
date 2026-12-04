@@ -22,7 +22,7 @@ const FLAGSHIP_SRC = path.join(ROOT, 'src', 'data', 'flagshipCorpus.ts');
 const BLOGGER_CACHE_PATH = path.join(ROOT, '.blogger-all-304-cache.json');
 const BLOGGER_ORIGIN = 'https://emrepelit7337.blogspot.com';
 const CANONICAL_ORIGIN = (
-  process.env.VITE_CANONICAL_DOMAIN || 'https://emrepelit-sciphi.ai.studio'
+  process.env.VITE_CANONICAL_DOMAIN || 'https://philosophy-emrepelit.ai.studio'
 ).replace(/\/+$/, '');
 
 const SHOULD_SYNC_LIVE = process.argv.includes('--sync');

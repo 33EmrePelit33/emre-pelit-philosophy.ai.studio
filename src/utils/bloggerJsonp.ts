@@ -209,6 +209,33 @@ export async function fetchBloggerFeedViaJsonp(
     const flatForAbstract = paragraphs.join(' ');
     const abstract = flatForAbstract.slice(0, 480) + (flatForAbstract.length > 480 ? '...' : '');
 
+    const isClosingOrBoilerplate = (text: string): boolean => {
+      const normalized = text.toLowerCase().trim();
+      if (normalized.length < 35) return true;
+      return /(allah['’`]?a emanet|okuduğunuz için teşekkür|okudugunuz icin tesekkur|teşekkür ederim|tesekkur ederim|thank you for reading|thanks for reading|selam ve dua|hayırlı günler|hoşça kalın|hosca kalin|saygılarımla|sevgiyle kalın|mersin['’`]?de yazılmıştır|written in mersin|iyi okumalar|görüşmek üzere|es-selamu aleykum|vesselam|amin\.?$|best regards|warm regards|sincerely,)/i.test(
+        normalized
+      );
+    };
+
+    const substantiveSentences = flatForAbstract
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 45 && s.length <= 240 && !isClosingOrBoilerplate(s));
+
+    const extractedKeyFindings =
+      substantiveSentences.length >= 3
+        ? [
+            substantiveSentences[0],
+            substantiveSentences[Math.floor(substantiveSentences.length / 2)],
+            substantiveSentences[substantiveSentences.length - 1],
+          ]
+        : substantiveSentences.length > 0
+          ? substantiveSentences.slice(0, 3)
+          : paragraphs
+              .filter((p) => !isClosingOrBoilerplate(p))
+              .slice(0, 2)
+              .map((p) => p.slice(0, 220));
+
     return {
       id: `blogger-${bloggerPostId}`,
       bloggerPostId,
@@ -220,7 +247,7 @@ export async function fetchBloggerFeedViaJsonp(
       bloggerUrl: altLink || `${cleanBase}/?m=1`,
       abstract,
       paragraphs,
-      keyFindings: paragraphs.slice(0, 3).map((p) => p.slice(0, 220)),
+      keyFindings: extractedKeyFindings,
       imageUrl: raw?.media$thumbnail?.url || null,
     };
   });

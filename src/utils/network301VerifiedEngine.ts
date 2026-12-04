@@ -56,6 +56,11 @@ export interface Network301VerifiedNodeMetrics {
   verifiedContentCount: number;
   verifiedContentLabelTr: string;
   verifiedProjectsCount: number;
+  ownPanelWorksCount?: number;
+  ownPanelBaselineViews?: number;
+  ownPanelBaselineReads?: number;
+  liveDeltaViews?: number;
+  liveDeltaReads?: number;
   verifiedViews: number;
   verifiedReads: number;
   verifiedUniqueReaders: number;
@@ -94,6 +99,9 @@ export interface Network301LineageSummary {
   verifiedContentTotal: number;
   verifiedViews: number;
   verifiedReads: number;
+  verifiedUniqueReaders?: number;
+  verifiedReadingMinutes?: number;
+  verifiedAudioMinutes?: number;
   verifiedSimulatorRuns: number;
   verifiedVideoPlays: number;
   verifiedCitations: number;
@@ -170,23 +178,6 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
 
   // ======================== 2. SCI-PHI.AI.STUDIO ROOT & DERIVED LINEAGE ========================
   {
-    id: 'node-sciphi-root',
-    domain: 'sci-phi.ai.studio',
-    url: 'https://sci-phi.ai.studio',
-    displayName: 'sci-phi.ai.studio (AI Studio Kök Düğümü)',
-    lineageKey: 'sciphi_root',
-    lineageLabelTr: 'sci-phi.ai.studio ve Türev Düğümler',
-    lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
-    parentDomain: null,
-    isRootOrigin: true,
-    roleTr: 'Kök AI Studio Düğümü (301 → Ana Hub)',
-    roleEn: 'Root AI Studio Node (301 → Main Hub)',
-    expectedStatus: 'REDIRECT_301_NODE',
-    expectedHttpCode: 301,
-    redirectTarget: 'https://philosophy-emrepelit.ai.studio',
-    launchDate: '30 Eylül 2026',
-  },
-  {
     id: 'node-philosophy-hub',
     domain: 'philosophy-emrepelit.ai.studio',
     url: 'https://philosophy-emrepelit.ai.studio',
@@ -196,12 +187,46 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
     parentDomain: 'sci-phi.ai.studio',
     isRootOrigin: false,
-    roleTr: 'Birincil Kanonik Ana Hub (HTTP 200 · Tüm 301 Hedefi)',
-    roleEn: 'Primary Canonical Main Hub (HTTP 200 · 301 Consolidation Target)',
+    roleTr: 'Birincil Kanonik Ana Hub (HTTP 200 · Tüm 301 Ağı Hedefi)',
+    roleEn: 'Primary Canonical Main Hub (HTTP 200 · 301 Network Consolidation Target)',
     expectedStatus: 'LIVE_MAIN_HUB',
     expectedHttpCode: 200,
     redirectTarget: null,
-    launchDate: '1 Aralık 2026',
+    launchDate: '24 Nisan 2026',
+  },
+  {
+    id: 'node-emrepelit-sciphi-derived',
+    domain: 'emrepelit-sciphi.ai.studio',
+    url: 'https://emrepelit-sciphi.ai.studio',
+    displayName: 'emrepelit-sciphi.ai.studio (301 Ağı Yönlendirme Düğümü)',
+    lineageKey: 'sciphi_root',
+    lineageLabelTr: 'sci-phi.ai.studio ve Türev Düğümler',
+    lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
+    parentDomain: 'sci-phi.ai.studio',
+    isRootOrigin: false,
+    roleTr: '301 Ağı Düğümü (301 & rel="canonical" → philosophy-emrepelit.ai.studio Ana Hub)',
+    roleEn: '301 Network Node (301 & rel="canonical" → philosophy-emrepelit.ai.studio Main Hub)',
+    expectedStatus: 'REDIRECT_301_NODE',
+    expectedHttpCode: 301,
+    redirectTarget: 'https://philosophy-emrepelit.ai.studio',
+    launchDate: '24 Nisan 2026',
+  },
+  {
+    id: 'node-sciphi-root',
+    domain: 'sci-phi.ai.studio',
+    url: 'https://sci-phi.ai.studio',
+    displayName: 'sci-phi.ai.studio (AI Studio Kök Düğümü)',
+    lineageKey: 'sciphi_root',
+    lineageLabelTr: 'sci-phi.ai.studio ve Türev Düğümler',
+    lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
+    parentDomain: null,
+    isRootOrigin: true,
+    roleTr: 'Kök AI Studio Düğümü (301 → philosophy-emrepelit.ai.studio Ana Hub)',
+    roleEn: 'Root AI Studio Node (301 → philosophy-emrepelit.ai.studio Main Hub)',
+    expectedStatus: 'REDIRECT_301_NODE',
+    expectedHttpCode: 301,
+    redirectTarget: 'https://philosophy-emrepelit.ai.studio',
+    launchDate: '24 Nisan 2026',
   },
   {
     id: 'node-sciphil-derived',
@@ -213,29 +238,12 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
     parentDomain: 'sci-phi.ai.studio',
     isRootOrigin: false,
-    roleTr: 'Türev 301 Yönlendirme Düğümü (sci-phi.ai.studio kökenli)',
-    roleEn: 'Derived 301 Redirect Node (from sci-phi.ai.studio)',
+    roleTr: 'Türev 301 Yönlendirme Düğümü (→ philosophy-emrepelit.ai.studio)',
+    roleEn: 'Derived 301 Redirect Node (→ philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
     launchDate: '24 Nisan 2026',
-  },
-  {
-    id: 'node-emrepelit-sciphi-derived',
-    domain: 'emrepelit-sciphi.ai.studio',
-    url: 'https://emrepelit-sciphi.ai.studio',
-    displayName: 'emrepelit-sciphi.ai.studio',
-    lineageKey: 'sciphi_root',
-    lineageLabelTr: 'sci-phi.ai.studio ve Türev Düğümler',
-    lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
-    parentDomain: 'sci-phi.ai.studio',
-    isRootOrigin: false,
-    roleTr: 'Önceki Ana Hub / 301 Yönlendirme Düğümü (sci-phi.ai.studio kökenli)',
-    roleEn: 'Legacy Main Hub / 301 Redirect Node (from sci-phi.ai.studio)',
-    expectedStatus: 'REDIRECT_301_NODE',
-    expectedHttpCode: 301,
-    redirectTarget: 'https://philosophy-emrepelit.ai.studio',
-    launchDate: '30 Eylül 2026',
   },
   {
     id: 'node-emrepelit-sci-phi-derived',
@@ -247,12 +255,12 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
     parentDomain: 'sci-phi.ai.studio',
     isRootOrigin: false,
-    roleTr: 'Tireli Türev 301 Düğümü (sci-phi.ai.studio kökenli)',
-    roleEn: 'Hyphenated Derived 301 Node (from sci-phi.ai.studio)',
+    roleTr: 'Tireli Türev 301 Düğümü (→ philosophy-emrepelit.ai.studio)',
+    roleEn: 'Hyphenated Derived 301 Node (→ philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
-    launchDate: '30 Eylül 2026',
+    launchDate: '24 Nisan 2026',
   },
   {
     id: 'node-emre-pelit-sciphil-derived',
@@ -264,8 +272,8 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'sci-phi.ai.studio & Derived Nodes',
     parentDomain: 'sci-phi.ai.studio',
     isRootOrigin: false,
-    roleTr: 'Tam İsim Türev 301 Düğümü (sci-phi.ai.studio kökenli)',
-    roleEn: 'Full-Name Derived 301 Node (from sci-phi.ai.studio)',
+    roleTr: 'Tam İsim Türev 301 Düğümü (→ philosophy-emrepelit.ai.studio)',
+    roleEn: 'Full-Name Derived 301 Node (→ philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
@@ -283,8 +291,8 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'science-philosophy.grok.me & Derived Nodes',
     parentDomain: null,
     isRootOrigin: true,
-    roleTr: 'Kök Grok.me Düğümü (301 → Ana Hub)',
-    roleEn: 'Root Grok.me Node (301 → Main Hub)',
+    roleTr: 'Kök Grok.me Düğümü (301 → philosophy-emrepelit.ai.studio)',
+    roleEn: 'Root Grok.me Node (301 → philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
@@ -300,12 +308,12 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'science-philosophy.grok.me & Derived Nodes',
     parentDomain: 'science-philosophy.grok.me',
     isRootOrigin: false,
-    roleTr: 'Türev 301 Düğümü (science-philosophy.grok.me kökenli)',
-    roleEn: 'Derived 301 Node (from science-philosophy.grok.me)',
+    roleTr: 'Türev 301 Düğümü (→ philosophy-emrepelit.ai.studio)',
+    roleEn: 'Derived 301 Node (→ philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
-    launchDate: '30 Eylül 2026',
+    launchDate: '24 Nisan 2026',
   },
   {
     id: 'node-sp-emrepelit-derived',
@@ -317,12 +325,12 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'science-philosophy.grok.me & Derived Nodes',
     parentDomain: 'science-philosophy.grok.me',
     isRootOrigin: false,
-    roleTr: 'Türev 301 Düğümü (science-philosophy.grok.me kökenli)',
-    roleEn: 'Derived 301 Node (from science-philosophy.grok.me)',
+    roleTr: 'Türev 301 Düğümü (→ philosophy-emrepelit.ai.studio)',
+    roleEn: 'Derived 301 Node (→ philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
-    launchDate: '30 Eylül 2026',
+    launchDate: '24 Nisan 2026',
   },
   {
     id: 'node-ghpages-derived',
@@ -334,8 +342,8 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'science-philosophy.grok.me & Derived Nodes',
     parentDomain: 'science-philosophy.grok.me',
     isRootOrigin: false,
-    roleTr: 'GitHub Pages Türev 301 Düğümü (science-philosophy.grok.me kökenli)',
-    roleEn: 'GitHub Pages Derived 301 Node (from science-philosophy.grok.me)',
+    roleTr: 'GitHub Pages Türev 301 Düğümü (→ philosophy-emrepelit.ai.studio)',
+    roleEn: 'GitHub Pages Derived 301 Node (→ philosophy-emrepelit.ai.studio)',
     expectedStatus: 'REDIRECT_301_NODE',
     expectedHttpCode: 301,
     redirectTarget: 'https://philosophy-emrepelit.ai.studio',
@@ -351,12 +359,12 @@ export const NETWORK_301_NODE_DEFINITIONS: Network301NodeDefinition[] = [
     lineageLabelEn: 'science-philosophy.grok.me & Derived Nodes',
     parentDomain: 'science-philosophy.grok.me',
     isRootOrigin: false,
-    roleTr: 'Canlı GitHub Açık Kaynak Ar-Ge Düğümü (SciPhi-Clone & HOLO-KAPU)',
-    roleEn: 'Live GitHub Open-Source R&D Node (SciPhi-Clone & HOLO-KAPU)',
+    roleTr: 'Canlı GitHub Açık Kaynak Ar-Ge Düğümü (SciPhi-Clone & HOLO-KAPU · Kanonik → philosophy-emrepelit.ai.studio)',
+    roleEn: 'Live GitHub Open-Source R&D Node (SciPhi-Clone & HOLO-KAPU · Canonical → philosophy-emrepelit.ai.studio)',
     expectedStatus: 'LIVE_GITHUB_NODE',
     expectedHttpCode: 200,
     redirectTarget: null,
-    launchDate: '25 Eylül 2026',
+    launchDate: '24 Nisan 2026',
   },
 ];
 

@@ -93,6 +93,7 @@ export interface OwnSiteLiveTelemetry {
   totalReads: number;
   totalUniqueReaders?: number;
   totalReadingMinutes?: number;
+  totalAudioMinutes?: number;
   totalSimulatorRuns?: number;
   totalVideoPlays?: number;
   totalVerifiedEvents?: number;
@@ -114,6 +115,23 @@ export interface OwnSiteLiveTelemetry {
     verifiedViews: number;
     verifiedReads: number;
     verifiedEvents: number;
+  }>;
+  perNodeBreakdown?: Array<{
+    id: string;
+    domain: string;
+    launchDate: string;
+    expectedStatus: string;
+    ownPanelWorksCount: number;
+    verifiedContentCount: number;
+    verifiedViews: number;
+    verifiedReads: number;
+    verifiedUniqueReaders: number;
+    verifiedReadingMinutes: number;
+    verifiedAudioMinutes: number;
+    verifiedSimulatorRuns: number;
+    verifiedVideoPlays: number;
+    verifiedCitations: number;
+    shareOfVerifiedReadsPct: number;
   }>;
 }
 
@@ -502,7 +520,7 @@ const NICHE_PEERS_CATALOG: NichePeerDefinition[] = [
     domain: 'plato.stanford.edu',
     url: 'https://plato.stanford.edu',
     region: 'america',
-    country: 'ABD (Silikon Vadisi)',
+    country: 'ABD',
     nicheFocus: 'Bilim Felsefesi, Kuantum Temelleri & Epistemoloji Referansı',
     foundedYear: 1995,
     estimatedArchiveWorks: 1850,
@@ -795,8 +813,8 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
   const buildOwnRow = (region: BenchmarkRegionKey): BenchmarkSiteRow => ({
     rank: 0,
     technicalInnovationRank: 0,
-    id: 'own-philosophy-emrepelit',
-    name: `Emre Pelit — 301 Ağı Kümülatif (${nodesCountLabel} Düğüm · Sizin Ağınız)`,
+    id: 'own-emrepelit-sciphi-hub',
+    name: `Emre Pelit — 301 Ağı Ana Hub (${nodesCountLabel} Düğüm · philosophy-emrepelit.ai.studio)`,
     domain: 'philosophy-emrepelit.ai.studio',
     url: 'https://philosophy-emrepelit.ai.studio',
     isOwnSite: true,

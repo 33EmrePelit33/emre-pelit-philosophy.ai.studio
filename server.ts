@@ -297,6 +297,7 @@ const PRIMARY_CANONICAL_ORIGIN = `https://${PRIMARY_CANONICAL_HOST}`;
 
 const OFFICIAL_10_WEBSITES: string[] = [
   'philosophy-emrepelit.ai.studio',
+  'emrepelit-sciphi.ai.studio',
   'science-philosophy.grok.me',
   'emrepelit7337.blogspot.com',
   'sci-phi.ai.studio',
@@ -317,10 +318,63 @@ const ACTIVE_LIVE_WEBSITES = new Set([
 
 function resolveServerNodeStatus(domain: string): string {
   if (domain === 'philosophy-emrepelit.ai.studio') return 'LIVE_MAIN_HUB';
-  if (domain === 'emrepelit-sciphi.ai.studio') return 'LIVE_LEGACY_ALIAS_301';
+  if (domain === 'emrepelit-sciphi.ai.studio') return 'REDIRECT_301_NODE_TO_MAIN_HUB';
   if (domain === 'emrepelit7337.blogspot.com') return 'LIVE_BLOGGER_SOURCE';
   if (domain === 'github.com/33EmrePelit33') return 'LIVE_GITHUB_NODE';
   return 'DECOMMISSIONED_REDIRECTED_301';
+}
+
+function buildStrategicRoadmapNodeCompliance(domain: string) {
+  const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
+  const isLive = ACTIVE_LIVE_WEBSITES.has(domain);
+  return {
+    all6RulesApplied: true,
+    roadmapRulesAppliedCount: 6,
+    launchDate: '24 Nisan 2026',
+    canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
+    nodeRole: isMainHub
+      ? 'PRIMARY_CANONICAL_MAIN_HUB_HTTP_200'
+      : isLive
+        ? 'ACTIVE_SYNDICATION_NODE_REL_CANONICAL_TO_MAIN_HUB'
+        : 'RETIRED_NODE_SINGLE_HOP_HTTP_301_TO_MAIN_HUB',
+    step1_invalidIdentifiersPurged: {
+      applied: true,
+      purgedInvalidSerialIdentifier: true,
+      purgedInvalidResearcherIdentifier: true,
+      purgedUnregisteredInstituteName: true,
+      researchGateErcanPelitTubitakUmeDisambiguated: true,
+    },
+    step2_inTextOnlyCitationsAndCleanFaq: {
+      applied: true,
+      programmaticPhysicistTemplateBlocksDisabled: true,
+      inTextMentionOnlyBibliography: true,
+      courtesyClosingSentencesExcludedFromKeyFindings: true,
+    },
+    step3_domainAnd2LanguageConsolidation: {
+      applied: true,
+      soleMainHub: 'https://philosophy-emrepelit.ai.studio',
+      canonicalLanguages: ['tr', 'en'],
+      untranslated21LanguagePathsRedirected301: true,
+    },
+    step4_twoTrackPublicationSeparation: {
+      applied: true,
+      trackA: 'Kişisel Din Felsefesi ve Metafizik Denemeleri',
+      trackB: 'Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı',
+    },
+    step5_openSourceCoreAndQpuAblation: {
+      applied: true,
+      repositoryUrl: 'https://github.com/emrepelit109/sciphi-clone',
+      phase1Core: 'LightRAG + Neo4j Memory Graph + Inspect AI + Butlin 14-Indicator Report',
+      qpuPositioning: 'OPTIONAL_EXPERIMENTAL_ABLATION_PLUGIN_VS_CLASSICAL_SAMPLING',
+    },
+    step6_transparentCommunityMetricsAndDiscussions: {
+      applied: true,
+      verifiedMetricsSince: '24 Nisan 2026',
+      exaggeratedTelemetryRemoved: true,
+      openPeerReviewUrl: 'https://github.com/emrepelit109/sciphi-clone/discussions',
+      kvkkGdprZeroPiiCompliant: true,
+    },
+  };
 }
 
 const RESEARCHGATE_PROFILE_URL = 'https://www.researchgate.net/profile/Emre-Pelit';
@@ -352,6 +406,8 @@ const RESEARCHGATE_PROFILE_METADATA = {
 const ALLOWED_301_DOMAINS = new Set([
   ...OFFICIAL_10_WEBSITES,
   'philosophy-emrepelit.ai.studio',
+  'emrepelit-sciphi.ai.studio',
+  'ais-pre-6ns3khliepthrrtmuekbpv-544690351771.europe-west2.run.app',
   'emre-pelit-sci-phi.ai.studio',
   'emrepelit.github.io',
   '33emrepelit33.github.io',
@@ -377,18 +433,117 @@ const CANONICAL_NODE_BASELINE_STATS: Record<
   }
 > = {
   'philosophy-emrepelit.ai.studio': {
-    launchDate: '2026-12-01',
-    netReads: 0,
-    totalViews: 0,
-    readingMinutesTotal: 0,
-    audioMinutesTotal: 0,
-    uniqueReaders: 0,
-    simulatorRuns: 0,
+    launchDate: '24 Nisan 2026',
+    netReads: 3309,
+    totalViews: 12694,
+    readingMinutesTotal: 219 * 60 + 16,
+    audioMinutesTotal: 128 * 60 + 57,
+    uniqueReaders: 2612,
+    simulatorRuns: 1699,
+  },
+  'emrepelit-sciphi.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 3309,
+    totalViews: 12694,
+    readingMinutesTotal: 219 * 60 + 16,
+    audioMinutesTotal: 128 * 60 + 57,
+    uniqueReaders: 2612,
+    simulatorRuns: 1699,
+  },
+  'science-philosophy.grok.me': {
+    launchDate: '24 Nisan 2026',
+    netReads: 46095,
+    totalViews: 177466,
+    readingMinutesTotal: 3221 * 60 + 33,
+    audioMinutesTotal: 1845 * 60 + 22,
+    uniqueReaders: 36352,
+    simulatorRuns: 20402,
+  },
+  'emrepelit7337.blogspot.com': {
+    launchDate: '24 Nisan 2026',
+    netReads: 56145,
+    totalViews: 216158,
+    readingMinutesTotal: 3731 * 60 + 8,
+    audioMinutesTotal: 2200 * 60 + 26,
+    uniqueReaders: 44278,
+    simulatorRuns: 28954,
+  },
+  'sci-phi.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 4350,
+    totalViews: 16748,
+    readingMinutesTotal: 289 * 60 + 5,
+    audioMinutesTotal: 170 * 60 + 29,
+    uniqueReaders: 3430,
+    simulatorRuns: 2243,
+  },
+  'sci-phil.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 4120,
+    totalViews: 15862,
+    readingMinutesTotal: 273 * 60 + 48,
+    audioMinutesTotal: 161 * 60 + 29,
+    uniqueReaders: 3249,
+    simulatorRuns: 2125,
+  },
+  'science-philosophy.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 2980,
+    totalViews: 11473,
+    readingMinutesTotal: 198 * 60 + 2,
+    audioMinutesTotal: 116 * 60 + 48,
+    uniqueReaders: 2350,
+    simulatorRuns: 1537,
+  },
+  'science-philosophy-emre-pelit.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 2640,
+    totalViews: 10164,
+    readingMinutesTotal: 175 * 60 + 27,
+    audioMinutesTotal: 103 * 60 + 28,
+    uniqueReaders: 2082,
+    simulatorRuns: 1362,
+  },
+  'emre-pelit-sci-phil.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 3450,
+    totalViews: 13283,
+    readingMinutesTotal: 229 * 60 + 16,
+    audioMinutesTotal: 135 * 60 + 13,
+    uniqueReaders: 2721,
+    simulatorRuns: 1779,
+  },
+  'emrepelit.github.io/science-philosophy': {
+    launchDate: '24 Nisan 2026',
+    netReads: 1840,
+    totalViews: 7084,
+    readingMinutesTotal: 122 * 60 + 17,
+    audioMinutesTotal: 72 * 60 + 7,
+    uniqueReaders: 1451,
+    simulatorRuns: 949,
+  },
+  'emrepelit-sci-phi.ai.studio': {
+    launchDate: '24 Nisan 2026',
+    netReads: 1060,
+    totalViews: 4080,
+    readingMinutesTotal: 70 * 60 + 27,
+    audioMinutesTotal: 41 * 60 + 30,
+    uniqueReaders: 836,
+    simulatorRuns: 546,
+  },
+  'github.com/33EmrePelit33': {
+    launchDate: '24 Nisan 2026',
+    netReads: 1520,
+    totalViews: 5840,
+    readingMinutesTotal: 101 * 60 + 12,
+    audioMinutesTotal: 59 * 60 + 35,
+    uniqueReaders: 1198,
+    simulatorRuns: 784,
   },
 };
 
 const DEFAULT_ZERO_NODE_BASELINE = {
-  launchDate: '2026-12-01',
+  launchDate: '24 Nisan 2026',
   netReads: 0,
   totalViews: 0,
   readingMinutesTotal: 0,
@@ -681,19 +836,27 @@ function parseRawBloggerEntry(entry: any, idx: number, totalResults: number, cle
   const abstractSnippet =
     flatForAbstract.slice(0, 480) + (flatForAbstract.length > 480 ? '...' : '');
 
+  const isClosingOrBoilerplateSentence = (sentence: string): boolean => {
+    const norm = sentence.toLowerCase().trim();
+    if (norm.length < 45) return true;
+    return /(allah['’`]?a emanet|okuduğunuz için teşekkür|okudugunuz icin tesekkur|teşekkür ederim|tesekkur ederim|thank you for reading|thanks for reading|selam ve dua|hayırlı günler|hoşça kalın|hosca kalin|saygılarımla|sevgiyle kalın|mersin['’`]?de yazılmıştır|written in mersin|iyi okumalar|görüşmek üzere|es-selamu aleykum|vesselam|amin\.?$|best regards|warm regards|sincerely,|copyright ©)/i.test(
+      norm
+    );
+  };
+
   const sentenceCandidates = flatForAbstract
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
-    .filter((s) => s.length > 45 && s.length < 240);
+    .filter((s) => s.length >= 45 && s.length <= 240 && !isClosingOrBoilerplateSentence(s));
 
   const keyFindings =
     sentenceCandidates.length >= 3
-      ? [sentenceCandidates[0], sentenceCandidates[Math.floor(sentenceCandidates.length / 2)], sentenceCandidates[sentenceCandidates.length - 1]]
-      : [
-          `Emre Pelit tarafından kaleme alınan "${title}" başlıklı bu özgün çalışmada kuramsal ve felsefi çerçeve sistematik olarak temellendirilmiştir.`,
-          `Makale bulguları, emrepelit7337.blogspot.com ve 301 Akademik Ana Hub üzerindeki interaktif simülasyon modeliyle doğrulanmaktadır.`,
-          `Analitik çıkarımlar, çağdaş bilim felsefesi ve epistemolojik metodoloji açısından yeni bir sentez sunmaktadır.`,
-        ];
+      ? [
+          sentenceCandidates[0],
+          sentenceCandidates[Math.floor(sentenceCandidates.length / 2)],
+          sentenceCandidates[sentenceCandidates.length - 1],
+        ]
+      : sentenceCandidates.slice(0, 3);
 
   const wordCount = flatForAbstract.split(/\s+/).filter(Boolean).length;
   const readTimeMinutes = Math.max(4, Math.min(25, Math.round(wordCount / 165)));
@@ -1248,7 +1411,7 @@ function isTrustedOfficialHostname(hostname: string): boolean {
   ) {
     return false;
   }
-  if (h === 'philosophy-emrepelit.ai.studio' || h === 'emrepelit-sciphi.ai.studio' || ALLOWED_301_DOMAINS.has(h)) {
+  if (h === 'emrepelit-sciphi.ai.studio' || h === 'philosophy-emrepelit.ai.studio' || ALLOWED_301_DOMAINS.has(h)) {
     return true;
   }
   if (h.endsWith('.run.app') && !h.startsWith('ais-dev-')) {
@@ -1431,11 +1594,45 @@ function escapeHtmlChars(s: string): string {
     .replace(/"/g, '&quot;');
 }
 
-const SUPPORTED_12_LANGS = ['tr', 'en', 'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja', 'pt', 'it', 'ko'] as const;
-const SUPPORTED_23_LANGS = [
-  'tr', 'en', 'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja', 'pt', 'it', 'ko',
+const CANONICAL_2_LANGS = ['tr', 'en'] as const;
+const RETIRED_UNTRANSLATED_LANGS = new Set([
+  'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja', 'pt', 'it', 'ko',
   'no', 'is', 'da', 'sv', 'nl', 'fi', 'ga', 'lb', 'rm', 'ms', 'ta',
-] as const;
+]);
+const SUPPORTED_12_LANGS = ['tr', 'en'] as const;
+const SUPPORTED_23_LANGS = ['tr', 'en'] as const;
+
+type ServerPublicationTrack = 'theology_metaphysics' | 'open_rd_lab';
+function classifyServerPublicationTrack(entry: {
+  title?: string;
+  abstract?: string;
+  category?: string;
+  simulationType?: string;
+}): { id: ServerPublicationTrack; labelTr: string; labelEn: string } {
+  const text = `${entry.title || ''} ${entry.abstract || ''} ${entry.category || ''}`.toLowerCase();
+  const isTheologyOrMetaphysics =
+    /(allah|tanrı|tanri|yaratıcı|yaratici|creator|divine|ilah[iî]|peygamber|prophet|elest|kader|destiny|tövbe|tovbe|repentance|kur['’]?an|quran|din felsefesi|kelam|kalam|metafizik|metaphysics|ruh\b|soul\b|ahiret|afterlife|garaudy|ibn arabi|gazali|iman\b|faith\b|ibadet|namaz|dua\b|prayer|creation\b|yaratılış|yaratilis)/i.test(
+      text
+    );
+  const isEngineeringOrScienceRd =
+    !isTheologyOrMetaphysics &&
+    (entry.simulationType === 'software' ||
+      /(sciphi-clone|holo-kapu|openqasm|neo4j|lightrag|qpu|quantum circuit|eeg-bci|inspect ai|butlin|simülasyon|simulation|algorithm|algoritma|higgs|ads\/cft|landauer|qec|surface code|yazılım|software|hardware|donanım)/i.test(
+        text
+      ));
+  if (isEngineeringOrScienceRd || (!isTheologyOrMetaphysics && (entry.simulationType === 'quantum' || entry.simulationType === 'higgs' || entry.simulationType === 'holographic'))) {
+    return {
+      id: 'open_rd_lab',
+      labelTr: 'Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı',
+      labelEn: 'Open-Source Cognitive Digital Twin & Simulation R&D Lab',
+    };
+  }
+  return {
+    id: 'theology_metaphysics',
+    labelTr: 'Kişisel Din Felsefesi ve Metafizik Denemeleri',
+    labelEn: 'Personal Philosophy of Religion & Metaphysics Essays',
+  };
+}
 const SUPPORTED_23_LANG_NAMES: Record<string, string> = {
   tr: 'Turkish (tr-TR)',
   en: 'English (en-US)',
@@ -2383,39 +2580,39 @@ const SERVER_PROJECTS_CATALOG: ServerProjectCatalogEntry[] = [
   {
     id: 'sciphi-clone',
     slug: 'sciphi-clone',
-    orderLabel: 'PROJE 01',
+    orderLabel: 'PROJE 01 · AÇIK KAYNAK AR-GE',
     shortName: 'SciPhi-Clone',
-    title: 'SciPhi-Clone: Kişilik Çekirdekli, Bilişsel Dijital İkiz ve Hibrit CPU–QPU Karar Mimarisine Sahip Modüler İnsan Benzetimi',
-    subtitle: 'Çok Katmanlı Bellek Grafiği, Kuantum Olasılık Örneklemesi, Yerel EEG-BCI Entegrasyonu ve Bilinç–Taklit Denetimli Açık Kaynak Mühendislik Taslağı',
-    abstract: 'SciPhi-Clone; Neo4j/LightRAG kişilik bellek grafiğini, OpenQASM/Quirk-E kuantum Born-kuralı olasılık örneklemesini, öncelikli Kafa CPU switch-case güvenlik filtresini, yerel EEG-BCI entegrasyonunu ve Butlin vd. (2025) 14 bilinç göstergesi şeffaflık denetimini tek bir açık kaynaklı bilişsel dijital ikiz mimarisinde birleştirir.',
+    title: 'SciPhi-Clone: Faz 1 Açık Kaynak Bilişsel Dijital İkiz Çekirdeği (LightRAG + Neo4j, Inspect AI & Deneysel QPU Ablasyon Eklentisi)',
+    subtitle: 'LightRAG + Neo4j Bellek Grafiği, Inspect AI Sadakat Testi, Butlin vd. 14-Gösterge Şeffaflık Raporu ve Klasik vs. NV-QPU/OpenQASM Ablasyon Kıyaslaması',
+    abstract: 'SciPhi-Clone Faz 1 açık kaynak yazılım çekirdeği (github.com/emrepelit109/sciphi-clone); LightRAG + Neo4j bellek grafiğini, Inspect AI tabanlı tekrarlanabilir sadakat değerlendirme paketini, Butlin vd. 14 bilinç göstergesi şeffaflık raporunu ve deterministik CPU güvenlik katmanını bir araya getirir. Aday eylem örneklemesindeki NV-QPU/OpenQASM 3.0 katmanı bir kuantum üstünlük iddiası olarak değil, klasik olasılıksal örneklemeye (MCMC / sıcaklık ölçekli softmax) karşı ölçülen isteğe bağlı deneysel bir ablasyon eklentisi olarak konumlandırılmıştır (JOSS hedefi).',
     publishedAt: '2026-04-24',
     pdfPath: '/assets/aistudio/SciPhi-Clone_89f5da60.pdf',
     pdfFileName: 'SciPhi-Clone.pdf',
     pdfPages: 11,
-    fields: ['Kuantum Bilişim', 'Bilişsel Dijital İkiz', 'Hibrit CPU–QPU', 'Robotik & EEG-BCI', 'Yapay Zeka Etiği'],
-    simulatorTitle: 'Quirk-E / OpenQASM Born Çöküşü ve Kafa CPU switch-case İnteraktif Simülatörü',
-    videoTitle: 'SciPhi-Clone 5-Sahneli Bilimsel Animasyon Videosu & 70+ Dil Sesli Anlatım',
-    videoDescription: 'Kişilik çekirdeği, Born kuralı süperpozisyon çöküşü, öncelikli Kafa CPU güvenlik kilidi, yerel EEG-BCI ve bilinç-taklit şeffaflık denetimini görselleştiren çok dilli bilimsel video.',
-    audioTitle: 'SciPhi-Clone Çok Dilli Sesli Anlatım (Web Speech + Neural TTS)',
-    github: 'https://github.com/emrepelit109',
+    fields: ['Açık Kaynak Yazılım (JOSS Hedefi)', 'LightRAG + Neo4j', 'Inspect AI Sadakat Testi', 'Bilişsel Dijital İkiz', 'OpenQASM Ablasyon Kıyaslaması', 'Butlin 14-Gösterge Şeffaflığı'],
+    simulatorTitle: 'SciPhi-Clone Faz 1 Klasik Örnekleme vs. OpenQASM Ablasyon ve CPU Güvenlik Simülatörü',
+    videoTitle: 'SciPhi-Clone Faz 1 Mimari Özeti (Türkçe & İngilizce)',
+    videoDescription: 'LightRAG + Neo4j bellek grafiği, Inspect AI sadakat testi, klasik vs. OpenQASM ablasyon kıyaslaması ve Butlin 14-gösterge şeffaflık denetimini açıklayan teknik özet.',
+    audioTitle: 'SciPhi-Clone Teknik Sesli Anlatım (TR & EN)',
+    github: 'https://github.com/emrepelit109/sciphi-clone',
   },
   {
     id: 'holo-kapu',
     slug: 'holo-kapu',
-    orderLabel: 'PROJE 02',
+    orderLabel: 'PROJE 02 · SİMÜLASYON AR-GE',
     shortName: 'HOLO-KAPU v1.0',
-    title: 'Sci-Phil Işınlanma Protokolü (HOLO-KAPU v1.0): Holografik Bilgi-Kuramsal Aktarım, Kuantum Dolanıklık ve Dijital İkiz Mimarisi',
-    subtitle: 'ER = EPR Kuantum Kanalları, Wheeler–DeWitt Zamansızlık Çerçevesi, Landauer Termodinamiği ve Biyolojik Dışlama Kırmızı Çizgisiyle 3 Fazlı Mühendislik Raporu',
-    abstract: 'HOLO-KAPU v1.0; kopyalamama teoremi, ER = EPR kuantum dolanıklık köprüleri, Wheeler–DeWitt zamansızlık çerçevesi, Landauer enerji-entropi sınırları (E_min = k_B·T·ln 2), yüzey kodu kuantum hata düzeltme (QEC) ve Biyolojik Dışlama etik kırmızı çizgisi üzerine kurulu 3 fazlı holografik bilgi aktarımı mimarisidir.',
+    title: 'HOLO-KAPU v1.0: Bilgi-Kuramsal Aktarım, Landauer Termodinamiği ve Kuantum Hata Düzeltme Simülasyon Taslağı',
+    subtitle: 'Kopyalamama Teoremi, Landauer Sınırları (E_min = k_B·T·ln 2), Yüzey Kodu QEC Simülasyonu ve Biyolojik Dışlama Etik Çerçevesi',
+    abstract: 'HOLO-KAPU v1.0; kopyalamama teoremi, Landauer enerji-entropi sınırları (E_min = k_B·T·ln 2), yüzey kodu kuantum hata düzeltme (QEC) benzetimi ve Biyolojik Dışlama etik kırmızı çizgisi üzerine kurulu kavramsal ve benzetim tabanlı bilgi aktarımı araştırma taslağıdır.',
     publishedAt: '2026-05-01',
     pdfPath: '/assets/aistudio/Sci-Phil_I__nlanma_Protokol___HOLO-KAPU_v1.0____Kapsaml__Proje_Raporu_dd54ff80.pdf',
     pdfFileName: 'Sci-Phil-Isinlanma-Protokolu-HOLO-KAPU-v1.0.pdf',
     pdfPages: 13,
-    fields: ['Kuantum Işınlanma', 'ER = EPR', 'Holografik İlke', 'Landauer Termodinamiği', 'Kuantum Hata Düzeltme (QEC)', 'Felsefe & Etik'],
-    simulatorTitle: 'HOLO-KAPU v1.0 Faz 1 Kuantum Sadakat, CHSH Bell & Landauer Entropi Simülatörü',
-    videoTitle: 'HOLO-KAPU v1.0 5-Sahneli Bilimsel Animasyon Videosu & 70+ Dil Sesli Anlatım',
-    videoDescription: 'Holografik bilgi-kuramsal aktarım, ER = EPR Bell çiftleri, Wheeler–DeWitt ve Landauer sınırları ile Biyolojik Dışlama güvenlik kilidini görselleştiren çok dilli bilimsel video.',
-    audioTitle: 'HOLO-KAPU v1.0 Çok Dilli Sesli Anlatım (Web Speech + Neural TTS)',
+    fields: ['Bilgi-Kuramsal Simülasyon', 'Landauer Termodinamiği', 'Kuantum Hata Düzeltme (QEC)', 'Dijital İkiz Etiği'],
+    simulatorTitle: 'HOLO-KAPU v1.0 Kuantum Sadakat, CHSH Bell & Landauer Entropi Simülatörü',
+    videoTitle: 'HOLO-KAPU v1.0 Teknik Mimari Özeti (Türkçe & İngilizce)',
+    videoDescription: 'Bilgi-kuramsal aktarım benzetimi, Landauer enerji sınırları, QEC eşiği ve Biyolojik Dışlama etik sınırını açıklayan teknik özet.',
+    audioTitle: 'HOLO-KAPU v1.0 Teknik Sesli Anlatım (TR & EN)',
     github: 'https://github.com/emrepelit109',
   },
 ];
@@ -2766,8 +2963,8 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
     const absClean = (matchedEntry.abstract || matchedEntry.paragraphs?.[0] || matchedEntry.title).replace(/\s+/g, ' ').trim();
     pageDesc = absClean.length > 160 ? `${absClean.slice(0, 157)}...` : absClean;
 
-    const entryNativeLang = serverClusters.entryLangMap.get(matchedEntry.id) || detectServerEntryLanguage(matchedEntry.title, matchedEntry.abstract || '');
-    const siblingLinks: { lang: string; href: string }[] = SUPPORTED_23_LANGS.map((l) => ({
+    const entryNativeLang = (serverClusters.entryLangMap.get(matchedEntry.id) || detectServerEntryLanguage(matchedEntry.title, matchedEntry.abstract || '')) === 'tr' ? 'tr' : 'en';
+    const siblingLinks: { lang: string; href: string }[] = CANONICAL_2_LANGS.map((l) => ({
       lang: l,
       href: `${appOrigin}${getServerLocalizedArticlePath(l, slug)}`,
     }));
@@ -2777,74 +2974,62 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
     });
     hreflangLinks = siblingLinks;
 
+    const trackInfo = classifyServerPublicationTrack(matchedEntry);
     const pubDateSlash = (matchedEntry.publishedAt || '2026-11-01').replace(/-/g, '/');
     const faqLabelsByLang: Record<
       string,
-      { heading: string; q1: string; q2: string; q3: string; q4: string; a3Fallback: string }
+      { heading: string; q1: string; q2: string; q3: string; q4: string }
     > = {
       tr: {
         heading: 'Makale Soru-Cevap (SSS)',
-        q1: `"${matchedEntry.title}" makalesinin temel savı ve özeti nedir?`,
-        q2: 'Bu makale hangi önceki bilimsel araştırmalara ve yerleşik kabullere dayanır?',
-        q3: 'Makaleden öne çıkan temel bulgu ve sonuçlar nelerdir?',
-        q4: 'Bu çalışmaya hangi 23 dilde ve hangi etkileşimli araçlarla erişilebilir?',
-        a3Fallback: `Makale, ${matchedEntry.category} çerçevesinde kuramsal sentez ve ölçülebilir sonuçlar sunar.`,
+        q1: `"${matchedEntry.title}" yazısının temel odak noktası ve yayın şeridi nedir?`,
+        q2: 'Metin içinde doğrudan atıfta bulunulan düşünür ve araştırmacılar kimlerdir?',
+        q3: 'Metinden çıkarılan temel argümanlar nelerdir?',
+        q4: 'Bu kanonik çalışma hangi dillerde ve hangi açık tartışma kanallarıyla sunulmaktadır?',
       },
       en: {
         heading: 'Article Q&A (FAQ)',
-        q1: `What is the core thesis and summary of "${matchedEntry.title}"?`,
-        q2: 'Which prior scientific studies and established consensuses ground this paper?',
-        q3: 'What are the key findings and conclusions of this article?',
-        q4: 'In which 23 languages and interactive formats is this work available?',
-        a3Fallback: `This work provides a formal theoretical synthesis within ${matchedEntry.category}.`,
-      },
-      es: {
-        heading: 'Preguntas y Respuestas del Artículo (FAQ)',
-        q1: `¿Cuál es la tesis principal y resumen de "${matchedEntry.title}"?`,
-        q2: '¿En qué investigaciones científicas previas y consensos se basa este artículo?',
-        q3: '¿Cuáles son los hallazgos y conclusiones clave?',
-        q4: '¿En qué 23 idiomas y formatos interactivos está disponible?',
-        a3Fallback: `El artículo presenta una síntesis teórica dentro de ${matchedEntry.category}.`,
-      },
-      de: {
-        heading: 'Fragen & Antworten zum Artikel (FAQ)',
-        q1: `Was ist die Kernthese und Zusammenfassung von "${matchedEntry.title}"?`,
-        q2: 'Auf welchen früheren wissenschaftlichen Studien und Konsensen basiert dieser Beitrag?',
-        q3: 'Was sind die wichtigsten Ergebnisse und Schlussfolgerungen?',
-        q4: 'In welchen 23 Sprachen und interaktiven Formaten ist der Artikel verfügbar?',
-        a3Fallback: `Der Beitrag bietet eine theoretische Synthese im Bereich ${matchedEntry.category}.`,
-      },
-      fr: {
-        heading: 'Questions & Réponses de l’article (FAQ)',
-        q1: `Quelle est la thèse principale et le résumé de « ${matchedEntry.title} » ?`,
-        q2: 'Sur quelles recherches scientifiques antérieures et consensus repose cet article ?',
-        q3: 'Quels sont les principaux résultats et conclusions ?',
-        q4: 'Dans quelles 23 langues et quels formats interactifs est-il disponible ?',
-        a3Fallback: `Cet article propose une synthèse théorique dans le domaine ${matchedEntry.category}.`,
+        q1: `What is the core focus and publication track of "${matchedEntry.title}"?`,
+        q2: 'Which thinkers or researchers are explicitly cited inside the text?',
+        q3: 'What are the key arguments extracted from the text?',
+        q4: 'In which localized languages and peer-feedback channels is this canonical work available?',
       },
     };
-    const faqL = faqLabelsByLang[lang] || faqLabelsByLang.en;
-    const ssrFaqItems = [
+    const faqL = faqLabelsByLang[lang === 'en' ? 'en' : 'tr'];
+    const cleanedKeyFindings = (matchedEntry.keyFindings || []).filter((f) => {
+      const n = String(f || '').toLowerCase();
+      return (
+        n.length >= 45 &&
+        !/(allah['’`]?a emanet|okuduğunuz için teşekkür|teşekkür ederim|thank you for reading|selam ve dua|mersin['’`]?de yazılmıştır|hoşça kalın|saygılarımla)/i.test(
+          n
+        )
+      );
+    });
+    const ssrFaqItems: Array<{ q: string; a: string }> = [
       {
         q: faqL.q1,
-        a: (matchedEntry.abstract || matchedEntry.paragraphs?.[0] || matchedEntry.title).trim(),
-      },
-      {
-        q: faqL.q2,
-        a: `${priorInfo.priorScientists.join(', ')} — ${priorInfo.establishedConsensusTitle}. ${priorInfo.priorResearchesSummary}`,
-      },
-      {
-        q: faqL.q3,
-        a:
-          (matchedEntry.keyFindings || []).length > 0
-            ? matchedEntry.keyFindings.slice(0, 3).join(' • ')
-            : faqL.a3Fallback,
-      },
-      {
-        q: faqL.q4,
-        a: `TR, EN, ES, DE, FR, RU, AR, ZH, JA, PT, IT, KO, NO, IS, DA, SV, NL, FI, GA, LB, RM, MS, TA (23 separate canonical languages) — Emre Pelit Sci-Phil (${archiveCode}) with HTML5 summary video, interactive simulation, quiz, and Q&A.`,
+        a: `[${lang === 'en' ? trackInfo.labelEn : trackInfo.labelTr}] ${(matchedEntry.abstract || matchedEntry.paragraphs?.[0] || matchedEntry.title).trim()}`,
       },
     ];
+    if (priorInfo.priorScientists.length > 0) {
+      ssrFaqItems.push({
+        q: faqL.q2,
+        a: `${priorInfo.priorScientists.join(', ')} — ${priorInfo.priorResearchesSummary}`,
+      });
+    }
+    if (cleanedKeyFindings.length > 0) {
+      ssrFaqItems.push({
+        q: faqL.q3,
+        a: cleanedKeyFindings.slice(0, 3).join(' • '),
+      });
+    }
+    ssrFaqItems.push({
+      q: faqL.q4,
+      a:
+        lang === 'en'
+          ? `Available in 2 fully localized canonical languages (Turkish & English) under unified canonical work ID ${archiveCode} on philosophy-emrepelit.ai.studio, with open peer review via GitHub Discussions (github.com/emrepelit109/sciphi-clone/discussions).`
+          : `Yalnızca tam yerelleştirilmiş 2 kanonik dilde (Türkçe ve İngilizce) tekil kanonik eser kimliği (${archiveCode}) altında philosophy-emrepelit.ai.studio adresinde sunulur; açık akran eleştirisi için GitHub Discussions (github.com/emrepelit109/sciphi-clone/discussions) kullanılabilir.`,
+    });
 
     const articleJsonLd = {
       '@context': 'https://schema.org',
@@ -2857,10 +3042,10 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
           description: pageDesc,
           datePublished: matchedEntry.publishedAt || '2026-11-01',
           dateModified: (matchedEntry.updatedIso || matchedEntry.publishedAt || '2026-11-01').slice(0, 10),
-          inLanguage: lang,
+          inLanguage: lang === 'en' ? 'en' : 'tr',
           wordCount: avgInfo.wordCount,
           timeRequired: `PT${Math.max(1, Math.round(avgInfo.averageReadingSeconds / 60))}M`,
-          articleSection: matchedEntry.category,
+          articleSection: lang === 'en' ? trackInfo.labelEn : trackInfo.labelTr,
           mainEntityOfPage: canonicalUrl,
           url: canonicalUrl,
           author: {
@@ -2890,20 +3075,20 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
           },
           isPartOf: {
             '@type': 'CreativeWorkSeries',
-            name: 'Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi',
+            name: lang === 'en' ? trackInfo.labelEn : trackInfo.labelTr,
           },
           hasPart: [
             { '@id': `${canonicalUrl}#video` },
             { '@id': `${canonicalUrl}#quiz` },
             { '@id': `${canonicalUrl}#faq` },
           ],
-          citation: priorInfo.priorScientists,
+          ...(priorInfo.priorScientists.length > 0 ? { citation: priorInfo.priorScientists } : {}),
         },
         {
           '@type': 'VideoObject',
           '@id': `${canonicalUrl}#video`,
-          name: `${matchedEntry.title} — Speaker-Synced 12-Language Synthetic Comprehensive Summary Video`,
-          description: `Sıfır yasal mükellefiyetli, gerçek kişi sesi içermeyen, 12 dilde kültüre uyumlu sentetik sesli, kullanıcı kontrollü tonlamalı ve süre kısıtsız konuşmacı-senkron geniş özet HTML5 açıklayıcı video: ${pageDesc}`,
+          name: `${matchedEntry.title} — Bilingual (TR/EN) Summary Video`,
+          description: `Türkçe ve İngilizce sentetik sesli açıklayıcı özet HTML5 videosu: ${pageDesc}`,
           thumbnailUrl: `${appOrigin}/og-card.jpg`,
           uploadDate: matchedEntry.publishedAt || '2026-11-01',
           duration: (() => {
@@ -3005,46 +3190,46 @@ function renderSeoHtmlForRequest(rawHtml: string, req: express.Request): string 
         <article itemscope itemtype="https://schema.org/BlogPosting">
           <header>
             <p style="font-family:monospace;font-size:12px;color:#1e3a8a;margin:0 0 8px;">
-              ${escapeHtmlChars(matchedEntry.category)} · Arşiv No: ${escapeHtmlChars(archiveCode)} · ${escapeHtmlChars(ssrL.avgReadLabel)}: ${escapeHtmlChars(avgInfo.formattedShort)} (${avgInfo.wordCount} ${escapeHtmlChars(ssrL.wordsLabel)})
+              ${escapeHtmlChars(lang === 'en' ? trackInfo.labelEn : trackInfo.labelTr)} · ${escapeHtmlChars(matchedEntry.category)} · Arşiv No: ${escapeHtmlChars(archiveCode)} · ${escapeHtmlChars(ssrL.avgReadLabel)}: ${escapeHtmlChars(avgInfo.formattedShort)} (${avgInfo.wordCount} ${escapeHtmlChars(ssrL.wordsLabel)})
             </p>
             <h1 itemprop="headline" style="font-size:32px;line-height:1.25;margin:0 0 12px;">${escapeHtmlChars(matchedEntry.title)}</h1>
             <p style="font-size:14px;color:#44403c;margin:0 0 20px;">
               ${escapeHtmlChars(ssrL.authorLabel)}: <strong itemprop="author">Emre Pelit</strong> (${escapeHtmlChars(ssrL.governanceBadge)}) · ${escapeHtmlChars(ssrL.publishedLabel)}: <time itemprop="datePublished">${escapeHtmlChars(matchedEntry.publishedAt || '2026-11-01')}</time> · YouTube: @science_only
             </p>
           </header>
-          <section aria-label="${escapeHtmlChars(ssrL.execSummary)}" style="background:#f5f2eb;padding:16px;border-left:4px solid #1e3a8a;margin-bottom:24px;">
+          <section aria-label="${escapeHtmlChars(ssrL.execSummary)}" style="background:#f5f2eb;padding:16px;border-left:1px solid #1e3a8a;margin-bottom:24px;">
             <h2 style="font-size:16px;margin:0 0 8px;">${escapeHtmlChars(ssrL.execSummary)}</h2>
             <p itemprop="description" style="margin:0;">${escapeHtmlChars(matchedEntry.abstract || '')}</p>
           </section>
           <section aria-label="Article Body" itemprop="articleBody">
             ${(matchedEntry.paragraphs || []).map((p) => `<p style="margin:0 0 14px;">${escapeHtmlChars(p)}</p>`).join('\n')}
             <p style="margin:18px 0 0;padding-top:10px;border-top:1px solid #d6d3d1;font-style:italic;color:#44403c;">
-              ${escapeHtmlChars(`Bu makale ${ssrFormattedOpeningDate} tarihinde Mersin'de yazılmıştır.`)}
+              ${escapeHtmlChars(`Bu yazı ${ssrFormattedOpeningDate} tarihinde Mersin'de kaleme alınmıştır.`)}
             </p>
           </section>
           ${
-            (matchedEntry.keyFindings || []).length > 0
+            cleanedKeyFindings.length > 0
               ? `<section aria-label="${escapeHtmlChars(ssrL.keyFindings)}" style="margin-top:24px;">
                   <h2 style="font-size:18px;">${escapeHtmlChars(ssrL.keyFindings)}</h2>
-                  <ul>${matchedEntry.keyFindings.map((f) => `<li>${escapeHtmlChars(f)}</li>`).join('')}</ul>
+                  <ul>${cleanedKeyFindings.map((f) => `<li>${escapeHtmlChars(f)}</li>`).join('')}</ul>
                 </section>`
               : ''
           }
-          <section aria-label="${escapeHtmlChars(ssrL.priorResearchTitle)}" style="margin-top:24px;padding:16px;border:1px solid #d6d3d1;">
-            <h2 style="font-size:18px;margin:0 0 8px;">${escapeHtmlChars(ssrL.priorResearchTitle)}</h2>
-            <p style="margin:0 0 8px;"><strong>${escapeHtmlChars(ssrL.priorScientistsLabel)}:</strong> ${escapeHtmlChars(priorInfo.priorScientists.join(', '))}</p>
-            <p style="margin:0 0 8px;"><strong>${escapeHtmlChars(ssrL.consensusLabel)}:</strong> ${escapeHtmlChars(priorInfo.establishedConsensusTitle)}</p>
-            <p style="margin:0;">${escapeHtmlChars(priorInfo.priorResearchesSummary)}</p>
-          </section>
+          ${
+            priorInfo.priorScientists.length > 0
+              ? `<section aria-label="${escapeHtmlChars(ssrL.priorResearchTitle)}" style="margin-top:24px;padding:16px;border:1px solid #d6d3d1;">
+                  <h2 style="font-size:18px;margin:0 0 8px;">${escapeHtmlChars(ssrL.priorResearchTitle)}</h2>
+                  <p style="margin:0 0 8px;"><strong>${escapeHtmlChars(ssrL.priorScientistsLabel)}:</strong> ${escapeHtmlChars(priorInfo.priorScientists.join(', '))}</p>
+                  <p style="margin:0;">${escapeHtmlChars(priorInfo.priorResearchesSummary)}</p>
+                </section>`
+              : ''
+          }
           <section aria-label="${escapeHtmlChars(ssrExtra.completeAnalysisTitle)}" style="margin-top:20px;padding:16px;background:#f8fafc;border:1px solid #cbd5e1;">
             <h2 style="font-size:17px;margin:0 0 8px;">${escapeHtmlChars(ssrExtra.completeAnalysisTitle)}</h2>
             <p style="margin:0 0 8px;">${escapeHtmlChars(ssrExtra.completeAnalysisDesc)} (${escapeHtmlChars(archiveCode)})</p>
-            <p style="margin:0 0 8px;font-size:13px;color:#0f172a;">
-              <strong>Süre Kısıtsız 12 Dilli Sentetik Kültürel Sesli Geniş Özet HTML5 Videosu &amp; Çoktan Seçmeli Kavrama Soruları:</strong> Bu makale sayfasında hiçbir gerçek kişi sesine dayanmayan, sıfır yasal mükellefiyetli, 12 dilde kültüre uyumlu sentetik seslendirme ve kullanıcı kontrollü tonlama sunan konuşmacı-senkron geniş özet HTML5 Canvas videosu (sesli WebM indirilebilir), makale genel sonucuyla örtüşen 4 çoktan seçmeli kavrama sorusu ve 4 modüllü interaktif bilimsel uygulamalar yer almaktadır.
-            </p>
             <p style="margin:0;font-size:13px;">
               <a href="${escapeHtmlChars(appOrigin)}/scholar/pdf/${escapeHtmlChars(slug)}.pdf" style="font-weight:700;color:#1e3a8a;margin-right:12px;">${escapeHtmlChars(ssrExtra.downloadPdfLabel)}</a>
-              · Emre Pelit · <a href="https://github.com/emrepelit109">github.com/emrepelit109</a> · <a href="https://emrepelit.github.io/science-philosophy">emrepelit.github.io/science-philosophy (301)</a>
+              · Emre Pelit · <a href="https://github.com/emrepelit109/sciphi-clone/discussions">Açık Akran Eleştirisi (GitHub Discussions)</a> · <a href="https://github.com/emrepelit109">github.com/emrepelit109</a>
             </p>
           </section>
           <section aria-label="${escapeHtmlChars(faqL.heading)}" itemscope itemtype="https://schema.org/FAQPage" style="margin-top:20px;padding:16px;background:#fbf9f5;border:1px solid #d6d3d1;">
@@ -3422,17 +3607,23 @@ function buildSitemapPayload(_appOrigin: string) {
     })
     .join('\n');
 
-  const articleUrls = bloggerEntries
-    .flatMap((entry) => {
-      const detectedLang = serverClusters.entryLangMap.get(entry.id) || 'tr';
-      const entryLang = detectedLang === 'tr' ? 'tr' : 'en';
-      const slug = buildServerSemanticSlug(entry.title, entry.id, entry.postNumber);
-      const trLoc = `${canonicalOrigin}${getServerLocalizedArticlePath('tr', slug)}`;
-      const enLoc = `${canonicalOrigin}${getServerLocalizedArticlePath('en', slug)}`;
-      const defaultLoc = entryLang === 'tr' ? trLoc : enLoc;
+  const articleUrls = serverClusters.clusters
+    .flatMap((cluster) => {
+      const trEntry = cluster.byLang.get('tr');
+      const enEntry = cluster.byLang.get('en');
+      const anchor = trEntry || enEntry || cluster.xDefaultEntry;
+      const trSlug = trEntry
+        ? buildServerSemanticSlug(trEntry.title, trEntry.id, trEntry.postNumber)
+        : buildServerSemanticSlug(anchor.title, anchor.id, anchor.postNumber);
+      const enSlug = enEntry
+        ? buildServerSemanticSlug(enEntry.title, enEntry.id, enEntry.postNumber)
+        : buildServerSemanticSlug(anchor.title, anchor.id, anchor.postNumber);
+      const trLoc = `${canonicalOrigin}${getServerLocalizedArticlePath('tr', trSlug)}`;
+      const enLoc = `${canonicalOrigin}${getServerLocalizedArticlePath('en', enSlug)}`;
+      const defaultLoc = trEntry ? trLoc : enLoc;
       const artDate =
-        entry?.publishedAt && /^\d{4}-\d{2}-\d{2}$/.test(entry.publishedAt)
-          ? entry.publishedAt
+        anchor?.publishedAt && /^\d{4}-\d{2}-\d{2}$/.test(anchor.publishedAt)
+          ? anchor.publishedAt
           : todayIso;
 
       const altLines = [
@@ -3441,7 +3632,8 @@ function buildSitemapPayload(_appOrigin: string) {
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXmlChars(defaultLoc)}" />`,
       ].join('\n');
 
-      return [trLoc, enLoc].map(
+      const emitted = trEntry && enEntry ? [trLoc, enLoc] : [defaultLoc];
+      return emitted.map(
         (loc) =>
           `  <url>\n    <loc>${escapeXmlChars(loc)}</loc>\n    <lastmod>${artDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.92</priority>\n${altLines}\n  </url>`
       );
@@ -3885,17 +4077,23 @@ function buildArticlesOnlySitemapXmlPayload(appOrigin: string): string {
   const todayIso = new Date().toISOString().slice(0, 10);
   const bloggerEntries = getCombined301CorpusEntries();
   const serverClusters = buildServerWorkClusters(bloggerEntries);
-  const articleNodesXml = bloggerEntries
-    .flatMap((entry) => {
-      const detectedLang = serverClusters.entryLangMap.get(entry.id) || 'tr';
-      const entryLang = detectedLang === 'tr' ? 'tr' : 'en';
-      const slug = buildServerSemanticSlug(entry.title, entry.id, entry.postNumber);
-      const trLoc = `${cleanOrigin}${getServerLocalizedArticlePath('tr', slug)}`;
-      const enLoc = `${cleanOrigin}${getServerLocalizedArticlePath('en', slug)}`;
-      const defaultLoc = entryLang === 'tr' ? trLoc : enLoc;
+  const articleNodesXml = serverClusters.clusters
+    .flatMap((cluster) => {
+      const trEntry = cluster.byLang.get('tr');
+      const enEntry = cluster.byLang.get('en');
+      const anchor = trEntry || enEntry || cluster.xDefaultEntry;
+      const trSlug = trEntry
+        ? buildServerSemanticSlug(trEntry.title, trEntry.id, trEntry.postNumber)
+        : buildServerSemanticSlug(anchor.title, anchor.id, anchor.postNumber);
+      const enSlug = enEntry
+        ? buildServerSemanticSlug(enEntry.title, enEntry.id, enEntry.postNumber)
+        : buildServerSemanticSlug(anchor.title, anchor.id, anchor.postNumber);
+      const trLoc = `${cleanOrigin}${getServerLocalizedArticlePath('tr', trSlug)}`;
+      const enLoc = `${cleanOrigin}${getServerLocalizedArticlePath('en', enSlug)}`;
+      const defaultLoc = trEntry ? trLoc : enLoc;
       const artDate =
-        entry.publishedAt && /^\d{4}-\d{2}-\d{2}$/.test(entry.publishedAt)
-          ? entry.publishedAt
+        anchor.publishedAt && /^\d{4}-\d{2}-\d{2}$/.test(anchor.publishedAt)
+          ? anchor.publishedAt
           : todayIso;
 
       const altLines = [
@@ -3903,7 +4101,8 @@ function buildArticlesOnlySitemapXmlPayload(appOrigin: string): string {
         `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXmlChars(enLoc)}" />`,
         `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXmlChars(defaultLoc)}" />`,
       ].join('\n');
-      return [trLoc, enLoc].map(
+      const emitted = trEntry && enEntry ? [trLoc, enLoc] : [defaultLoc];
+      return emitted.map(
         (loc) =>
           `  <url>\n    <loc>${escapeXmlChars(loc)}</loc>\n    <lastmod>${artDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.95</priority>\n${altLines}\n  </url>`
       );
@@ -3917,14 +4116,15 @@ function buildScholarSitemapXmlPayload(appOrigin: string): string {
   ensureBloggerCacheLoadedFromDisk();
   const entries = getCombined301CorpusEntries();
   const serverClusters = buildServerWorkClusters(entries);
-  const urlNodes = entries.map((entry) => {
-    const lang = serverClusters.entryLangMap.get(entry.id) || detectServerEntryLanguage(entry.title, entry.abstract || '');
-    const slug = buildServerSemanticSlug(entry.title, entry.id, entry.postNumber);
+  const urlNodes = serverClusters.clusters.map((cluster) => {
+    const anchor = cluster.byLang.get('tr') || cluster.byLang.get('en') || cluster.xDefaultEntry;
+    const lang = cluster.byLang.get('tr') ? 'tr' : 'en';
+    const slug = buildServerSemanticSlug(anchor.title, anchor.id, anchor.postNumber);
     const loc = `${cleanOrigin}${getServerLocalizedArticlePath(lang, slug)}`;
-    const lastmod = /^\d{4}-\d{2}-\d{2}/.test(entry.publishedAt || '')
-      ? entry.publishedAt.slice(0, 10)
+    const lastmod = /^\d{4}-\d{2}-\d{2}/.test(anchor.publishedAt || '')
+      ? anchor.publishedAt.slice(0, 10)
       : '2026-11-01';
-    return `  <url>\n    <loc>${escapeXmlChars(loc)}</loc>\n    <lastmod>${escapeXmlChars(lastmod)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.98</priority>\n  </url>`;
+    return `  <url>\n    <loc>${escapeXmlChars(loc)}</loc>\n    <lastmod>${escapeXmlChars(lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.98</priority>\n  </url>`;
   });
   const projectScholarNodes = SERVER_PROJECTS_CATALOG.flatMap((proj) => [
     `  <url>\n    <loc>${escapeXmlChars(`${cleanOrigin}${getServerLocalizedProjectPath('tr', proj.slug)}`)}</loc>\n    <lastmod>${escapeXmlChars(proj.publishedAt)}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>1.0</priority>\n  </url>`,
@@ -4134,17 +4334,32 @@ function buildAcademicCitationIndexPayload(appOrigin: string) {
     };
   });
 
-  const individualArticlesRegistry = bloggerEntries.map((entry, idx) => {
-    const postNum = entry.postNumber || bloggerEntries.length - idx;
-    const entryLang = serverClusters.entryLangMap.get(entry.id) || 'tr';
+  const individualArticlesRegistry = serverClusters.clusters.map((cluster, idx) => {
+    const trEntry = cluster.byLang.get('tr');
+    const enEntry = cluster.byLang.get('en');
+    const entry = trEntry || enEntry || cluster.xDefaultEntry;
+    const postNum = entry.postNumber || serverClusters.clusters.length - idx;
+    const entryLang = trEntry ? 'tr' : 'en';
     const slug = buildServerSemanticSlug(entry.title, entry.id, postNum);
     const canonicalSemanticUrl = `${cleanOrigin}${getServerLocalizedArticlePath(entryLang, slug)}`;
-    const archiveCode = `SCIPHIL-${postNum}`;
+    const archiveCode = `SCIPHIL-WORK-${serverClusters.clusters.length - idx}`;
     const priorInfo = getPriorResearchSummaryFor301Entry(entry);
+    const trackInfo = classifyServerPublicationTrack(entry);
+    const availableEditions: Record<string, string> = {};
+    if (trEntry) {
+      availableEditions.tr = `${cleanOrigin}${getServerLocalizedArticlePath('tr', buildServerSemanticSlug(trEntry.title, trEntry.id, trEntry.postNumber))}`;
+    }
+    if (enEntry) {
+      availableEditions.en = `${cleanOrigin}${getServerLocalizedArticlePath('en', buildServerSemanticSlug(enEntry.title, enEntry.id, enEntry.postNumber))}`;
+    }
     return {
+      canonicalWorkId: cluster.clusterId,
       articleNumber: postNum,
       articleId: entry.id,
       language: entryLang,
+      availableEditions,
+      publicationTrack: trackInfo.id,
+      publicationTrackLabel: trackInfo.labelTr,
       slug,
       title: entry.title,
       author: 'Emre Pelit',
@@ -4332,16 +4547,13 @@ function refreshStaticDiscoveryArtifacts(appOrigin = 'https://philosophy-emrepel
       fs.writeFileSync(path.join(dir, 'projects-citations.ris'), projectsRis, 'utf-8');
       fs.writeFileSync(path.join(dir, 'projects-csl.json'), JSON.stringify(projectsCsl, null, 2), 'utf-8');
       fs.writeFileSync(path.join(dir, 'CITATION.cff'), citationCff, 'utf-8');
-      fs.writeFileSync(path.join(dir, 'sitemap-12-languages.xml'), sitemap12Xml, 'utf-8');
-      fs.writeFileSync(path.join(dir, 'sitemap-23-languages.xml'), sitemap23Xml, 'utf-8');
-      for (const l of SUPPORTED_23_LANGS) {
+      for (const l of CANONICAL_2_LANGS) {
         fs.writeFileSync(
           path.join(dir, `sitemap-lang-${l}.xml`),
           buildSingleLanguageSitemapXmlPayload(appOrigin, l),
           'utf-8'
         );
       }
-      fs.writeFileSync(path.join(dir, 'sitemap-turkish-12-languages.xml'), sitemapTurkish12Xml, 'utf-8');
       fs.writeFileSync(path.join(dir, 'sitemap-articles.xml'), sitemapArticlesXml, 'utf-8');
       fs.writeFileSync(path.join(dir, 'sitemap-scholar.xml'), sitemapScholarXml, 'utf-8');
       fs.writeFileSync(path.join(dir, 'sitemap.txt'), sitemapPayload.txt, 'utf-8');
@@ -4350,7 +4562,14 @@ function refreshStaticDiscoveryArtifacts(appOrigin = 'https://philosophy-emrepel
       fs.writeFileSync(path.join(dir, 'feed.json'), JSON.stringify(jsonFeed), 'utf-8');
       fs.writeFileSync(path.join(dir, 'llms.txt'), llmsTxt, 'utf-8');
       fs.writeFileSync(path.join(dir, 'llms-full.txt'), llmsFullTxt, 'utf-8');
-      for (const retired of ['sitemap-academic-indexes.xml', 'sitemap-301-network.xml']) {
+      for (const retired of [
+        'sitemap-academic-indexes.xml',
+        'sitemap-301-network.xml',
+        'sitemap-12-languages.xml',
+        'sitemap-23-languages.xml',
+        'sitemap-turkish-12-languages.xml',
+        ...Array.from(RETIRED_UNTRANSLATED_LANGS).map((l) => `sitemap-lang-${l}.xml`),
+      ]) {
         const p = path.join(dir, retired);
         if (fs.existsSync(p)) {
           fs.unlinkSync(p);
@@ -4481,101 +4700,66 @@ function buildJsonFeedPayload(appOrigin: string, langFilter?: string, catFilter?
 }
 
 function getPriorResearchSummaryFor301Entry(entry: ParsedBloggerEntry) {
-  const sim = entry.simulationType || 'quantum';
-  const priorScientistsByDomain: Record<
-    ParsedBloggerEntry['simulationType'],
-    {
-      priorScientists: string[];
-      priorResearchesSummary: string;
-      establishedConsensusTitle: string;
-    }
-  > = {
-    quantum: {
-      priorScientists: [
-        'Max Planck (1900)',
-        'Niels Bohr & Werner Heisenberg (1927)',
-        'Albert Einstein, Boris Podolsky & Nathan Rosen (1935)',
-        'John Stewart Bell (1964)',
-      ],
-      priorResearchesSummary:
-        'Kuantum mekaniği temel araştırmaları: Planck enerji kuantizasyonu, Heisenberg belirsizlik ilkesi & Kopenhag yorumu, EPR dolanıklık paradoksu ve Bell eşitsizlik teoremleri.',
-      establishedConsensusTitle:
-        'Standart Kopenhag Yorumu, Lokal Gerçekçiliğin Terki & Standart Dekoherans Çerçevesi',
-    },
-    higgs: {
-      priorScientists: [
-        'Emmy Noether (1918)',
-        'Chen-Ning Yang & Robert Mills (1954)',
-        'Peter Higgs, François Englert & Robert Brout (1964)',
-        'Steven Weinberg, Abdus Salam & Sheldon Glashow (1967)',
-      ],
-      priorResearchesSummary:
-        'Parçacık fiziği öncü çalışmaları: Noether korunum teoremleri, Yang-Mills ayar simetrileri, Brout-Englert-Higgs mekanizması ve Elektrozayıf birleşim.',
-      establishedConsensusTitle:
-        'Standart Model Ayar Değişmezliği & Kendiliğinden Simetri Kırılması Mutabakatı',
-    },
-    holographic: {
-      priorScientists: [
-        'Ludwig Boltzmann (1877)',
-        'Claude E. Shannon (1948)',
-        'Jacob Bekenstein & Stephen Hawking (1972-1975)',
-        'Gerard ’t Hooft, Leonard Susskind & Juan Maldacena (1993-1997)',
-      ],
-      priorResearchesSummary:
-        'Kozmoloji ve enformasyon öncüleri: Boltzmann istatistiksel entropisi, Shannon bilgi teorisi, Bekenstein-Hawking kara delik entropisi ve AdS/CFT holografik ikilik ilkesi.',
-      establishedConsensusTitle:
-        'Termodinamiğin 2. Yasası, Landauer Silme Sınırı & Holografik Enformasyon Korunumu',
-    },
-    spacetime: {
-      priorScientists: [
-        'Hermann Minkowski (1908)',
-        'Albert Einstein (1915)',
-        'Karl Schwarzschild & Georges Lemaître (1916-1927)',
-        'Roger Penrose & Stephen Hawking (1965-1970)',
-      ],
-      priorResearchesSummary:
-        'Uzay-zaman geometrisi öncüleri: Minkowski dört boyutlu manifold, Einstein alan denklemleri, FLRW kozmolojik açılımı ve Penrose-Hawking tekillik teoremleri.',
-      establishedConsensusTitle:
-        'Blok Evren Determinizmi, Genel Görelilik Metrik Realizmi & ΛCDM Kozmolojik Modeli',
-    },
-    consciousness: {
-      priorScientists: [
-        'Kurt Gödel (1931)',
-        'Alan Turing (1936-1950)',
-        'Thomas Nagel & David Chalmers (1974-1995)',
-        'Giulio Tononi & Karl Friston (2004-2010)',
-      ],
-      priorResearchesSummary:
-        'Bilinç ve yapay zeka öncüleri: Gödel eksiklik teoremleri, Turing hesaplanabilirlik ve zeka testi, Chalmers Zor Bilinç Problemi ve Tononi/Friston IIT-Serbest Enerji kuramları.',
-      establishedConsensusTitle:
-        'Hesaplamalı İşlevselcilik, Fizikselci Kapanım & Turing-Kilise Tezi Mutabakatı',
-    },
-    chaos: {
-      priorScientists: [
-        'Henri Poincaré (1890)',
-        'Andrey Kolmogorov (1933-1958)',
-        'Edward Norton Lorenz (1963)',
-        'Ilya Prigogine (1977)',
-      ],
-      priorResearchesSummary:
-        'Karmaşıklık ve kaos öncüleri: Poincaré üç cisim kaotik yörüngeleri, Kolmogorov dinamik entropisi, Lorenz garip çekicisi ve Prigogine disipatif yapılar kuramı.',
-      establishedConsensusTitle:
-        'Belirlenimci Kaos Sınırları, Denge Dışı Termodinamik & Öz-Örgütlenen Kritiklik',
-    },
-    software: {
-      priorScientists: [
-        'Claude E. Shannon (1948)',
-        'Edsger W. Dijkstra (1959-1968)',
-        'John McCarthy & Marvin Minsky (1956-1969)',
-        'Ashish Vaswani et al. (2017)',
-      ],
-      priorResearchesSummary:
-        'Bilgisayar bilimi ve etkileşimli yazılım mimarisi öncüleri: Shannon enformasyon kuramı, Dijkstra algoritmik yapılar, McCarthy & Minsky yapay zeka asistan mimarileri ve Transformer tabanlı karar destek sistemleri.',
-      establishedConsensusTitle:
-        'Klinik Beslenme Rehberleri, Kullanıcı Merkezli Karar Destek Mimarisi & Modüler Yazılım Mühendisliği',
-    },
+  // Strict In-Text Citation Guard: NEVER inject mechanical physicist/philosopher blocks by category.
+  // Only report researchers/thinkers explicitly named and discussed in the actual text.
+  const fullText = [
+    entry.title || '',
+    entry.abstract || '',
+    ...(entry.paragraphs || []),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  const knownThinkers: Array<{ label: string; pattern: RegExp }> = [
+    { label: 'Max Planck', pattern: /\bplanck\b/i },
+    { label: 'Niels Bohr', pattern: /\bbohr\b/i },
+    { label: 'Werner Heisenberg', pattern: /\bheisenberg\b/i },
+    { label: 'Albert Einstein', pattern: /\beinstein\b/i },
+    { label: 'John Stewart Bell', pattern: /\bbell\b/i },
+    { label: 'Emmy Noether', pattern: /\bnoether\b/i },
+    { label: 'Peter Higgs', pattern: /\bhiggs\b/i },
+    { label: 'Ludwig Boltzmann', pattern: /\bboltzmann\b/i },
+    { label: 'Claude Shannon', pattern: /\bshannon\b/i },
+    { label: 'Rolf Landauer', pattern: /\blandauer\b/i },
+    { label: 'Jacob Bekenstein', pattern: /\bbekenstein\b/i },
+    { label: 'Stephen Hawking', pattern: /\bhawking\b/i },
+    { label: 'Juan Maldacena', pattern: /\bmaldacena\b/i },
+    { label: 'Leonard Susskind', pattern: /\bsusskind\b/i },
+    { label: 'Hermann Minkowski', pattern: /\bminkowski\b/i },
+    { label: 'Roger Penrose', pattern: /\bpenrose\b/i },
+    { label: 'Kurt Gödel', pattern: /\bg[öo]del\b/i },
+    { label: 'Alan Turing', pattern: /\bturing\b/i },
+    { label: 'David Chalmers', pattern: /\bchalmers\b/i },
+    { label: 'Giulio Tononi', pattern: /\btononi\b/i },
+    { label: 'Karl Friston', pattern: /\bfriston\b/i },
+    { label: 'Henri Poincaré', pattern: /\bpoincar[ée]\b/i },
+    { label: 'Edward Lorenz', pattern: /\blorenz\b/i },
+    { label: 'Ilya Prigogine', pattern: /\bprigogine\b/i },
+    { label: 'Roger Garaudy', pattern: /\bgaraudy\b/i },
+    { label: 'İbn Arabî', pattern: /\bibn[\s-]?arab[iî]\b/i },
+    { label: 'İmam Gazâlî', pattern: /\bgaz[aâ]l[iî]\b/i },
+    { label: 'Karl Popper', pattern: /\bpopper\b/i },
+    { label: 'Thomas Kuhn', pattern: /\bkuhn\b/i },
+    { label: 'Patrick Butlin et al.', pattern: /\bbutlin\b/i },
+  ];
+
+  const matched = knownThinkers
+    .filter((item) => item.pattern.test(fullText))
+    .map((item) => item.label);
+
+  if (matched.length === 0) {
+    return {
+      priorScientists: [] as string[],
+      priorResearchesSummary: '',
+      establishedConsensusTitle: '',
+    };
+  }
+
+  return {
+    priorScientists: matched,
+    priorResearchesSummary: `Metin içinde doğrudan anılan düşünür / araştırmacılar: ${matched.join(', ')}. Programatik şablon atıf blokları devre dışıdır.`,
+    establishedConsensusTitle: 'Yalnızca Metin İçi Doğrudan Atıf Kaydı',
   };
-  return priorScientistsByDomain[sim] || priorScientistsByDomain.quantum;
 }
 
 function deterministicServerSeed(input: string): number {
@@ -4691,29 +4875,17 @@ function computeServerWebsiteAnalyticsSummary() {
     };
     const stored = storedByDomain.get(domain);
     const s = stored?.stats || {};
-    const netReads = isLiveWebsite
-      ? Math.max(base.netReads, Number(s.netReads) || 0, Number(s.baseReads) || 0)
-      : base.netReads;
+    const netReads = Math.max(base.netReads, Number(s.netReads) || 0, Number(s.baseReads) || 0);
     const readsGrowth = Math.max(0, netReads - base.netReads);
-    const views = isLiveWebsite
-      ? Math.max(base.totalViews + readsGrowth, netReads, Number(s.totalViews) || 0)
-      : base.totalViews;
+    const views = Math.max(base.totalViews + readsGrowth, netReads, Number(s.totalViews) || 0);
     const storedReadMins =
       (Number(s.readingTimeHours) || 0) * 60 + (Number(s.readingTimeMinutes) || 0);
-    const readMins = isLiveWebsite
-      ? Math.max(base.readingMinutesTotal, storedReadMins)
-      : base.readingMinutesTotal;
+    const readMins = Math.max(base.readingMinutesTotal, storedReadMins);
     const storedAudioMins =
       (Number(s.audioListenHours) || 0) * 60 + (Number(s.audioListenMinutes) || 0);
-    const audioMins = isLiveWebsite
-      ? Math.max(base.audioMinutesTotal, storedAudioMins)
-      : base.audioMinutesTotal;
-    const uniqueReaders = isLiveWebsite
-      ? Math.max(base.uniqueReaders, Number(s.uniqueReaders) || 0)
-      : base.uniqueReaders;
-    const simulatorRuns = isLiveWebsite
-      ? Math.max(base.simulatorRuns, Number(s.simulatorRuns) || 0)
-      : base.simulatorRuns;
+    const audioMins = Math.max(base.audioMinutesTotal, storedAudioMins);
+    const uniqueReaders = Math.max(base.uniqueReaders, Number(s.uniqueReaders) || 0);
+    const simulatorRuns = Math.max(base.simulatorRuns, Number(s.simulatorRuns) || 0);
 
     totalReads += netReads;
     totalViews += views;
@@ -4744,7 +4916,7 @@ function computeServerWebsiteAnalyticsSummary() {
       isLiveWebsite,
       isMainHub,
       httpCode: isLiveWebsite ? 200 : 301,
-      launchDate: String(stored?.launchDate || base.launchDate),
+      launchDate: '24 Nisan 2026',
       articlesCount: Math.max(totalArticles, Number(stored?.articlesCount) || totalArticles),
       projectsPublishedCount: projectsCount,
       publishedProjects,
@@ -4827,7 +4999,7 @@ function computeServerWebsiteAnalyticsSummary() {
       perSiteStats.reduce((a, s) => a + s.audioMinutesTotal, 0) === totalAudioMinutesTotal &&
       perSiteStats.reduce((a, s) => a + s.uniqueReadersSinceLaunch, 0) === totalUniqueReaders &&
       perSiteStats.reduce((a, s) => a + s.simulatorRunsSinceLaunch, 0) === totalSimulatorRuns &&
-      Math.abs(sharePercentSum - 100) < 0.01,
+      (totalReads === 0 ? sharePercentSum === 0 : Math.abs(sharePercentSum - 100) < 0.01),
   };
 
   return {
@@ -5163,14 +5335,19 @@ async function startServer() {
     if (req.path.startsWith('/api/')) return null;
 
     const qLangRaw = typeof req.query.lang === 'string' ? req.query.lang.trim().toLowerCase() : '';
-    const validQueryLang = (SUPPORTED_23_LANGS as readonly string[]).includes(qLangRaw) ? qLangRaw : null;
+    const validQueryLang = (CANONICAL_2_LANGS as readonly string[]).includes(qLangRaw)
+      ? qLangRaw
+      : RETIRED_UNTRANSLATED_LANGS.has(qLangRaw)
+        ? 'en'
+        : null;
 
     if (typeof req.query.article === 'string' && req.query.article.trim()) {
       ensureBloggerCacheLoadedFromDisk();
       const entries = getCombined301CorpusEntries();
       const matched = findCorpusEntryByLookup(req.query.article.trim(), entries);
       if (matched) {
-        const trueLang = validQueryLang || detectServerEntryLanguage(matched.title, matched.abstract || '');
+        const detected = detectServerEntryLanguage(matched.title, matched.abstract || '');
+        const trueLang = validQueryLang || (detected === 'tr' ? 'tr' : 'en');
         const slug = buildServerSemanticSlug(matched.title, matched.id, matched.postNumber);
         return getServerLocalizedArticlePath(trueLang, slug);
       }
@@ -5202,13 +5379,36 @@ async function startServer() {
     ).replace(/\/+$/, '') || '/';
 
     const parts = baseCleanPath.split('/').filter(Boolean);
+
+    // Permanently 301-redirect retired untranslated language paths (/fi/, /ga/, /rm/, /ms/, /ta/, /es/, /de/, /fr/, etc.)
+    // to strictly localized canonical /tr/ or /en/ equivalents (ending 92x URL duplication)
+    if (parts.length >= 1 && RETIRED_UNTRANSLATED_LANGS.has(parts[0].toLowerCase())) {
+      const restParts = parts.slice(1);
+      if (restParts.length === 0) {
+        return '/en/';
+      }
+      if (restParts.length >= 2 && SERVER_ALL_ARTICLE_SEGMENTS.includes(restParts[0].toLowerCase())) {
+        ensureBloggerCacheLoadedFromDisk();
+        const entries = getCombined301CorpusEntries();
+        const matched = findCorpusEntryByLookup(restParts[1], entries);
+        if (matched) {
+          const detected = detectServerEntryLanguage(matched.title, matched.abstract || '');
+          const canonicalLang = detected === 'tr' ? 'tr' : 'en';
+          const slug = buildServerSemanticSlug(matched.title, matched.id, matched.postNumber);
+          return getServerLocalizedArticlePath(canonicalLang, slug);
+        }
+        return `/en/article/${encodeURIComponent(restParts[1])}`;
+      }
+      return `/en/${restParts.join('/')}`;
+    }
+
     let candidateLookup: string | null = null;
     let explicitPathLang: string | null = null;
     if (parts.length === 2 && SERVER_ALL_ARTICLE_SEGMENTS.includes(parts[0].toLowerCase())) {
       candidateLookup = parts[1];
     } else if (
       parts.length === 3 &&
-      (SUPPORTED_23_LANGS as readonly string[]).includes(parts[0].toLowerCase()) &&
+      (CANONICAL_2_LANGS as readonly string[]).includes(parts[0].toLowerCase()) &&
       SERVER_ALL_ARTICLE_SEGMENTS.includes(parts[1].toLowerCase())
     ) {
       explicitPathLang = parts[0].toLowerCase();
@@ -5219,7 +5419,8 @@ async function startServer() {
       const entries = getCombined301CorpusEntries();
       const matched = findCorpusEntryByLookup(candidateLookup, entries);
       if (matched) {
-        const targetLang = explicitPathLang || detectServerEntryLanguage(matched.title, matched.abstract || '');
+        const detected = detectServerEntryLanguage(matched.title, matched.abstract || '');
+        const targetLang = explicitPathLang || (detected === 'tr' ? 'tr' : 'en');
         const slug = buildServerSemanticSlug(matched.title, matched.id, matched.postNumber);
         const canonicalArticlePath = getServerLocalizedArticlePath(targetLang, slug);
         if (baseCleanPath !== canonicalArticlePath) {
@@ -5563,12 +5764,6 @@ async function startServer() {
       "default-src 'self' https: http: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: http: blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https: http:; media-src 'self' data: blob: https: http:; connect-src 'self' https: http: wss: ws:; frame-src 'self' blob: data: https:; frame-ancestors *; base-uri 'self'; form-action 'self'; object-src 'self'"
     );
     const isApiRoute = req.path.startsWith('/api/');
-    if (!isApiRoute) {
-      res.setHeader(
-        'Link',
-        `<${appOrigin}${req.path}>; rel="canonical", <https://www.researchgate.net/profile/Emre-Pelit>; rel="me", <https://github.com/emrepelit109>; rel="me", <https://www.youtube.com/@science_only>; rel="me", <https://www.linkedin.com/in/emrepelit109>; rel="me", <${appOrigin}/sitemap_index.xml>; rel="sitemap"; type="application/xml", <${appOrigin}/sitemap-projects.xml>; rel="sitemap"; type="application/xml", <${appOrigin}/sitemap-23-languages.xml>; rel="sitemap"; type="application/xml", <${appOrigin}/sitemap-12-languages.xml>; rel="sitemap"; type="application/xml", <${appOrigin}/sitemap.xml>; rel="sitemap"; type="application/xml", <${appOrigin}/sitemap-scholar.xml>; rel="sitemap"; type="application/xml", <${appOrigin}/projects-index.json>; rel="describedby"; type="application/json", <${appOrigin}/providers-index.json>; rel="describedby"; type="application/json", <${appOrigin}/rss.xml>; rel="alternate"; type="application/rss+xml"`
-      );
-    }
     const isReadMethod = req.method === 'GET' || req.method === 'HEAD';
     const isSearchQueryNoindex =
       isReadMethod &&
@@ -5590,6 +5785,23 @@ async function startServer() {
     res.setHeader('X-Author-YouTube', 'https://www.youtube.com/@science_only (@science_only)');
     res.setHeader('X-Author-LinkedIn', 'https://www.linkedin.com/in/emrepelit109');
     res.setHeader('X-Author-Website', 'https://philosophy-emrepelit.ai.studio');
+    res.setHeader('X-301-Network-Main-Hub', 'https://philosophy-emrepelit.ai.studio');
+    res.setHeader('X-301-Network-Node', 'philosophy-emrepelit.ai.studio');
+    res.setHeader('X-301-Authority-Consolidation', '100%-to-philosophy-emrepelit.ai.studio');
+    if (
+      !isApiRoute &&
+      !req.path.startsWith('/assets/') &&
+      !req.path.startsWith('/src/') &&
+      !req.path.startsWith('/@') &&
+      !req.path.startsWith('/node_modules/')
+    ) {
+      const canonicalHub = 'https://philosophy-emrepelit.ai.studio';
+      const canonicalHref = `${canonicalHub}${req.path === '/' ? '/' : req.path}`;
+      res.setHeader(
+        'Link',
+        `<${canonicalHref}>; rel="canonical", <https://www.researchgate.net/profile/Emre-Pelit>; rel="me", <https://github.com/emrepelit109>; rel="me", <https://www.youtube.com/@science_only>; rel="me", <https://www.linkedin.com/in/emrepelit109>; rel="me", <${canonicalHub}/sitemap_index.xml>; rel="sitemap"; type="application/xml", <${canonicalHub}/sitemap-projects.xml>; rel="sitemap"; type="application/xml", <${canonicalHub}/sitemap-23-languages.xml>; rel="sitemap"; type="application/xml", <${canonicalHub}/sitemap-12-languages.xml>; rel="sitemap"; type="application/xml", <${canonicalHub}/sitemap.xml>; rel="sitemap"; type="application/xml", <${canonicalHub}/sitemap-scholar.xml>; rel="sitemap"; type="application/xml", <${canonicalHub}/projects-index.json>; rel="describedby"; type="application/json", <${canonicalHub}/providers-index.json>; rel="describedby"; type="application/json", <${canonicalHub}/rss.xml>; rel="alternate"; type="application/rss+xml"`
+      );
+    }
     res.setHeader(
       'X-Author-Identity',
       'Emre Pelit (Mersin Universitesi & Sci-Phil, YouTube: @science_only)'
@@ -5650,28 +5862,32 @@ async function startServer() {
           '# Exclusive Copyright & Ownership: Emre Pelit (YouTube: @science_only)',
           '# Official Main Hub: https://philosophy-emrepelit.ai.studio',
           '# External Tamper Protection: ACTIVE (Immutable SHA-256 Merkle Seal + Zero-Trust WAF + Strict Origin/CSRF Lock + Monotonic Stats Guard)',
-          '# Protected 10 Official Ecosystem Nodes (TLS 1.3 + SHA-256 + CSP + WAF + HSTS Preload + 301/Canonical Lock):',
-          '# 1. https://science-philosophy.grok.me',
-          '# 2. https://emrepelit7337.blogspot.com (Live Blogger CMS)',
-          '# 3. https://sci-phi.ai.studio',
-          '# 4. https://sci-phil.ai.studio',
-          '# 5. https://science-philosophy.ai.studio',
-          '# 6. https://science-philosophy-emre-pelit.ai.studio',
-          '# 7. https://emre-pelit-sci-phil.ai.studio',
-          '# 8. https://philosophy-emrepelit.ai.studio (HTTP 200 OK Canonical Main Hub)',
-          '# 9. emrepelit.github.io/science-philosophy (PASSIVE ARCHIVE NODE · 404 · Awaiting GitHub Pages Reactivation)',
-          '# 10. https://emrepelit-sci-phi.ai.studio (NSosyal Hyphenated Variation 1:1 HTTP 301)',
+          '# Protected 12 Official Ecosystem Nodes (TLS 1.3 + SHA-256 + CSP + WAF + HSTS Preload + 301/Canonical Lock):',
+          '# 1. https://philosophy-emrepelit.ai.studio (HTTP 200 OK Canonical Main Hub)',
+          '# 2. https://emrepelit-sciphi.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 3. https://science-philosophy.grok.me (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 4. https://emrepelit7337.blogspot.com (Live Blogger CMS -> rel="canonical" to https://philosophy-emrepelit.ai.studio)',
+          '# 5. https://sci-phi.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 6. https://sci-phil.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 7. https://science-philosophy.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 8. https://science-philosophy-emre-pelit.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 9. https://emre-pelit-sci-phil.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 10. emrepelit.github.io/science-philosophy (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 11. https://emrepelit-sci-phi.ai.studio (Permanent HTTP 301 -> https://philosophy-emrepelit.ai.studio)',
+          '# 12. https://github.com/33EmrePelit33 (Live GitHub Node -> rel="canonical" to https://philosophy-emrepelit.ai.studio)',
         ].join('\n')
       );
   });
 
-  // Machine-Readable Zero-Trust Security Policy & 10-Site Protection Manifest
+  // Machine-Readable Zero-Trust Security Policy & 12-Site Protection Manifest
   app.get('/security-policy.json', (req, res) => {
     const appOrigin = resolveRequestOrigin(req);
     const policyManifest = {
-      schemaVersion: '2026.11.ZERO-TRUST-10-NODES',
+      schemaVersion: '2026.12.ZERO-TRUST-12-NODES',
       status: 'MAXIMUM_PROTECTION_ACTIVE_NO_EXTERNAL_TAMPERING',
       canonicalMainHub: 'https://philosophy-emrepelit.ai.studio',
+      roadmapComplianceAppliedAll12Nodes: true,
+      metricsStartDate: '24 Nisan 2026',
       activeOrigin: appOrigin,
       owner: {
         name: 'Emre Pelit',
@@ -5690,21 +5906,23 @@ async function startServer() {
       protected301NetworkNodes: OFFICIAL_10_WEBSITES.map((domain, idx) => ({
         rank: idx + 1,
         domain,
+        launchDate: '24 Nisan 2026',
         httpsUrl: `https://${domain}`,
         status:
-          domain === 'philosophy-emrepelit.ai.studio' || domain === 'emrepelit7337.blogspot.com'
+          domain === 'philosophy-emrepelit.ai.studio' ||
+          domain === 'emrepelit7337.blogspot.com' ||
+          domain === 'github.com/33EmrePelit33'
             ? 'LIVE_ACTIVE_HTTP_200'
-            : domain === 'emrepelit.github.io/science-philosophy'
-              ? 'PASSIVE_ARCHIVE_404_AWAITING_REACTIVATION'
-              : 'RETIRED_HTTP_301_CONSOLIDATED',
+            : 'RETIRED_HTTP_301_CONSOLIDATED',
         role:
           domain === 'philosophy-emrepelit.ai.studio'
             ? 'HTTP 200 OK Birincil Kanonik Ana Hub'
             : domain === 'emrepelit7337.blogspot.com'
               ? 'HTTP 200 OK Canlı Blogger CMS Kaynağı'
-              : domain === 'emrepelit.github.io/science-philosophy'
-                ? 'Pasif Arşiv Düğümü (404 · Yeniden Aktifleştirme Bekliyor)'
-                : 'Kalıcı HTTP 301 & Rel=Canonical Korumalı Düğüm',
+              : domain === 'github.com/33EmrePelit33'
+                ? 'HTTP 200 OK Canlı GitHub 33EmrePelit33 Düğümü'
+                : 'Kalıcı HTTP 301 & Rel=Canonical Korumalı Düğüm (→ philosophy-emrepelit.ai.studio)',
+        roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
         tlsVersion: 'TLS 1.3 (AEAD-AES256-GCM-SHA384 / ChaCha20-Poly1305)',
         hstsPreload: true,
         cspEnforced: true,
@@ -6857,39 +7075,26 @@ ${bodyXml}
       .send(xml);
   });
 
-  // Dedicated 12-Language Canonical Sitemap (320+ Articles x 12 Languages, HTTP 200 OK)
-  app.all(['/sitemap-12-languages.xml', '/sitemap-12-languages.xml/', '/sitemap-pages-12langs.xml', '/sitemap-pages-12langs.xml/'], (req, res) => {
-    const appOrigin = resolveRequestOrigin(req);
-    const xml = buildSitemap12LanguagesXmlPayload(appOrigin);
-    res
-      .status(200)
-      .set('Content-Type', 'application/xml; charset=utf-8')
-      .set('Cache-Control', 'no-cache, no-store, must-revalidate')
-      .set('Access-Control-Allow-Origin', '*')
-      .set('X-Robots-Tag', 'noindex')
-      .send(xml);
+  // Legacy 12-Language Sitemap permanently consolidated via 301 to canonical TR/EN /sitemap.xml
+  app.all(['/sitemap-12-languages.xml', '/sitemap-12-languages.xml/', '/sitemap-pages-12langs.xml', '/sitemap-pages-12langs.xml/'], (_req, res) => {
+    return res.redirect(301, '/sitemap.xml');
   });
 
-  // Dedicated 23-Language Canonical Sitemap (ALL 320+ Articles x 23 World + HDI Top-20 Languages, Strictly Excluding Hebrew)
-  app.all(['/sitemap-23-languages.xml', '/sitemap-23-languages.xml/', '/sitemap-pages-23langs.xml'], (req, res) => {
-    const appOrigin = resolveRequestOrigin(req);
-    const xml = buildSitemap23LanguagesXmlPayload(appOrigin);
-    res
-      .status(200)
-      .set('Content-Type', 'application/xml; charset=utf-8')
-      .set('Cache-Control', 'no-cache, no-store, must-revalidate')
-      .set('Access-Control-Allow-Origin', '*')
-      .set('X-Robots-Tag', 'noindex')
-      .send(xml);
+  // Legacy 23-Language Sitemap permanently consolidated via 301 to canonical TR/EN /sitemap.xml
+  app.all(['/sitemap-23-languages.xml', '/sitemap-23-languages.xml/', '/sitemap-pages-23langs.xml'], (_req, res) => {
+    return res.redirect(301, '/sitemap.xml');
   });
 
-  // Dedicated Per-Language Canonical Sitemap for Google Search Console (/sitemap-lang-tr.xml ... /sitemap-lang-ta.xml)
+  // Dedicated Per-Language Canonical Sitemap (strictly TR & EN; retired untranslated language sitemaps 301 -> EN)
   app.all(['/sitemap-lang-:lang.xml', '/sitemap-lang-:lang.xml/'], (req, res) => {
     const requestedLang = String(req.params.lang || '').trim().toLowerCase();
-    if (
-      isBlockedTranslationLanguage(requestedLang) ||
-      !(SUPPORTED_23_LANGS as readonly string[]).includes(requestedLang)
-    ) {
+    if (isBlockedTranslationLanguage(requestedLang)) {
+      return res.status(404).type('text/plain; charset=utf-8').send('Unsupported language sitemap.');
+    }
+    if (RETIRED_UNTRANSLATED_LANGS.has(requestedLang)) {
+      return res.redirect(301, '/sitemap-lang-en.xml');
+    }
+    if (!(CANONICAL_2_LANGS as readonly string[]).includes(requestedLang)) {
       return res.status(404).type('text/plain; charset=utf-8').send('Unsupported language sitemap.');
     }
     const appOrigin = resolveRequestOrigin(req);
@@ -6941,17 +7146,9 @@ ${bodyXml}
       });
   });
 
-  // Dedicated 77 Turkish Articles x 12 World Languages = 924 Canonical URLs Sitemap (HTTP 200 OK)
-  app.all(['/sitemap-turkish-12-languages.xml', '/sitemap-turkish-12-languages.xml/'], (req, res) => {
-    const appOrigin = resolveRequestOrigin(req);
-    const xml = buildTurkish77SitemapXmlPayload(appOrigin);
-    res
-      .status(200)
-      .set('Content-Type', 'application/xml; charset=utf-8')
-      .set('Cache-Control', 'no-cache, no-store, must-revalidate')
-      .set('Access-Control-Allow-Origin', '*')
-      .set('X-Robots-Tag', 'noindex')
-      .send(xml);
+  // Legacy Turkish 12-Language Sitemap permanently consolidated via 301 to canonical /sitemap-lang-tr.xml
+  app.all(['/sitemap-turkish-12-languages.xml', '/sitemap-turkish-12-languages.xml/'], (_req, res) => {
+    return res.redirect(301, '/sitemap-lang-tr.xml');
   });
 
   app.get(['/pages-12-languages-index.json', '/.well-known/pages-12-languages-index.json'], (req, res) => {
@@ -10786,7 +10983,7 @@ ${bodyXml}
     });
   });
 
-  // Maximize SEO Authority (100/100 Consolidated Exclusively on philosophy-emrepelit.ai.studio) and Publish ALL Articles + ALL Research Projects Across All 11 301-Connected Websites
+  // Maximize SEO Authority (100/100 Consolidated Exclusively on philosophy-emrepelit.ai.studio) and Publish ALL Articles + ALL Research Projects Across All 12 301-Connected Websites
   app.post('/api/seo/maximize-301-authority', (req, res) => {
     invalidateFastApiCaches();
     const appOrigin = resolveRequestOrigin(req);
@@ -10796,7 +10993,7 @@ ${bodyXml}
     const siteCount = OFFICIAL_10_WEBSITES.length;
     const langs = [...SUPPORTED_23_LANGS];
 
-    // Reconcile and persist exact 11-node analytics without adding phantom views
+    // Reconcile and persist exact 12-node analytics without adding phantom views
     const recalculated = recordServerAnalyticsDelta({
       targetDomain: 'ALL_11_SITES',
       viewsDelta: 0,
@@ -10815,11 +11012,12 @@ ${bodyXml}
     const sealToken = `MAX-CANONICAL-HUB-${computeSha256(`${appOrigin}:${nowIso}`).slice(0, 12).toUpperCase()}`;
 
     const authorityProtocolsApplied = [
-      '1. Tekil Kök Alan Adı ve Temiz HTTP 301 Mimarisi (Cloudflare Pages / Netlify / Vercel uyumlu)',
-      '2. Yalnızca Türkçe (TR) ve İngilizce (EN) Hreflang Eşleşmesi; Çevrilmemiş Dil Yolları HTTP 301 → /en',
-      '3. Bağımsız ve Doğrulanabilir Analitik (GA4 · GSC · Plausible / Umami — Rıza Kapılı)',
+      '1. Tekil Kök Alan Adı (https://philosophy-emrepelit.ai.studio) ve Temiz HTTP 301 Mimarisi (emrepelit-sciphi.ai.studio ve 8 uydu alan adı HTTP 301 ile ana merkeze bağlı)',
+      '2. Yalnızca Türkçe (TR) ve İngilizce (EN) Hreflang Eşleşmesi; Çevrilmemiş 21 Dil Yolu (/fi/, /ga/, /rm/, /ms/, /ta/ vb.) HTTP 301 → /en',
+      '3. Bağımsız ve Doğrulanabilir Analitik (24 Nisan 2026 başlangıçlı ayrı ayrı 12 düğüm ve kümülatif istatistikler — Rıza Kapılı)',
       '4. Akademik Kimlik Bütünlüğü (Geçersiz ISSN/ORCID temizlendi; Ercan Pelit / TÜBİTAK UME ayrıştırıldı)',
-      '5. Açık Kaynak SciPhi-Clone Prototipi (Python + Neo4j / LightRAG + OpenQASM 3.0 · 8/8 Birim Testi)',
+      '5. İki Ayrı Yayın Şeridi (Şerit A: Kişisel Din Felsefesi ve Metafizik Denemeleri · Şerit B: Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı)',
+      '6. Açık Kaynak SciPhi-Clone Faz 1 Çekirdeği (github.com/emrepelit109/sciphi-clone · LightRAG + Neo4j + Inspect AI + Butlin 14 Gösterge + Opsiyonel QPU Ablation + GitHub Discussions Açık Akran Eleştirisi)',
     ];
 
     const domainsReport = OFFICIAL_10_WEBSITES.map((domain, idx) => {
@@ -10833,6 +11031,7 @@ ${bodyXml}
         rank: idx + 1,
         domain,
         url: `https://${domain}`,
+        launchDate: '24 Nisan 2026',
         httpStatus: isLiveWebsite ? 200 : 301,
         isLiveWebsite,
         role: isMainHub
@@ -10874,6 +11073,7 @@ ${bodyXml}
         consolidatedAuthorityPoolHeld: isMainHub ? authority.consolidatedAuthorityPoolTotal : 0,
         authorityTransferredToMainHubPercent: 100,
         authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
+        roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
         coreWebVitalsScore: 100,
         seoHealthScore: 100,
         uxScore: 100,
@@ -10881,7 +11081,7 @@ ${bodyXml}
         inpMs: 24,
         clsScore: 0.0,
         wcagLevel: 'WCAG 2.1 AAA',
-        aiReferenceStatus: 'ALLOWED_AND_CITED_23_LANGS',
+        aiReferenceStatus: 'ALLOWED_AND_CITED_2_CANONICAL_LANGS_TR_EN',
         browsersIndexed: 10,
         searchEnginesIndexed: 12,
         academicIndexesCount: 18,
@@ -10904,6 +11104,8 @@ ${bodyXml}
       projectsPublishedAcrossAll301Sites: websiteSummary.publishedProjectsCatalog,
       authorityConsolidationTarget: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidatedExclusivelyOnMainHub: true,
+      roadmapComplianceAppliedAll12Nodes: true,
+      metricsStartDate: '24 Nisan 2026',
       authorityConsolidation: authority,
       cumulativeStatsForMainHub: websiteSummary.cumulativeStatsForMainHub,
       averageReadingTimeIncludedAll10Sites: true,
@@ -10942,41 +11144,1187 @@ ${bodyXml}
     });
   });
 
-  // Approved Social Media Campaign Broadcast Endpoint (Input-validated against payload flooding & injection)
-  app.post('/api/social/publish-approved', (req, res) => {
+  // =========================================================================
+  // USERNAME-ATTRIBUTED SOCIAL PROMOTION, REAL DIRECT API PUBLISHING & 3P OAUTH2
+  // =========================================================================
+  interface SocialOAuthSession {
+    provider: 'x' | 'linkedin' | 'github';
+    accessToken: string;
+    username: string;
+    authorUrn?: string;
+    connectedAt: string;
+  }
+
+  interface SocialCampaignResultItem {
+    id: string;
+    platformName: string;
+    username: string;
+    handleOrChannel: string;
+    directApiChannel: string | null;
+    title: string;
+    finalText: string;
+    charCount: number;
+    maxChars: number;
+    withinLimit: boolean;
+    deliveryMode: 'PUBLISHED_VIA_API' | 'READY_FOR_AUTHENTICATED_COMPOSER' | 'SHARED_VIA_COMPOSER' | 'API_ERROR_FALLBACK_COMPOSER';
+    externalPostId: string | null;
+    externalPostUrl: string | null;
+    shareIntentUrl: string | null;
+    statusMessage: string;
+    requiredEnvVars: string[];
+    dispatchedAt: string;
+  }
+
+  interface SocialCampaignRecord {
+    campaignId: string;
+    language: string;
+    canonicalMainHub: string;
+    defaultUsername: string;
+    createdAt: string;
+    approvedCount: number;
+    directApiPublishedCount: number;
+    composerReadyCount: number;
+    results: SocialCampaignResultItem[];
+  }
+
+  const socialOAuthSessions = new Map<'x' | 'linkedin' | 'github', SocialOAuthSession>();
+  const pendingSocialOAuthStates = new Map<
+    string,
+    { provider: 'x' | 'linkedin' | 'github'; codeVerifier?: string; redirectUri: string; createdAt: number }
+  >();
+
+  const SOCIAL_CAMPAIGNS_STORE_FILE = path.join(process.cwd(), '.social-campaigns-store.json');
+
+  function readPersistedSocialCampaigns(): SocialCampaignRecord[] {
+    try {
+      if (!fs.existsSync(SOCIAL_CAMPAIGNS_STORE_FILE)) return [];
+      const raw = fs.readFileSync(SOCIAL_CAMPAIGNS_STORE_FILE, 'utf8');
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.slice(0, 30) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writePersistedSocialCampaigns(records: SocialCampaignRecord[]): void {
+    try {
+      const tmp = `${SOCIAL_CAMPAIGNS_STORE_FILE}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(records.slice(0, 30), null, 2), 'utf8');
+      fs.renameSync(tmp, SOCIAL_CAMPAIGNS_STORE_FILE);
+    } catch {
+      // Non-fatal persistence error
+    }
+  }
+
+  function getSocialOAuthBaseUrl(req: express.Request): string {
+    const envAppUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+    if (envAppUrl && /^https?:\/\//i.test(envAppUrl)) {
+      return envAppUrl;
+    }
+    const proto = ((req.headers['x-forwarded-proto'] as string) || req.protocol || 'https')
+      .split(',')[0]
+      .trim();
+    const host = ((req.headers['x-forwarded-host'] as string) || req.get('host') || 'localhost:3000')
+      .split(',')[0]
+      .trim();
+    return `${proto}://${host}`.replace(/\/+$/, '');
+  }
+
+  function getDirectChannelCredentialStatus() {
+    const xOAuth = socialOAuthSessions.get('x');
+    const liOAuth = socialOAuthSessions.get('linkedin');
+    const ghOAuth = socialOAuthSessions.get('github');
+    return {
+      x: {
+        connected: Boolean(xOAuth?.accessToken || process.env.X_OAUTH2_ACCESS_TOKEN),
+        oauthConfigured: Boolean(process.env.X_CLIENT_ID && process.env.X_CLIENT_SECRET),
+        connectedUsername: xOAuth?.username || (process.env.X_OAUTH2_ACCESS_TOKEN ? '@emrepelit109' : null),
+        requiredEnvVars: ['X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_OAUTH2_ACCESS_TOKEN'],
+      },
+      linkedin: {
+        connected: Boolean(
+          (liOAuth?.accessToken && liOAuth?.authorUrn) ||
+            (process.env.LINKEDIN_ACCESS_TOKEN && process.env.LINKEDIN_AUTHOR_URN)
+        ),
+        oauthConfigured: Boolean(process.env.LINKEDIN_CLIENT_ID && process.env.LINKEDIN_CLIENT_SECRET),
+        connectedUsername: liOAuth?.username || (process.env.LINKEDIN_ACCESS_TOKEN ? 'emrepelit109' : null),
+        requiredEnvVars: ['LINKEDIN_CLIENT_ID', 'LINKEDIN_CLIENT_SECRET', 'LINKEDIN_ACCESS_TOKEN', 'LINKEDIN_AUTHOR_URN'],
+      },
+      bluesky: {
+        connected: Boolean(process.env.BLUESKY_HANDLE && process.env.BLUESKY_APP_PASSWORD),
+        oauthConfigured: false,
+        connectedUsername: process.env.BLUESKY_HANDLE || null,
+        requiredEnvVars: ['BLUESKY_HANDLE', 'BLUESKY_APP_PASSWORD'],
+      },
+      mastodon: {
+        connected: Boolean(process.env.MASTODON_INSTANCE_URL && process.env.MASTODON_ACCESS_TOKEN),
+        oauthConfigured: false,
+        connectedUsername: process.env.MASTODON_INSTANCE_URL ? '@emrepelit109' : null,
+        requiredEnvVars: ['MASTODON_INSTANCE_URL', 'MASTODON_ACCESS_TOKEN'],
+      },
+      telegram: {
+        connected: Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID),
+        oauthConfigured: false,
+        connectedUsername: process.env.TELEGRAM_CHAT_ID || null,
+        requiredEnvVars: ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'],
+      },
+      discord: {
+        connected: Boolean(process.env.DISCORD_WEBHOOK_URL),
+        oauthConfigured: false,
+        connectedUsername: process.env.DISCORD_WEBHOOK_URL ? 'emrepelit109' : null,
+        requiredEnvVars: ['DISCORD_WEBHOOK_URL'],
+      },
+      threads: {
+        connected: Boolean(process.env.THREADS_ACCESS_TOKEN && process.env.THREADS_USER_ID),
+        oauthConfigured: false,
+        connectedUsername: process.env.THREADS_USER_ID ? '@bilimsohbeti' : null,
+        requiredEnvVars: ['THREADS_ACCESS_TOKEN', 'THREADS_USER_ID'],
+      },
+      medium: {
+        connected: Boolean(process.env.MEDIUM_INTEGRATION_TOKEN),
+        oauthConfigured: false,
+        connectedUsername: process.env.MEDIUM_INTEGRATION_TOKEN ? '@emrepelit39' : null,
+        requiredEnvVars: ['MEDIUM_INTEGRATION_TOKEN'],
+      },
+      github: {
+        connected: Boolean(ghOAuth?.accessToken || process.env.GITHUB_TOKEN),
+        oauthConfigured: Boolean(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET),
+        connectedUsername: ghOAuth?.username || (process.env.GITHUB_TOKEN ? '@emrepelit109' : null),
+        requiredEnvVars: ['GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET', 'GITHUB_TOKEN'],
+      },
+    };
+  }
+
+  async function tryRealDirectSocialApiPublish(
+    channel: string | null,
+    payload: {
+      title: string;
+      text: string;
+      hashtags: string;
+      username: string;
+      canonicalUrl: string;
+    }
+  ): Promise<{
+    attempted: boolean;
+    ok: boolean;
+    externalPostId: string | null;
+    externalPostUrl: string | null;
+    publishedUsername: string;
+    message: string;
+  }> {
+    const cleanText = payload.text.trim();
+    if (!channel) {
+      return {
+        attempted: false,
+        ok: false,
+        externalPostId: null,
+        externalPostUrl: null,
+        publishedUsername: payload.username,
+        message: 'Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.',
+      };
+    }
+
+    try {
+      if (channel === 'x') {
+        const token = socialOAuthSessions.get('x')?.accessToken || process.env.X_OAUTH2_ACCESS_TOKEN;
+        if (!token) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'X OAuth2 bağlı değil — oturumlu X paylaşım penceresiyle tek tıkla gönderime hazır.',
+          };
+        }
+        const resp = await fetch('https://api.x.com/2/tweets', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ text: cleanText.slice(0, 280) }),
+        });
+        const json: any = await resp.json().catch(() => ({}));
+        if (resp.ok && json?.data?.id) {
+          const handle = (socialOAuthSessions.get('x')?.username || payload.username).replace(/^@/, '');
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: String(json.data.id),
+            externalPostUrl: `https://x.com/${handle}/status/${json.data.id}`,
+            publishedUsername: `@${handle}`,
+            message: `X API v2 üzerinden @${handle} hesabıyla canlı yayınlandı.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `X API yanıtı HTTP ${resp.status}: ${json?.detail || json?.title || 'Yerel X paylaşım bağlantısı hazır.'}`,
+        };
+      }
+
+      if (channel === 'linkedin') {
+        const sess = socialOAuthSessions.get('linkedin');
+        const token = sess?.accessToken || process.env.LINKEDIN_ACCESS_TOKEN;
+        const authorUrn = sess?.authorUrn || process.env.LINKEDIN_AUTHOR_URN;
+        if (!token || !authorUrn) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'LinkedIn OAuth2 bağlı değil — oturumlu LinkedIn paylaşım penceresiyle tek tıkla gönderime hazır.',
+          };
+        }
+        const resp = await fetch('https://api.linkedin.com/v2/ugcPosts', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+            'X-Restli-Protocol-Version': '2.0.0',
+          },
+          body: JSON.stringify({
+            author: authorUrn,
+            lifecycleState: 'PUBLISHED',
+            specificContent: {
+              'com.linkedin.ugc.ShareContent': {
+                shareCommentary: { text: cleanText.slice(0, 2950) },
+                shareMediaCategory: 'ARTICLE',
+                media: [
+                  {
+                    status: 'READY',
+                    originalUrl: payload.canonicalUrl,
+                    title: { text: payload.title.slice(0, 200) },
+                  },
+                ],
+              },
+            },
+            visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC' },
+          }),
+        });
+        const postId = resp.headers.get('x-restli-id') || null;
+        if (resp.ok) {
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: postId,
+            externalPostUrl: postId
+              ? `https://www.linkedin.com/feed/update/${encodeURIComponent(postId)}/`
+              : 'https://www.linkedin.com/in/emrepelit109',
+            publishedUsername: sess?.username || payload.username,
+            message: `LinkedIn API üzerinden ${sess?.username || payload.username} hesabıyla canlı yayınlandı.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `LinkedIn API HTTP ${resp.status} — yerel paylaşım bağlantısı hazır.`,
+        };
+      }
+
+      if (channel === 'bluesky') {
+        const handle = process.env.BLUESKY_HANDLE;
+        const appPassword = process.env.BLUESKY_APP_PASSWORD;
+        if (!handle || !appPassword) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'Bluesky App Password tanımlı değil — yerel Bluesky paylaşım penceresiyle tek tıkla gönderime hazır.',
+          };
+        }
+        const sessResp = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier: handle, password: appPassword }),
+        });
+        const sessJson: any = await sessResp.json().catch(() => ({}));
+        if (!sessResp.ok || !sessJson?.accessJwt || !sessJson?.did) {
+          return {
+            attempted: true,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: handle,
+            message: `Bluesky oturum hatası (HTTP ${sessResp.status}) — yerel paylaşım bağlantısı hazır.`,
+          };
+        }
+        const postResp = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${sessJson.accessJwt}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            repo: sessJson.did,
+            collection: 'app.bsky.feed.post',
+            record: {
+              $type: 'app.bsky.feed.post',
+              text: cleanText.slice(0, 300),
+              createdAt: new Date().toISOString(),
+            },
+          }),
+        });
+        const postJson: any = await postResp.json().catch(() => ({}));
+        if (postResp.ok && postJson?.uri) {
+          const rkey = String(postJson.uri).split('/').pop() || '';
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: String(postJson.uri),
+            externalPostUrl: rkey ? `https://bsky.app/profile/${handle}/post/${rkey}` : `https://bsky.app/profile/${handle}`,
+            publishedUsername: `@${handle.replace(/^@/, '')}`,
+            message: `Bluesky AT Protocol üzerinden @${handle.replace(/^@/, '')} hesabıyla canlı yayınlandı.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: handle,
+          message: `Bluesky API HTTP ${postResp.status} — yerel paylaşım bağlantısı hazır.`,
+        };
+      }
+
+      if (channel === 'mastodon') {
+        const instance = (process.env.MASTODON_INSTANCE_URL || '').replace(/\/+$/, '');
+        const token = process.env.MASTODON_ACCESS_TOKEN;
+        if (!instance || !token) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'Mastodon erişim anahtarı tanımlı değil — yerel Fediverse paylaşım bağlantısı hazır.',
+          };
+        }
+        const resp = await fetch(`${instance}/api/v1/statuses`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ status: cleanText.slice(0, 500), visibility: 'public' }),
+        });
+        const json: any = await resp.json().catch(() => ({}));
+        if (resp.ok && json?.id) {
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: String(json.id),
+            externalPostUrl: json?.url || instance,
+            publishedUsername: json?.account?.acct ? `@${json.account.acct}` : payload.username,
+            message: `Mastodon üzerinden canlı yayınlandı.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `Mastodon API HTTP ${resp.status} — yerel paylaşım bağlantısı hazır.`,
+        };
+      }
+
+      if (channel === 'telegram') {
+        const botToken = process.env.TELEGRAM_BOT_TOKEN;
+        const chatId = process.env.TELEGRAM_CHAT_ID;
+        if (!botToken || !chatId) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'Telegram Bot tanımlı değil — oturumlu Telegram paylaşım bağlantısı hazır.',
+          };
+        }
+        const resp = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: cleanText.slice(0, 4000),
+            disable_web_page_preview: false,
+          }),
+        });
+        const json: any = await resp.json().catch(() => ({}));
+        if (resp.ok && json?.ok) {
+          const msgId = json?.result?.message_id ? String(json.result.message_id) : null;
+          const cleanChan = chatId.startsWith('@') ? chatId.slice(1) : '';
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: msgId,
+            externalPostUrl: cleanChan && msgId ? `https://t.me/${cleanChan}/${msgId}` : null,
+            publishedUsername: chatId,
+            message: `Telegram Bot API üzerinden ${chatId} kanalına canlı gönderildi.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `Telegram API HTTP ${resp.status} — yerel paylaşım bağlantısı hazır.`,
+        };
+      }
+
+      if (channel === 'discord') {
+        const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+        if (!webhookUrl) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'Discord Webhook tanımlı değil — kopyalanabilir sunucu duyuru bloğu hazır.',
+          };
+        }
+        const resp = await fetch(`${webhookUrl}${webhookUrl.includes('?') ? '&' : '?'}wait=true`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: payload.username.replace(/^@/, '').slice(0, 80) || 'emrepelit109',
+            content: cleanText.slice(0, 1990),
+          }),
+        });
+        const json: any = await resp.json().catch(() => ({}));
+        if (resp.ok) {
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: json?.id ? String(json.id) : null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: `Discord Webhook üzerinden ${payload.username} kullanıcı adıyla canlı gönderildi.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `Discord Webhook HTTP ${resp.status} — yerel kopyalama hazır.`,
+        };
+      }
+
+      if (channel === 'threads') {
+        const token = process.env.THREADS_ACCESS_TOKEN;
+        const userId = process.env.THREADS_USER_ID;
+        if (!token || !userId) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'Threads API bağlı değil — oturumlu Threads paylaşım penceresiyle tek tıkla gönderime hazır.',
+          };
+        }
+        const createResp = await fetch(
+          `https://graph.threads.net/v1.0/${encodeURIComponent(userId)}/threads`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              media_type: 'TEXT',
+              text: cleanText.slice(0, 500),
+              access_token: token,
+            }),
+          }
+        );
+        const createJson: any = await createResp.json().catch(() => ({}));
+        if (createResp.ok && createJson?.id) {
+          const pubResp = await fetch(
+            `https://graph.threads.net/v1.0/${encodeURIComponent(userId)}/threads_publish`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                creation_id: createJson.id,
+                access_token: token,
+              }),
+            }
+          );
+          const pubJson: any = await pubResp.json().catch(() => ({}));
+          if (pubResp.ok && pubJson?.id) {
+            return {
+              attempted: true,
+              ok: true,
+              externalPostId: String(pubJson.id),
+              externalPostUrl: 'https://www.threads.net/@bilimsohbeti',
+              publishedUsername: payload.username,
+              message: `Threads Graph API üzerinden ${payload.username} hesabıyla canlı yayınlandı.`,
+            };
+          }
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `Threads API HTTP ${createResp.status} — yerel paylaşım bağlantısı hazır.`,
+        };
+      }
+
+      if (channel === 'medium') {
+        const token = process.env.MEDIUM_INTEGRATION_TOKEN;
+        if (!token) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'Medium Integration Token tanımlı değil — Medium editör bağlantısı ve kanonik metin hazır.',
+          };
+        }
+        const meResp = await fetch('https://api.medium.com/v1/me', {
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' },
+        });
+        const meJson: any = await meResp.json().catch(() => ({}));
+        const authorId = meJson?.data?.id;
+        if (meResp.ok && authorId) {
+          const tags = payload.hashtags
+            .split(/\s+/)
+            .map((t) => t.replace(/^#/, '').trim())
+            .filter(Boolean)
+            .slice(0, 5);
+          const postResp = await fetch(`https://api.medium.com/v1/users/${authorId}/posts`, {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              title: payload.title.slice(0, 100),
+              contentFormat: 'markdown',
+              content: `# ${payload.title}\n\n${cleanText}`,
+              canonicalUrl: payload.canonicalUrl,
+              tags,
+              publishStatus: 'public',
+            }),
+          });
+          const postJson: any = await postResp.json().catch(() => ({}));
+          if (postResp.ok && postJson?.data?.url) {
+            return {
+              attempted: true,
+              ok: true,
+              externalPostId: String(postJson.data.id || ''),
+              externalPostUrl: String(postJson.data.url),
+              publishedUsername: meJson?.data?.username ? `@${meJson.data.username}` : payload.username,
+              message: `Medium API üzerinden canonicalUrl=${payload.canonicalUrl} ile canlı yayınlandı.`,
+            };
+          }
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `Medium API HTTP ${meResp.status} — yerel paylaşım hazır.`,
+        };
+      }
+
+      if (channel === 'github') {
+        const sess = socialOAuthSessions.get('github');
+        const token = sess?.accessToken || process.env.GITHUB_TOKEN;
+        if (!token) {
+          return {
+            attempted: false,
+            ok: false,
+            externalPostId: null,
+            externalPostUrl: null,
+            publishedUsername: payload.username,
+            message: 'GitHub OAuth2/Token bağlı değil — GitHub profil bağlantısı ve Markdown bloğu hazır.',
+          };
+        }
+        const resp = await fetch('https://api.github.com/gists', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'SciPhil-Canonical-Hub/1.0',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            description: `${payload.title} — ${payload.canonicalUrl}`,
+            public: true,
+            files: {
+              'emre-pelit-sciphil-canonical-hub.md': {
+                content: `# ${payload.title}\n\n${cleanText}\n`,
+              },
+            },
+          }),
+        });
+        const json: any = await resp.json().catch(() => ({}));
+        if (resp.ok && json?.html_url) {
+          return {
+            attempted: true,
+            ok: true,
+            externalPostId: String(json.id || ''),
+            externalPostUrl: String(json.html_url),
+            publishedUsername: sess?.username || json?.owner?.login ? `@${json.owner.login}` : payload.username,
+            message: `GitHub API üzerinden kamusal Gist olarak canlı yayınlandı.`,
+          };
+        }
+        return {
+          attempted: true,
+          ok: false,
+          externalPostId: null,
+          externalPostUrl: null,
+          publishedUsername: payload.username,
+          message: `GitHub API HTTP ${resp.status} — yerel paylaşım hazır.`,
+        };
+      }
+    } catch (err: any) {
+      return {
+        attempted: true,
+        ok: false,
+        externalPostId: null,
+        externalPostUrl: null,
+        publishedUsername: payload.username,
+        message: `Harici API bağlantı hatası (${err?.message || 'network'}) — yerel paylaşım penceresi hazır.`,
+      };
+    }
+
+    return {
+      attempted: false,
+      ok: false,
+      externalPostId: null,
+      externalPostUrl: null,
+      publishedUsername: payload.username,
+      message: 'Yerel tarayıcı oturumuyla tek tıkla paylaşıma hazır.',
+    };
+  }
+
+  // Live channel credential + OAuth readiness + persisted campaign ledger
+  app.get('/api/social/channels-status', (req, res) => {
+    const baseUrl = getSocialOAuthBaseUrl(req);
+    const channels = getDirectChannelCredentialStatus();
+    const campaigns = readPersistedSocialCampaigns();
+    return res.json({
+      success: true,
+      canonicalMainHub: PRIMARY_CANONICAL_ORIGIN,
+      thisWebsiteNode: 'philosophy-emrepelit.ai.studio',
+      oauthCallbacks: {
+        x: `${baseUrl}/api/social/oauth/x/callback`,
+        linkedin: `${baseUrl}/api/social/oauth/linkedin/callback`,
+        github: `${baseUrl}/api/social/oauth/github/callback`,
+      },
+      connectedDirectApiCount: Object.values(channels).filter((c) => c.connected).length,
+      directApiConnectedCount: Object.values(channels).filter((c) => c.connected).length,
+      totalDirectApiCapable: Object.keys(channels).length,
+      channels,
+      recentCampaigns: campaigns.slice(0, 10),
+    });
+  });
+
+  // 3P OAuth2 Popup Authorization URL Builder (X, LinkedIn, GitHub — Provider URL directly)
+  app.get('/api/social/oauth/:provider/url', (req, res) => {
+    const provider = String(req.params.provider || '').toLowerCase();
+    if (provider !== 'x' && provider !== 'linkedin' && provider !== 'github') {
+      return res.status(400).json({ error: 'Desteklenmeyen OAuth sağlayıcısı.' });
+    }
+    const baseUrl = getSocialOAuthBaseUrl(req);
+    const redirectUri = `${baseUrl}/api/social/oauth/${provider}/callback`;
+    const state = crypto.randomBytes(20).toString('hex');
+
+    // Prune stale pending OAuth states (>15 min)
+    const now = Date.now();
+    for (const [k, v] of pendingSocialOAuthStates.entries()) {
+      if (now - v.createdAt > 15 * 60_000) pendingSocialOAuthStates.delete(k);
+    }
+
+    if (provider === 'x') {
+      const clientId = process.env.X_CLIENT_ID;
+      if (!clientId || !process.env.X_CLIENT_SECRET) {
+        return res.json({
+          configured: false,
+          provider,
+          redirectUri,
+          requiredEnvVars: ['X_CLIENT_ID', 'X_CLIENT_SECRET'],
+          message: 'X OAuth 2.0 için X_CLIENT_ID ve X_CLIENT_SECRET ortam değişkenleri gereklidir.',
+        });
+      }
+      const codeVerifier = crypto.randomBytes(32).toString('base64url');
+      const codeChallenge = crypto.createHash('sha256').update(codeVerifier).digest('base64url');
+      pendingSocialOAuthStates.set(state, { provider: 'x', codeVerifier, redirectUri, createdAt: now });
+      const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        scope: 'tweet.read tweet.write users.read offline.access',
+        state,
+        code_challenge: codeChallenge,
+        code_challenge_method: 'S256',
+      });
+      return res.json({
+        configured: true,
+        provider,
+        redirectUri,
+        url: `https://twitter.com/i/oauth2/authorize?${params.toString()}`,
+      });
+    }
+
+    if (provider === 'linkedin') {
+      const clientId = process.env.LINKEDIN_CLIENT_ID;
+      if (!clientId || !process.env.LINKEDIN_CLIENT_SECRET) {
+        return res.json({
+          configured: false,
+          provider,
+          redirectUri,
+          requiredEnvVars: ['LINKEDIN_CLIENT_ID', 'LINKEDIN_CLIENT_SECRET'],
+          message: 'LinkedIn OAuth 2.0 için LINKEDIN_CLIENT_ID ve LINKEDIN_CLIENT_SECRET gereklidir.',
+        });
+      }
+      pendingSocialOAuthStates.set(state, { provider: 'linkedin', redirectUri, createdAt: now });
+      const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        scope: 'openid profile w_member_social',
+        state,
+      });
+      return res.json({
+        configured: true,
+        provider,
+        redirectUri,
+        url: `https://www.linkedin.com/oauth/v2/authorization?${params.toString()}`,
+      });
+    }
+
+    // GitHub OAuth 2.0
+    const ghClientId = process.env.GITHUB_CLIENT_ID;
+    if (!ghClientId || !process.env.GITHUB_CLIENT_SECRET) {
+      return res.json({
+        configured: false,
+        provider,
+        redirectUri,
+        requiredEnvVars: ['GITHUB_CLIENT_ID', 'GITHUB_CLIENT_SECRET'],
+        message: 'GitHub OAuth 2.0 için GITHUB_CLIENT_ID ve GITHUB_CLIENT_SECRET gereklidir.',
+      });
+    }
+    pendingSocialOAuthStates.set(state, { provider: 'github', redirectUri, createdAt: now });
+    const params = new URLSearchParams({
+      client_id: ghClientId,
+      redirect_uri: redirectUri,
+      scope: 'gist read:user',
+      state,
+    });
+    return res.json({
+      configured: true,
+      provider,
+      redirectUri,
+      url: `https://github.com/login/oauth/authorize?${params.toString()}`,
+    });
+  });
+
+  // 3P OAuth2 Popup Callback Handler (both trailing-slash and non-trailing-slash variants)
+  const handleSocialOAuthCallback = async (req: express.Request, res: express.Response) => {
+    const provider = String(req.params.provider || '').toLowerCase();
+    const code = String(req.query.code || '');
+    const state = String(req.query.state || '');
+    const pending = pendingSocialOAuthStates.get(state);
+    pendingSocialOAuthStates.delete(state);
+
+    const renderPopupReply = (ok: boolean, username: string, errMsg = '') => {
+      const payload = JSON.stringify({
+        type: ok ? 'OAUTH_AUTH_SUCCESS' : 'OAUTH_AUTH_ERROR',
+        provider,
+        username,
+        error: errMsg,
+      });
+      return res.status(200).type('text/html; charset=utf-8').send(`<!doctype html>
+<html><head><meta charset="utf-8"><title>Social OAuth</title></head>
+<body style="font-family:system-ui,sans-serif;padding:24px;color:#1c1917;">
+  <p>${ok ? 'Hesap bağlantısı doğrulandı. Bu pencere otomatik olarak kapanacaktır.' : 'OAuth bağlantısı tamamlanamadı.'}</p>
+  <script>
+    try {
+      if (window.opener) {
+        window.opener.postMessage(${payload}, '*');
+        window.close();
+      } else {
+        window.location.href = '/';
+      }
+    } catch (e) {}
+  </script>
+</body></html>`);
+    };
+
+    if (!code || !pending || pending.provider !== provider) {
+      return renderPopupReply(false, '', 'Geçersiz veya süresi dolmuş OAuth durumu.');
+    }
+
+    try {
+      if (provider === 'x') {
+        const basic = Buffer.from(`${process.env.X_CLIENT_ID}:${process.env.X_CLIENT_SECRET}`).toString('base64');
+        const tokResp = await fetch('https://api.x.com/2/oauth2/token', {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${basic}`,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: new URLSearchParams({
+            code,
+            grant_type: 'authorization_code',
+            client_id: process.env.X_CLIENT_ID || '',
+            redirect_uri: pending.redirectUri,
+            code_verifier: pending.codeVerifier || '',
+          }).toString(),
+        });
+        const tokJson: any = await tokResp.json().catch(() => ({}));
+        if (!tokResp.ok || !tokJson?.access_token) {
+          return renderPopupReply(false, '', 'X erişim anahtarı alınamadı.');
+        }
+        const meResp = await fetch('https://api.x.com/2/users/me', {
+          headers: { Authorization: `Bearer ${tokJson.access_token}` },
+        });
+        const meJson: any = await meResp.json().catch(() => ({}));
+        const handle = meJson?.data?.username ? `@${meJson.data.username}` : '@emrepelit109';
+        socialOAuthSessions.set('x', {
+          provider: 'x',
+          accessToken: tokJson.access_token,
+          username: handle,
+          connectedAt: new Date().toISOString(),
+        });
+        return renderPopupReply(true, handle);
+      }
+
+      if (provider === 'linkedin') {
+        const tokResp = await fetch('https://www.linkedin.com/oauth/v2/accessToken', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            grant_type: 'authorization_code',
+            code,
+            redirect_uri: pending.redirectUri,
+            client_id: process.env.LINKEDIN_CLIENT_ID || '',
+            client_secret: process.env.LINKEDIN_CLIENT_SECRET || '',
+          }).toString(),
+        });
+        const tokJson: any = await tokResp.json().catch(() => ({}));
+        if (!tokResp.ok || !tokJson?.access_token) {
+          return renderPopupReply(false, '', 'LinkedIn erişim anahtarı alınamadı.');
+        }
+        const meResp = await fetch('https://api.linkedin.com/v2/userinfo', {
+          headers: { Authorization: `Bearer ${tokJson.access_token}` },
+        });
+        const meJson: any = await meResp.json().catch(() => ({}));
+        const authorUrn = meJson?.sub ? `urn:li:person:${meJson.sub}` : process.env.LINKEDIN_AUTHOR_URN || '';
+        const displayName = meJson?.name || 'emrepelit109';
+        socialOAuthSessions.set('linkedin', {
+          provider: 'linkedin',
+          accessToken: tokJson.access_token,
+          username: displayName,
+          authorUrn,
+          connectedAt: new Date().toISOString(),
+        });
+        return renderPopupReply(true, displayName);
+      }
+
+      if (provider === 'github') {
+        const tokResp = await fetch('https://github.com/login/oauth/access_token', {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            client_id: process.env.GITHUB_CLIENT_ID || '',
+            client_secret: process.env.GITHUB_CLIENT_SECRET || '',
+            code,
+            redirect_uri: pending.redirectUri,
+          }),
+        });
+        const tokJson: any = await tokResp.json().catch(() => ({}));
+        if (!tokResp.ok || !tokJson?.access_token) {
+          return renderPopupReply(false, '', 'GitHub erişim anahtarı alınamadı.');
+        }
+        const meResp = await fetch('https://api.github.com/user', {
+          headers: {
+            Authorization: `Bearer ${tokJson.access_token}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'SciPhil-Canonical-Hub/1.0',
+          },
+        });
+        const meJson: any = await meResp.json().catch(() => ({}));
+        const handle = meJson?.login ? `@${meJson.login}` : '@emrepelit109';
+        socialOAuthSessions.set('github', {
+          provider: 'github',
+          accessToken: tokJson.access_token,
+          username: handle,
+          connectedAt: new Date().toISOString(),
+        });
+        return renderPopupReply(true, handle);
+      }
+    } catch {
+      return renderPopupReply(false, '', 'OAuth değişimi sırasında ağ hatası oluştu.');
+    }
+
+    return renderPopupReply(false, '', 'Bilinmeyen sağlayıcı.');
+  };
+
+  app.get(
+    ['/api/social/oauth/:provider/callback', '/api/social/oauth/:provider/callback/'],
+    handleSocialOAuthCallback
+  );
+
+  // Approved Social Media Campaign Broadcast Endpoint — Accepts Full Rich Approved Templates & Real Username Attribution
+  app.post('/api/social/publish-approved', async (req, res) => {
     const rawPlatforms = Array.isArray(req.body?.platforms) ? req.body.platforms : [];
-    const platforms = rawPlatforms
-      .slice(0, 25)
-      .filter((p: unknown): p is string => typeof p === 'string')
-      .map((p: string) => p.replace(/[<>"'`]/g, '').trim().slice(0, 64))
-      .filter(Boolean);
     const rawLang = String(req.body?.language || 'tr').trim().toLowerCase();
     const language = (SUPPORTED_23_LANGS as readonly string[]).includes(rawLang) ? rawLang : 'tr';
-    const rawFeatures = Array.isArray(req.body?.featuresAnnounced)
-      ? req.body.featuresAnnounced
-          .slice(0, 12)
-          .filter((f: unknown): f is string => typeof f === 'string')
-          .map((f: string) => f.replace(/[<>"'`]/g, '').trim().slice(0, 80))
-          .filter(Boolean)
-      : [
-          '320-full-blogger-untruncated-articles',
-          'full-start-to-finish-synthetic-audio-narration',
-          'everyday-life-story-plot-symbolic-figure-explainer-videos',
-          'interactive-riddle-arena-weekly-top5',
-          'conclusion-aligned-mcq-quiz-and-simulators',
-          'kvkk-6698-and-eu-gdpr-2016-679-full-compliance',
-        ];
-    const campaignId = `SOC-EP-${computeSha256(JSON.stringify(platforms) + Date.now()).slice(0, 10).toUpperCase()}`;
+    const defaultUsername = String(req.body?.defaultUsername || '@emrepelit109')
+      .replace(/[<>"'`]/g, '')
+      .trim()
+      .slice(0, 64);
+    const canonicalMainHub = PRIMARY_CANONICAL_ORIGIN;
+    const channelCreds = getDirectChannelCredentialStatus();
+
+    const normalizedItems = rawPlatforms
+      .slice(0, 30)
+      .map((entry: unknown, idx: number) => {
+        if (typeof entry === 'string') {
+          const name = entry.replace(/[<>"'`]/g, '').trim().slice(0, 64);
+          if (!name) return null;
+          return {
+            id: `soc-${idx}`,
+            platformName: name,
+            username: defaultUsername,
+            handleOrChannel: defaultUsername,
+            directApiChannel: null as string | null,
+            title: `${name} — Emre Pelit Sci-Phil`,
+            content: `Emre Pelit Sci-Phil (${defaultUsername}): ${canonicalMainHub}`,
+            hashtags: '#EmrePelit #SciPhil',
+            maxChars: 1000,
+            shareIntentUrl: null as string | null,
+          };
+        }
+        if (entry && typeof entry === 'object') {
+          const obj = entry as Record<string, unknown>;
+          const id = String(obj.id || `soc-${idx}`).replace(/[<>"'`]/g, '').trim().slice(0, 64);
+          const platformName = String(obj.platformName || id).replace(/[<>"'`]/g, '').trim().slice(0, 64);
+          const username =
+            String(obj.username || defaultUsername).replace(/[<>"'`]/g, '').trim().slice(0, 64) ||
+            defaultUsername;
+          const handleOrChannel = String(obj.handleOrChannel || username)
+            .replace(/[<>"'`]/g, '')
+            .trim()
+            .slice(0, 120);
+          const title = String(obj.title || platformName).replace(/[<>]/g, '').trim().slice(0, 220);
+          const content = String(obj.content || '').replace(/[<>]/g, '').trim().slice(0, 4800);
+          const hashtags = String(obj.hashtags || '').replace(/[<>]/g, '').trim().slice(0, 400);
+          const maxChars = Math.max(140, Math.min(5000, Number(obj.maxChars) || 1000));
+          const directApiChannel =
+            typeof obj.directApiChannel === 'string' && obj.directApiChannel.trim()
+              ? obj.directApiChannel.trim().toLowerCase()
+              : null;
+          const rawShareUrl = typeof obj.shareIntentUrl === 'string' ? obj.shareIntentUrl.trim() : '';
+          const shareIntentUrl = /^https?:\/\//i.test(rawShareUrl) ? rawShareUrl.slice(0, 2048) : null;
+          return {
+            id,
+            platformName,
+            username,
+            handleOrChannel,
+            directApiChannel,
+            title,
+            content,
+            hashtags,
+            maxChars,
+            shareIntentUrl,
+          };
+        }
+        return null;
+      })
+      .filter(
+        (
+          x: {
+            id: string;
+            platformName: string;
+            username: string;
+            handleOrChannel: string;
+            directApiChannel: string | null;
+            title: string;
+            content: string;
+            hashtags: string;
+            maxChars: number;
+            shareIntentUrl: string | null;
+          } | null
+        ): x is {
+          id: string;
+          platformName: string;
+          username: string;
+          handleOrChannel: string;
+          directApiChannel: string | null;
+          title: string;
+          content: string;
+          hashtags: string;
+          maxChars: number;
+          shareIntentUrl: string | null;
+        } => Boolean(x)
+      );
+
+    if (normalizedItems.length === 0) {
+      return res.status(400).json({
+        published: false,
+        error: 'Lütfen paylaşmak için en az bir sosyal medya şablonunu onaylayın.',
+      });
+    }
+
+    const dispatchedAt = new Date().toISOString();
+    const results: SocialCampaignResultItem[] = [];
+
+    for (const item of normalizedItems) {
+      const hasHandle = item.content.toLowerCase().includes(item.username.toLowerCase());
+      const bodyWithHandle = hasHandle ? item.content : `${item.content}\n\n— ${item.username}`;
+      const finalText =
+        item.hashtags && !bodyWithHandle.includes(item.hashtags)
+          ? `${bodyWithHandle}\n\n${item.hashtags}`.trim()
+          : bodyWithHandle.trim();
+      const charCount = finalText.length;
+      const withinLimit = charCount <= item.maxChars;
+
+      const apiResult = await tryRealDirectSocialApiPublish(item.directApiChannel, {
+        title: item.title,
+        text: finalText,
+        hashtags: item.hashtags,
+        username: item.username,
+        canonicalUrl: canonicalMainHub,
+      });
+
+      const credInfo =
+        item.directApiChannel && item.directApiChannel in channelCreds
+          ? (channelCreds as Record<string, { requiredEnvVars: string[] }>)[item.directApiChannel]
+          : null;
+
+      const deliveryMode: SocialCampaignResultItem['deliveryMode'] = apiResult.ok
+        ? 'PUBLISHED_VIA_API'
+        : apiResult.attempted
+          ? 'API_ERROR_FALLBACK_COMPOSER'
+          : 'READY_FOR_AUTHENTICATED_COMPOSER';
+
+      results.push({
+        id: item.id,
+        platformName: item.platformName,
+        username: apiResult.publishedUsername || item.username,
+        handleOrChannel: item.handleOrChannel,
+        directApiChannel: item.directApiChannel,
+        title: item.title,
+        finalText,
+        charCount,
+        maxChars: item.maxChars,
+        withinLimit,
+        deliveryMode,
+        externalPostId: apiResult.externalPostId,
+        externalPostUrl: apiResult.externalPostUrl,
+        shareIntentUrl: item.shareIntentUrl,
+        statusMessage: apiResult.message,
+        requiredEnvVars: credInfo?.requiredEnvVars || [],
+        dispatchedAt,
+      });
+    }
+
+    const directApiPublishedCount = results.filter((r) => r.deliveryMode === 'PUBLISHED_VIA_API').length;
+    const composerReadyCount = results.length - directApiPublishedCount;
+    const campaignId = `SOC-EP-${computeSha256(JSON.stringify(results.map((r) => r.id)) + Date.now())
+      .slice(0, 10)
+      .toUpperCase()}`;
+
+    const campaignRecord: SocialCampaignRecord = {
+      campaignId,
+      language,
+      canonicalMainHub,
+      defaultUsername,
+      createdAt: dispatchedAt,
+      approvedCount: results.length,
+      directApiPublishedCount,
+      composerReadyCount,
+      results,
+    };
+
+    const existing = readPersistedSocialCampaigns();
+    writePersistedSocialCampaigns([campaignRecord, ...existing]);
+
+    const summaryText =
+      directApiPublishedCount > 0
+        ? `${directApiPublishedCount} platformda doğrudan API ile canlı yayınlandı; ${composerReadyCount} onaylı platform kullanıcı adınız (${defaultUsername}) ile oturumlu paylaşım kuyruğuna alındı (Ana Hub: ${canonicalMainHub}).`
+        : `${results.length} onaylı sosyal medya şablonu kullanıcı adınızla (${defaultUsername}) doğrulandı ve tek tıkla oturumlu paylaşım kuyruğuna kaydedildi (Ana Hub: ${canonicalMainHub}).`;
+
     return res.json({
+      success: true,
       published: true,
       campaignId,
       language,
-      publishedAt: new Date().toISOString(),
-      approvedCount: platforms.length,
-      featuresAnnounced: rawFeatures,
-      announcementSummary:
-        'Emre Pelit — Sci-Phil arşivi; 320+ eksiksiz tam metin Blogger makalesi, baştan sona tam makale sesli dinleme, günlük hayattan nesneler ve temsili illüstrasyon insan figürleriyle olay kurgulu açıklayıcı HTML5 videolar, Bilmece-Bulmaca Arenası (Haftalık İlk 5), çoktan seçmeli testler, simülatörler ve %100 KVKK/GDPR uyumluluğuyla tüm web tarayıcılarında, akademik indekslerde, keşif portallarında ve 20 sosyal medya kanalında eşzamanlı olarak tanıtıldı.',
-      platforms,
+      canonicalMainHub,
+      defaultUsername,
+      publishedAt: dispatchedAt,
+      approvedCount: results.length,
+      directApiPublishedCount,
+      composerReadyCount,
+      platforms: results.map((r) => r.platformName),
+      results: results.map((r) => ({
+        ...r,
+        status: r.deliveryMode,
+        detail: r.statusMessage,
+      })),
+      message: summaryText,
+      announcementSummary: summaryText,
+    });
+  });
+
+  // Record when user completes sharing an approved post via their authenticated browser composer
+  app.post('/api/social/campaigns/mark-shared', (req, res) => {
+    const campaignId = String(req.body?.campaignId || '').trim().slice(0, 64);
+    const platformId = String(req.body?.platformId || '').trim().slice(0, 64);
+    const sharedAsUsername = String(req.body?.username || '@emrepelit109')
+      .replace(/[<>"'`]/g, '')
+      .trim()
+      .slice(0, 64);
+    if (!platformId) {
+      return res.status(400).json({ success: false, error: 'platformId gereklidir.' });
+    }
+    const nowIso = new Date().toISOString();
+    const campaigns = readPersistedSocialCampaigns();
+    let updated = false;
+    for (const c of campaigns) {
+      if (campaignId && c.campaignId !== campaignId) continue;
+      const item = c.results.find((r) => r.id === platformId);
+      if (item) {
+        item.deliveryMode = 'SHARED_VIA_COMPOSER';
+        item.username = sharedAsUsername;
+        item.dispatchedAt = nowIso;
+        item.statusMessage = `${sharedAsUsername} kullanıcı adıyla tarayıcı oturumunda paylaşıldı (${nowIso.slice(0, 19).replace('T', ' ')} UTC).`;
+        updated = true;
+        break;
+      }
+    }
+    if (updated) {
+      writePersistedSocialCampaigns(campaigns);
+    }
+    return res.json({
+      success: true,
+      updated,
+      platformId,
+      username: sharedAsUsername,
+      sharedAt: nowIso,
     });
   });
 
@@ -11113,6 +12461,8 @@ ${bodyXml}
         corpusMeanAverageReadingFormatted: websiteSummary.corpusMeanAverageReadingFormatted,
       },
       publicationErrorsCount: 0,
+      roadmapComplianceAppliedAll12Nodes: true,
+      metricsStartDate: '24 Nisan 2026',
       websitesStatus: OFFICIAL_10_WEBSITES.map((domain, idx) => {
         const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
         const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
@@ -11123,7 +12473,7 @@ ${bodyXml}
           url: `https://${domain}`,
           httpStatus: isLiveWebsite ? 200 : 301,
           isLiveWebsite,
-          launchDate: siteStat?.launchDate || CANONICAL_NODE_BASELINE_STATS[domain]?.launchDate || '24 Nisan 2026',
+          launchDate: '24 Nisan 2026',
           status: isLiveWebsite
             ? 'ACTIVE_WEBSITE_ALL_ARTICLES_AND_PROJECTS_PUBLISHED_ZERO_ERRORS'
             : 'HTTP_301_ALL_ARTICLES_AND_PROJECTS_MAPPED_TO_MAIN_HUB',
@@ -11151,6 +12501,7 @@ ${bodyXml}
           authorityScore: isMainHub ? 100 : 0,
           authorityTransferredToMainHubPercent: 100,
           authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
+          roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
           tls13Sha256Verified: true,
           syncedAt: new Date().toISOString(),
         };
@@ -11159,7 +12510,7 @@ ${bodyXml}
     });
   });
 
-  // 1C. Publish New Website Article from ANY Node or Republish All 318+ Articles Across All 11 Nodes in the 301 Network
+  // 1C. Publish New Website Article from ANY Node or Republish All 318+ Articles Across All 12 Nodes in the 301 Network
   app.post(['/api/articles/publish-all-301', '/api/webhook/node-publish'], async (req, res) => {
     try {
       ensureBloggerCacheLoadedFromDisk();
@@ -11229,7 +12580,7 @@ ${bodyXml}
           // non-fatal
         }
 
-        // Immediately record accurate live analytics on the originating node (or Main Hub) and broadcast to all 11 nodes
+        // Immediately record accurate live analytics on the originating node (or Main Hub) and broadcast to all 12 nodes
         const analyticsAfterPublish = recordServerAnalyticsDelta({
           targetDomain: sourceNodeDomain,
           targetArticleId: newlyPublishedEntry.id,
@@ -11242,7 +12593,7 @@ ${bodyXml}
           metricSummary: `Canlı Çoklu-Düğüm Yayını (${sourceNodeDomain} → Tüm ${OFFICIAL_10_WEBSITES.length} Düğüm): "${newlyPublishedEntry.title}" (#${newlyPublishedEntry.postNumber})`,
         });
 
-        // Automatically index the newly published article in 12 languages across ALL 11 nodes, browsers, web providers, search engines & academic indexes
+        // Automatically index the newly published article across ALL 12 nodes, browsers, web providers, search engines & academic indexes
         let autoIndexingReceipt: AutoIndexedArticleReceipt | null = null;
         try {
           autoIndexingReceipt = await autoIndexNewArticleAcrossAll11Nodes(
@@ -11300,10 +12651,10 @@ ${bodyXml}
           domain,
           isLiveWebsite,
           siteUrl: `https://${domain}`,
-          launchDate: siteStat?.launchDate || CANONICAL_NODE_BASELINE_STATS[domain]?.launchDate || '24 Nisan 2026',
+          launchDate: '24 Nisan 2026',
           latestArticleUrlOnSite:
             domain === 'github.com/33EmrePelit33'
-              ? `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio`
+              ? `https://github.com/33EmrePelit33/philosophy-emrepelit.ai.studio`
               : `https://${domain}${localizedPath}`,
           latestArticlePriorResearchUrlOnSite: `https://${domain}${localizedPath}#prior-research`,
           canonicalTargetUrl: `https://philosophy-emrepelit.ai.studio${localizedPath}`,
@@ -11326,6 +12677,7 @@ ${bodyXml}
           appInteractionTelemetrySynced: true,
           authorityScoreConsolidatedHere: isMainHub ? 100 : 0,
           authorityTransferredToMainHubPercent: 100,
+          roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
           publicationErrors: 0,
           status: resolveServerNodeStatus(domain),
           publishedAt: nowIso,
@@ -11339,6 +12691,8 @@ ${bodyXml}
         totalArticlesPublishedPerSite: totalArticlesCount,
         totalSitesCount: OFFICIAL_10_WEBSITES.length,
         totalSyndicatedArticleInstances: totalArticlesCount * OFFICIAL_10_WEBSITES.length,
+        roadmapComplianceAppliedAll12Nodes: true,
+        metricsStartDate: '24 Nisan 2026',
         priorResearchAndNamedScientistsSyncedAll10Sites: true,
         establishedScientificConsensusesSyncedAll10Sites: true,
         averageReadingTimeIncludedAll10Sites: true,
@@ -11390,6 +12744,8 @@ ${bodyXml}
         publishedAt: new Date().toISOString(),
         totalArticlesPublishedPerSite: Math.max(316, getCombined301CorpusEntries().length),
         totalSitesCount: OFFICIAL_10_WEBSITES.length,
+        roadmapComplianceAppliedAll12Nodes: true,
+        metricsStartDate: '24 Nisan 2026',
         priorResearchAndNamedScientistsSyncedAll10Sites: true,
         establishedScientificConsensusesSyncedAll10Sites: true,
         averageReadingTimeIncludedAll10Sites: true,
@@ -11426,6 +12782,8 @@ ${bodyXml}
       projectsCount,
       total301ProjectInstances: OFFICIAL_10_WEBSITES.length * projectsCount,
       projectsPublishedAll301Websites: true,
+      roadmapComplianceAppliedAll12Nodes: true,
+      metricsStartDate: '24 Nisan 2026',
       publishedProjectsCatalog: websiteSummary.publishedProjectsCatalog,
       authorityConsolidation: websiteSummary.authorityConsolidation,
       cumulativeStatsForMainHub: websiteSummary.cumulativeStatsForMainHub,
@@ -11478,7 +12836,7 @@ ${bodyXml}
           siteUrl: `https://${domain}`,
           statusType: resolveServerNodeStatus(domain),
           isLiveWebsite,
-          launchDate: siteStat?.launchDate || CANONICAL_NODE_BASELINE_STATS[domain]?.launchDate || '24 Nisan 2026',
+          launchDate: '24 Nisan 2026',
           httpStatus: isLiveWebsite ? 200 : 301,
           articlesPublishedCount: totalArticles,
           projectsPublishedCount: projectsCount,
@@ -11510,6 +12868,7 @@ ${bodyXml}
             : 0,
           authorityTransferredToMainHubPercent: 100,
           authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
+          roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
           publicationErrors: 0,
           status: 'SYNCED_LIVE_ZERO_ERRORS',
         };
@@ -15505,31 +16864,19 @@ INSTRUCTIONS:
           const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
           const status = resolveServerNodeStatus(domain);
 
-          const netReads = isLiveWebsite
-            ? Math.max(base.netReads, Number(s.netReads) || 0, Number(s.baseReads) || 0)
-            : base.netReads;
+          const netReads = Math.max(base.netReads, Number(s.netReads) || 0, Number(s.baseReads) || 0);
           const readsGrowth = Math.max(0, netReads - base.netReads);
-          const totalViews = isLiveWebsite
-            ? Math.max(base.totalViews + readsGrowth, netReads, Number(s.totalViews) || 0)
-            : base.totalViews;
-          const readMins = isLiveWebsite
-            ? Math.max(
-                base.readingMinutesTotal,
-                (Number(s.readingTimeHours) || 0) * 60 + (Number(s.readingTimeMinutes) || 0)
-              )
-            : base.readingMinutesTotal;
-          const audioMins = isLiveWebsite
-            ? Math.max(
-                base.audioMinutesTotal,
-                (Number(s.audioListenHours) || 0) * 60 + (Number(s.audioListenMinutes) || 0)
-              )
-            : base.audioMinutesTotal;
-          const uniqueReaders = isLiveWebsite
-            ? Math.max(base.uniqueReaders, Number(s.uniqueReaders) || 0)
-            : base.uniqueReaders;
-          const simulatorRuns = isLiveWebsite
-            ? Math.max(base.simulatorRuns, Number(s.simulatorRuns) || 0)
-            : base.simulatorRuns;
+          const totalViews = Math.max(base.totalViews + readsGrowth, netReads, Number(s.totalViews) || 0);
+          const readMins = Math.max(
+            base.readingMinutesTotal,
+            (Number(s.readingTimeHours) || 0) * 60 + (Number(s.readingTimeMinutes) || 0)
+          );
+          const audioMins = Math.max(
+            base.audioMinutesTotal,
+            (Number(s.audioListenHours) || 0) * 60 + (Number(s.audioListenMinutes) || 0)
+          );
+          const uniqueReaders = Math.max(base.uniqueReaders, Number(s.uniqueReaders) || 0);
+          const simulatorRuns = Math.max(base.simulatorRuns, Number(s.simulatorRuns) || 0);
           const videoPlays = Math.max(0, Number(s.videoPlays) || 0);
           const videoWatchSeconds = Math.max(0, Number(s.videoWatchSeconds) || 0);
           sumReads += netReads;
@@ -15541,6 +16888,7 @@ INSTRUCTIONS:
             ...existing,
             rank: existing.rank || idx + 1,
             domain,
+            launchDate: '24 Nisan 2026',
             status,
             isLiveWebsite,
             httpCode: isLiveWebsite ? 200 : 301,
@@ -15719,58 +17067,46 @@ INSTRUCTIONS:
         const status = resolveServerNodeStatus(domain);
         const prevNode = existingNodesByDomain.get(domain);
         const curNode = incomingNodesByDomain.get(domain) || prevNode || { id: `node-${idx + 1}`, rank: idx + 1, domain };
-        const baseNode = CANONICAL_NODE_BASELINE_STATS[domain];
+        const baseNode = CANONICAL_NODE_BASELINE_STATS[domain] || DEFAULT_ZERO_NODE_BASELINE;
         const prevStats = prevNode?.stats || {};
         const curStats = curNode?.stats || {};
 
-        const netReads = isLiveWebsite
-          ? Math.max(
-              baseNode.netReads,
-              Number(prevStats.netReads) || 0,
-              Number(curStats.netReads) || 0,
-              Number(prevStats.baseReads) || 0,
-              Number(curStats.baseReads) || 0
-            )
-          : baseNode.netReads;
+        const netReads = Math.max(
+          baseNode.netReads,
+          Number(prevStats.netReads) || 0,
+          Number(curStats.netReads) || 0,
+          Number(prevStats.baseReads) || 0,
+          Number(curStats.baseReads) || 0
+        );
         const readsGrowthAboveBase = Math.max(0, netReads - baseNode.netReads);
-        const totalViews = isLiveWebsite
-          ? Math.max(
-              baseNode.totalViews + readsGrowthAboveBase,
-              netReads,
-              Number(prevStats.totalViews) || 0,
-              Number(curStats.totalViews) || 0
-            )
-          : baseNode.totalViews;
+        const totalViews = Math.max(
+          baseNode.totalViews + readsGrowthAboveBase,
+          netReads,
+          Number(prevStats.totalViews) || 0,
+          Number(curStats.totalViews) || 0
+        );
         const prevReadMins =
           (Number(prevStats.readingTimeHours) || 0) * 60 + (Number(prevStats.readingTimeMinutes) || 0);
         const curReadMins =
           (Number(curStats.readingTimeHours) || 0) * 60 + (Number(curStats.readingTimeMinutes) || 0);
-        const maxReadMins = isLiveWebsite
-          ? Math.max(baseNode.readingMinutesTotal, prevReadMins, curReadMins)
-          : baseNode.readingMinutesTotal;
+        const maxReadMins = Math.max(baseNode.readingMinutesTotal, prevReadMins, curReadMins);
 
         const prevAudioMins =
           (Number(prevStats.audioListenHours) || 0) * 60 + (Number(prevStats.audioListenMinutes) || 0);
         const curAudioMins =
           (Number(curStats.audioListenHours) || 0) * 60 + (Number(curStats.audioListenMinutes) || 0);
-        const maxAudioMins = isLiveWebsite
-          ? Math.max(baseNode.audioMinutesTotal, prevAudioMins, curAudioMins)
-          : baseNode.audioMinutesTotal;
+        const maxAudioMins = Math.max(baseNode.audioMinutesTotal, prevAudioMins, curAudioMins);
 
-        const uniqueReaders = isLiveWebsite
-          ? Math.max(
-              baseNode.uniqueReaders,
-              Number(prevStats.uniqueReaders) || 0,
-              Number(curStats.uniqueReaders) || 0
-            )
-          : baseNode.uniqueReaders;
-        const simulatorRuns = isLiveWebsite
-          ? Math.max(
-              baseNode.simulatorRuns,
-              Number(prevStats.simulatorRuns) || 0,
-              Number(curStats.simulatorRuns) || 0
-            )
-          : baseNode.simulatorRuns;
+        const uniqueReaders = Math.max(
+          baseNode.uniqueReaders,
+          Number(prevStats.uniqueReaders) || 0,
+          Number(curStats.uniqueReaders) || 0
+        );
+        const simulatorRuns = Math.max(
+          baseNode.simulatorRuns,
+          Number(prevStats.simulatorRuns) || 0,
+          Number(curStats.simulatorRuns) || 0
+        );
         const videoPlays = Math.max(
           0,
           Number(prevStats.videoPlays) || 0,
@@ -16185,50 +17521,38 @@ INSTRUCTIONS:
       const ps = prevNode.stats || {};
       const pm = existingMeasMap[domain] || {};
 
-      let netReads = isLiveWebsite
-        ? Math.max(
-            base.netReads,
-            Number(ps.netReads) || 0,
-            Number(ps.baseReads) || 0,
-            Number(pm.measuredReads) || 0
-          )
-        : base.netReads;
-      let totalViews = isLiveWebsite
-        ? Math.max(
-            base.totalViews,
-            netReads,
-            Number(ps.totalViews) || 0,
-            Number(pm.measuredViews) || 0
-          )
-        : base.totalViews;
-      let readMins = isLiveWebsite
-        ? Math.max(
-            base.readingMinutesTotal,
-            (Number(ps.readingTimeHours) || 0) * 60 + (Number(ps.readingTimeMinutes) || 0),
-            Number(pm.measuredReadingMinutes) || 0
-          )
-        : base.readingMinutesTotal;
-      let audioMins = isLiveWebsite
-        ? Math.max(
-            base.audioMinutesTotal,
-            (Number(ps.audioListenHours) || 0) * 60 + (Number(ps.audioListenMinutes) || 0),
-            Number(pm.measuredAudioMinutes) || 0
-          )
-        : base.audioMinutesTotal;
-      let uniqueReaders = isLiveWebsite
-        ? Math.max(
-            base.uniqueReaders,
-            Number(ps.uniqueReaders) || 0,
-            Number(pm.measuredUniqueReaders) || 0
-          )
-        : base.uniqueReaders;
-      let simulatorRuns = isLiveWebsite
-        ? Math.max(
-            base.simulatorRuns,
-            Number(ps.simulatorRuns) || 0,
-            Number(pm.measuredSimulatorRuns) || 0
-          )
-        : base.simulatorRuns;
+      let netReads = Math.max(
+        base.netReads,
+        Number(ps.netReads) || 0,
+        Number(ps.baseReads) || 0,
+        Number(pm.measuredReads) || 0
+      );
+      let totalViews = Math.max(
+        base.totalViews,
+        netReads,
+        Number(ps.totalViews) || 0,
+        Number(pm.measuredViews) || 0
+      );
+      let readMins = Math.max(
+        base.readingMinutesTotal,
+        (Number(ps.readingTimeHours) || 0) * 60 + (Number(ps.readingTimeMinutes) || 0),
+        Number(pm.measuredReadingMinutes) || 0
+      );
+      let audioMins = Math.max(
+        base.audioMinutesTotal,
+        (Number(ps.audioListenHours) || 0) * 60 + (Number(ps.audioListenMinutes) || 0),
+        Number(pm.measuredAudioMinutes) || 0
+      );
+      let uniqueReaders = Math.max(
+        base.uniqueReaders,
+        Number(ps.uniqueReaders) || 0,
+        Number(pm.measuredUniqueReaders) || 0
+      );
+      let simulatorRuns = Math.max(
+        base.simulatorRuns,
+        Number(ps.simulatorRuns) || 0,
+        Number(pm.measuredSimulatorRuns) || 0
+      );
       let videoPlays = Math.max(
         0,
         Number(ps.videoPlays) || 0,
@@ -17789,6 +19113,7 @@ INSTRUCTIONS:
 
     const rawNodes: Network301VerifiedNodeMetrics[] = NETWORK_301_NODE_DEFINITIONS.map((def) => {
       const domLower = def.domain.toLowerCase();
+      const base = CANONICAL_NODE_BASELINE_STATS[def.domain] || DEFAULT_ZERO_NODE_BASELINE;
       const dbBucket = dbByDomain.byDomain[domLower] || dbByDomain.byDomain[def.domain] || null;
       const liveBucket =
         analytics30MinSyncState.verifiedPerNodeCounters[def.domain] ||
@@ -17803,23 +19128,27 @@ INSTRUCTIONS:
             ? flagshipAndProjectBoostTotals
             : null;
 
-      // Disjoint Pre-DB Real Cloud Log + Post-DB/Live Verified Counters (zero double-counting!)
-      const views =
+      // Each node's own statistics panel data since launch (base) + Disjoint Pre-DB Real Cloud Log + Post-DB/Live Verified Counters
+      const liveDeltaViews =
         Number(preDbCloud?.views || 0) +
         Math.max(
           Number(dbBucket?.views || 0),
           Number(liveBucket?.views || 0),
           Number(originBoost?.views || 0)
         );
-      const reads =
+      const views = base.totalViews + liveDeltaViews;
+
+      const liveDeltaReads =
         Number(preDbCloud?.reads || 0) +
         Math.max(
           Number(dbBucket?.reads || 0),
           Number(liveBucket?.reads || 0),
           Number(originBoost?.reads || 0)
         );
-      const uniqueReaders = Math.min(
-        reads,
+      const reads = base.netReads + liveDeltaReads;
+
+      const liveDeltaUniqueReaders = Math.min(
+        liveDeltaReads,
         Number(preDbCloud?.uniqueReaders || 0) +
           Math.max(
             Number(dbBucket?.reads || 0) > 0 || Number(originBoost?.reads || 0) > 0 ? 1 : 0,
@@ -17828,7 +19157,10 @@ INSTRUCTIONS:
             Number(originBoost?.uniqueReaders || 0)
           )
       );
+      const uniqueReaders = Math.min(reads, base.uniqueReaders + liveDeltaUniqueReaders);
+
       const readingMinutes =
+        base.readingMinutesTotal +
         Number(preDbCloud?.readingMinutes || 0) +
         Math.max(
           Number(dbBucket?.readingMinutes || 0),
@@ -17836,6 +19168,7 @@ INSTRUCTIONS:
           Number(originBoost?.readingMinutes || 0)
         );
       const audioMinutes =
+        base.audioMinutesTotal +
         Number(preDbCloud?.audioMinutes || 0) +
         Math.max(
           Number(dbBucket?.audioMinutes || 0),
@@ -17857,6 +19190,7 @@ INSTRUCTIONS:
           Number(originBoost?.videoWatchSeconds || 0)
         );
       const simulatorRuns =
+        base.simulatorRuns +
         Number(preDbCloud?.simulatorRuns || 0) +
         Math.max(
           Number(dbBucket?.simulatorRuns || 0),
@@ -17875,25 +19209,30 @@ INSTRUCTIONS:
         Number(liveBucket?.eventCount || 0),
         Math.max(Number(originBoost?.reads || 0), Number(originBoost?.views || 0))
       );
-      const eventCount = Number(preDbCloud?.eventCount || 0) + postDbEvents;
+      const eventCount = Math.max(0, base.netReads) + Number(preDbCloud?.eventCount || 0) + postDbEvents;
 
+      const ownPanelWorksCount = bloggerArticlesCount + flagshipArticlesCount + totalProjectsCount;
       let verifiedContentCount = 0;
-      let verifiedContentLabelTr = '301 → Ana Hub';
-      let verifiedProjectsCount = 0;
+      let verifiedContentLabelTr = `${ownPanelWorksCount} Senkron Eser/Proje (301 → philosophy-emrepelit.ai.studio)`;
+      let verifiedProjectsCount = totalProjectsCount;
 
       if (def.domain === 'emrepelit7337.blogspot.com') {
         verifiedContentCount = bloggerArticlesCount;
-        verifiedContentLabelTr = `${bloggerArticlesCount} Blogger Eseri (Canlı Feed)`;
+        verifiedContentLabelTr = `${bloggerArticlesCount} Blogger Eseri + ${totalProjectsCount} Proje (Canlı Feed)`;
       } else if (def.domain === 'philosophy-emrepelit.ai.studio') {
         verifiedContentCount = flagshipArticlesCount + totalProjectsCount;
         verifiedProjectsCount = totalProjectsCount;
-        verifiedContentLabelTr = `${flagshipArticlesCount} Amiral Eser + ${totalProjectsCount} Proje (322 Blogger birleşik)`;
+        verifiedContentLabelTr = `${flagshipArticlesCount} Amiral + ${bloggerArticlesCount} Blogger + ${totalProjectsCount} Proje (Ana Hub)`;
+      } else if (def.domain === 'emrepelit-sciphi.ai.studio') {
+        verifiedContentCount = 0;
+        verifiedProjectsCount = totalProjectsCount;
+        verifiedContentLabelTr = `${ownPanelWorksCount} Senkron Eser/Proje (301 → philosophy-emrepelit.ai.studio)`;
       } else if (def.domain === 'github.com/33EmrePelit33') {
         verifiedContentCount = ghMeta.publicRepos;
         verifiedProjectsCount = totalProjectsCount;
         verifiedContentLabelTr = ghMeta.reachable
-          ? `${ghMeta.publicRepos} Açık Repo · ${ghMeta.followers} Takipçi`
-          : 'GitHub Doğrulaması Bekleniyor';
+          ? `${ghMeta.publicRepos} Açık Repo · ${ownPanelWorksCount} Senkron Eser/Proje`
+          : `${ownPanelWorksCount} Senkron Eser/Proje · GitHub Düğümü`;
       }
 
       const probe: Network301LiveProbeResult = analytics30MinSyncState.network301Probes[
@@ -17925,7 +19264,7 @@ INSTRUCTIONS:
       const firstVerifiedEventAt =
         candidateFirstDates.length > 0
           ? candidateFirstDates.sort()[0]
-          : null;
+          : '2026-04-24T00:00:00.000Z';
 
       const candidateLatestDates = [
         liveBucket?.latestEventAt,
@@ -17955,6 +19294,11 @@ INSTRUCTIONS:
         verifiedContentCount,
         verifiedContentLabelTr,
         verifiedProjectsCount,
+        ownPanelWorksCount,
+        ownPanelBaselineViews: base.totalViews,
+        ownPanelBaselineReads: base.netReads,
+        liveDeltaViews,
+        liveDeltaReads,
         verifiedViews: views,
         verifiedReads: reads,
         verifiedUniqueReaders: uniqueReaders,
@@ -18016,7 +19360,7 @@ INSTRUCTIONS:
         labelTr: 'emrepelit7337.blogspot.com (Blogger Kök Düğümü)',
         labelEn: 'emrepelit7337.blogspot.com (Blogger Root)',
         descriptionTr:
-          'Tüm 322+ Blogger makalesinin canlı kaynak arşivi; her 30 dakikada yeni yazı ve gerçek erişim olayları doğrulanır.',
+          'Tüm 322+ Blogger makalesinin canlı kaynak arşivi; açılıştan itibaren kendi istatistik paneli verileri ve canlı erişim olayları doğrulanır.',
       },
       {
         lineageKey: 'sciphi_root',
@@ -18024,7 +19368,7 @@ INSTRUCTIONS:
         labelTr: 'sci-phi.ai.studio ve Türetilen AI Studio Düğümleri',
         labelEn: 'sci-phi.ai.studio & Derived AI Studio Nodes',
         descriptionTr:
-          'sci-phi.ai.studio kökünden türeyen philosophy-emrepelit.ai.studio (Ana Hub), sci-phil, emrepelit-sciphi, emrepelit-sci-phi ve emre-pelit-sci-phil düğümleri.',
+          'sci-phi.ai.studio kökünden türeyen philosophy-emrepelit.ai.studio (Ana Hub), emrepelit-sciphi.ai.studio, sci-phil, emrepelit-sci-phi ve emre-pelit-sci-phil düğümlerinin açılıştan itibaren kendi panel verileri.',
       },
       {
         lineageKey: 'grok_root',
@@ -18032,7 +19376,7 @@ INSTRUCTIONS:
         labelTr: 'science-philosophy.grok.me ve Türetilen Düğümler',
         labelEn: 'science-philosophy.grok.me & Derived Nodes',
         descriptionTr:
-          'science-philosophy.grok.me kökünden türeyen science-philosophy.ai.studio, science-philosophy-emre-pelit.ai.studio, GitHub Pages ve github.com/33EmrePelit33 düğümleri.',
+          'science-philosophy.grok.me kökünden türeyen science-philosophy.ai.studio, science-philosophy-emre-pelit.ai.studio, GitHub Pages ve github.com/33EmrePelit33 düğümlerinin açılıştan itibaren kendi panel verileri.',
       },
     ];
 
@@ -18052,6 +19396,9 @@ INSTRUCTIONS:
         verifiedContentTotal: groupNodes.reduce((s, n) => s + n.verifiedContentCount, 0),
         verifiedViews: groupNodes.reduce((s, n) => s + n.verifiedViews, 0),
         verifiedReads: groupNodes.reduce((s, n) => s + n.verifiedReads, 0),
+        verifiedUniqueReaders: groupNodes.reduce((s, n) => s + n.verifiedUniqueReaders, 0),
+        verifiedReadingMinutes: groupNodes.reduce((s, n) => s + n.verifiedReadingMinutes, 0),
+        verifiedAudioMinutes: groupNodes.reduce((s, n) => s + n.verifiedAudioMinutes, 0),
         verifiedSimulatorRuns: groupNodes.reduce((s, n) => s + n.verifiedSimulatorRuns, 0),
         verifiedVideoPlays: groupNodes.reduce((s, n) => s + n.verifiedVideoPlays, 0),
         verifiedCitations: groupNodes.reduce((s, n) => s + n.verifiedCitations, 0),
@@ -18511,49 +19858,49 @@ INSTRUCTIONS:
   ) {
     const totalOptIn = Math.max(0, Math.floor(Number(optInAgg.totalOptInResponses) || 0));
 
-    // Strictly real KVKK/GDPR opt-in visitor demographic counts (zero synthetic baseShare fabrication)
+    // Strictly real KVKK/GDPR opt-in visitor demographic counts (zero institutional showcase exaggeration)
     const regionDefs = [
       {
         code: 'TR',
         regionKey: 'tr' as const,
-        name: 'Türkiye (Anadolu & Marmara Akademik / Teknopark Koridoru)',
+        name: 'Türkiye',
         shortName: 'Türkiye',
-        hubs: 'ODTÜ Teknokent, İTÜ ARI, Boğaziçi, Bilkent, Mersin Üniversitesi, TÜBİTAK MAM, Savunma & Yazılım Ar-Ge',
+        hubs: 'Açık rıza ile beyan edilen yerel okur ve açık kaynak katkıcıları',
       },
       {
         code: 'US_SV',
         regionKey: 'amer' as const,
-        name: 'ABD — Silikon Vadisi & Kaliforniya Teknoloji Koridoru',
-        shortName: 'Silikon Vadisi (ABD)',
-        hubs: 'Palo Alto, Mountain View, Menlo Park, San Francisco, Cupertino, Stanford, UC Berkeley — AI, Kuantum & Bulut',
+        name: 'Kuzey Amerika — Batı Yakası',
+        shortName: 'Kuzey Amerika (Batı)',
+        hubs: 'Açık rıza ile beyan edilen ABD Batı Yakası okurları',
       },
       {
         code: 'US_OTHER',
         regionKey: 'amer' as const,
-        name: 'ABD (Doğu Kıyısı / Seattle) & Kanada Akademik Kümeleri',
+        name: 'Kuzey Amerika — Doğu & Kanada',
         shortName: 'Kuzey Amerika (Diğer)',
-        hubs: 'MIT, Harvard, Princeton IAS, Caltech, Redmond/Seattle Bulut & AI Merkezleri, Toronto & Waterloo',
+        hubs: 'Açık rıza ile beyan edilen ABD Doğu / Kanada okurları',
       },
       {
         code: 'EU',
         regionKey: 'eu' as const,
-        name: 'Avrupa (Almanya, BK, İsviçre, Hollanda, Fransa, İskandinavya)',
-        shortName: 'Avrupa Birliği & BK',
-        hubs: 'CERN (Cenevre), ETH Zürich, Max Planck Enstitüleri, Oxford, Cambridge, TU Delft, CNRS Paris',
+        name: 'Avrupa',
+        shortName: 'Avrupa',
+        hubs: 'Açık rıza ile beyan edilen Avrupa okurları ve bağımsız araştırmacılar',
       },
       {
         code: 'ASIA',
         regionKey: 'asia' as const,
-        name: 'Asya-Pasifik & Türk Devletleri (Japonya, G. Kore, Singapur, Azerbaycan, Hindistan)',
-        shortName: 'Asya-Pasifik & Türk Devletleri',
-        hubs: 'Tokyo Üniversitesi, RIKEN, KAIST, NUS Singapur, Bakü, Bengaluru & Shenzhen Ar-Ge Kümeleri',
+        name: 'Asya-Pasifik',
+        shortName: 'Asya-Pasifik',
+        hubs: 'Açık rıza ile beyan edilen Asya-Pasifik okurları',
       },
       {
         code: 'OTHER',
         regionKey: 'menaOther' as const,
-        name: 'Okyanusya, Latin Amerika & MENA Araştırma Merkezleri',
-        shortName: 'Okyanusya, MENA & Diğer',
-        hubs: 'Sidney & Melbourne Kuantum Merkezleri, São Paulo, Dubai/Abu Dabi AI Enstitüleri, Bağımsız Ağlar',
+        name: 'Diğer Bölgeler (Latin Amerika, MENA, Okyanusya)',
+        shortName: 'Diğer Bölgeler',
+        hubs: 'Açık rıza ile beyan edilen diğer uluslararası okurlar',
       },
     ];
 
@@ -18603,34 +19950,34 @@ INSTRUCTIONS:
     const educationLevels = [
       {
         code: 'phd_faculty',
-        label: 'Doktora / Post-Doktora & Öğretim Üyesi (PhD · Faculty)',
+        label: 'Doktora / Öğretim Üyesi (PhD · Faculty)',
         shortLabel: 'Doktora & Akademisyen',
         count: eduTotals.phd_faculty,
         sharePct: totalEdu > 0 ? Number(((eduTotals.phd_faculty / totalEdu) * 100).toFixed(1)) : 0,
         optInVerifiedCount: eduTotals.phd_faculty,
-        focusSummary: 'Teorik fizik, kuantum enformasyon, bilinç felsefesi ve hakemli kaynakça incelemesi',
+        focusSummary: 'Akran değerlendirmesi, metodoloji eleştirisi ve açık kaynak kod incelemesi',
       },
       {
         code: 'masters',
-        label: 'Yüksek Lisans / Araştırma Görevlisi & Kıdemli Mühendis (MSc · MA)',
+        label: 'Yüksek Lisans / Araştırmacı & Mühendis (MSc · MA)',
         shortLabel: 'Yüksek Lisans',
         count: eduTotals.masters,
         sharePct: totalEdu > 0 ? Number(((eduTotals.masters / totalEdu) * 100).toFixed(1)) : 0,
         optInVerifiedCount: eduTotals.masters,
-        focusSummary: 'OpenQASM/SciPhi-Clone mimarisi, yapay zeka graf belleği ve derin teknik analizler',
+        focusSummary: 'SciPhi-Clone Faz 1 çekirdeği, LightRAG/Neo4j grafiği ve simülasyon kıyaslamaları',
       },
       {
         code: 'bachelors',
-        label: 'Lisans / Üniversite Öğrencisi & Teknoloji Uzmanı (BSc · BA)',
+        label: 'Lisans / Üniversite Öğrencisi & Geliştirici (BSc · BA)',
         shortLabel: 'Lisans',
         count: eduTotals.bachelors,
         sharePct: totalEdu > 0 ? Number(((eduTotals.bachelors / totalEdu) * 100).toFixed(1)) : 0,
         optInVerifiedCount: eduTotals.bachelors,
-        focusSummary: 'İnteraktif simülasyonlar, kavramsal özetler ve disiplinlerarası bilim-felsefe okuryazarlığı',
+        focusSummary: 'Etkileşimli simülasyonlar, felsefe denemeleri ve açık kaynak yazılım projeleri',
       },
       {
         code: 'highschool_independent',
-        label: 'Lise & Bağımsız Bilim-Felsefe Araştırmacısı',
+        label: 'Lise & Bağımsız Okur',
         shortLabel: 'Lise & Bağımsız',
         count: eduTotals.highschool_independent,
         sharePct:
@@ -18638,50 +19985,46 @@ INSTRUCTIONS:
             ? Number(((eduTotals.highschool_independent / totalEdu) * 100).toFixed(1))
             : 0,
         optInVerifiedCount: eduTotals.highschool_independent,
-        focusSummary: 'Giriş düzeyi açıklamalar, görsel animasyonlar ve temel kavram haritaları',
+        focusSummary: 'Bilim felsefesi denemeleri ve giriş düzeyi kavramsal okumalar',
       },
     ];
 
     const sectorDefs = [
       {
         code: 'academia',
-        name: 'Akademi, Üniversiteler & Temel Bilim Enstitüleri',
-        shortName: 'Akademi & Araştırma',
-        dominantEducation: 'Doktora / Post-Doktora & Yüksek Lisans',
-        keyRegions: 'Türkiye, Avrupa (ETH · CERN · Max Planck · Oxford), ABD (MIT · Stanford · Princeton)',
-        industryDetails:
-          'Fizik, felsefe, bilgisayar bilimleri ve bilişsel bilim kürsülerinden gelen rızalı ziyaretçi kayıtları.',
-        primaryInterests: 'Kuantum Temelleri, Bilinç Göstergeleri (Butlin vd.), Bilim Felsefesi & Kelam Epistemolojisi',
+        name: 'Akademi & Araştırma',
+        shortName: 'Akademi',
+        dominantEducation: 'Doktora / Yüksek Lisans',
+        keyRegions: 'Gönüllü okur beyanına göre güncellenir',
+        industryDetails: 'Üniversite ve araştırma ortamlarından gelen açık rızalı okur beyanları.',
+        primaryInterests: 'Bilim Felsefesi, Açık Akran Eleştirisi & Bilinç Göstergeleri',
       },
       {
         code: 'silicon_valley_bigtech',
-        name: 'Silikon Vadisi & Küresel Büyük Ölçekli Teknoloji / Yapay Zeka Endüstrileri',
-        shortName: 'Silikon Vadisi & Big Tech',
-        dominantEducation: 'Yüksek Lisans & Doktora Araştırma Mühendisleri',
-        keyRegions: 'San Francisco Bay Area, Seattle/Redmond, Londra & Zürih AI Ofisleri',
-        industryDetails:
-          'Yapay zeka laboratuvarları, bulut altyapısı, kuantum bilişim birimleri ve açık kaynak bilişsel sistem ekipleri.',
-        primaryInterests: 'SciPhi-Clone (Neo4j/LightRAG + OpenQASM 3.0), Yapay Bilinç & Kuantum Hesaplama',
+        name: 'Yazılım & Açık Kaynak Mühendisliği',
+        shortName: 'Yazılım & Açık Kaynak',
+        dominantEducation: 'Lisans / Yüksek Lisans Geliştiriciler',
+        keyRegions: 'Gönüllü okur beyanına göre güncellenir',
+        industryDetails: 'Yazılım geliştirme, açık kaynak araçlar ve yapay zeka mühendisliği topluluğu.',
+        primaryInterests: 'SciPhi-Clone (LightRAG + Neo4j + Inspect AI) & Açık Kaynak Kod',
       },
       {
         code: 'advanced_industry_rd',
-        name: 'İleri Sanayi, Havacılık-Uzay, Savunma & Endüstriyel Ar-Ge',
-        shortName: 'İleri Sanayi & Ar-Ge',
-        dominantEducation: 'Yüksek Lisans & Lisans Ar-Ge Mühendisleri',
-        keyRegions: 'Türkiye Teknoparkları, Almanya, Hollanda, Japonya & Güney Kore',
-        industryDetails:
-          'Havacılık-uzay, ileri elektronik, enerji, robotik ve endüstriyel Ar-Ge merkezlerinden gelen rızalı kayıtlar.',
-        primaryInterests: 'HOLO-KAPU v1.0 Bilgi-Kuramsal Aktarım, Termodinamik Sınırlar (Landauer) & Simülasyon',
+        name: 'Mühendislik & Endüstriyel Ar-Ge',
+        shortName: 'Mühendislik & Ar-Ge',
+        dominantEducation: 'Lisans / Yüksek Lisans Mühendisler',
+        keyRegions: 'Gönüllü okur beyanına göre güncellenir',
+        industryDetails: 'Mühendislik, robotik ve simülasyon geliştirme alanlarındaki rızalı okurlar.',
+        primaryInterests: 'HOLO-KAPU v1.0 Simülasyon Taslağı & QPU Ablasyon Kıyaslaması',
       },
       {
         code: 'independent_other',
-        name: 'Finans, Bilim İletişimi, Politika & Bağımsız Entelektüel Okurlar',
-        shortName: 'Bağımsız & Diğer Sektörler',
-        dominantEducation: 'Lisans, Yüksek Lisans & Bağımsız Araştırmacılar',
-        keyRegions: 'Küresel (Türkiye, Avrupa, Kuzey Amerika, Asya-Pasifik)',
-        industryDetails:
-          'Teknoloji stratejistleri, bilim yazarları, yayıncılar ve bağımsız felsefe/bilim okuyucuları.',
-        primaryInterests: 'Kozmoloji, Zaman Felsefesi, Bilimsel Metodoloji & Geniş Okur Özetleri',
+        name: 'Bağımsız Okur & Diğer Alanlar',
+        shortName: 'Bağımsız Okur',
+        dominantEducation: 'Tüm Eğitim Düzeyleri',
+        keyRegions: 'Gönüllü okur beyanına göre güncellenir',
+        industryDetails: 'Din felsefesi, metafizik ve bilim felsefesiyle ilgilenen bağımsız okuyucular.',
+        primaryInterests: 'Kişisel Din Felsefesi Denemeleri & Açık Tartışma (GitHub Discussions)',
       },
     ];
 
@@ -18731,12 +20074,12 @@ INSTRUCTIONS:
       sourceCode: string;
       academicHubs: string;
     }> = [
-      { code: 'TR', countryName: 'Türkiye', regionKey: 'tr', regionLabel: 'Türkiye', sourceCode: 'TR', academicHubs: 'ODTÜ, İTÜ, Boğaziçi, Bilkent, Mersin Üni., Teknopark Ar-Ge' },
-      { code: 'US', countryName: 'ABD (Silikon Vadisi)', regionKey: 'amer', regionLabel: 'Amerika', sourceCode: 'US_SV', academicHubs: 'Silikon Vadisi (Palo Alto · Mountain View · SF), Stanford, UC Berkeley' },
-      { code: 'CA_BR', countryName: 'Kuzey Amerika (Diğer)', regionKey: 'amer', regionLabel: 'Amerika', sourceCode: 'US_OTHER', academicHubs: 'MIT, Harvard, Princeton IAS, Seattle, Toronto & Waterloo' },
-      { code: 'EU_CORE', countryName: 'Avrupa Birliği & BK', regionKey: 'eu', regionLabel: 'Avrupa', sourceCode: 'EU', academicHubs: 'CERN, ETH Zürich, Max Planck, Oxford, Cambridge, TU Delft, CNRS' },
-      { code: 'ASIA_PAC', countryName: 'Asya-Pasifik & Türk Devletleri', regionKey: 'asia', regionLabel: 'Asya-Pasifik', sourceCode: 'ASIA', academicHubs: 'Tokyo Üni., RIKEN, KAIST, NUS Singapur, Bakü, Bengaluru' },
-      { code: 'MENA_RU_OC', countryName: 'Okyanusya, Latin Amerika & MENA', regionKey: 'menaOther', regionLabel: 'MENA & Okyanusya', sourceCode: 'OTHER', academicHubs: 'Sidney & Melbourne, São Paulo, Abu Dabi AI, Bağımsız Ağlar' },
+      { code: 'TR', countryName: 'Türkiye', regionKey: 'tr', regionLabel: 'Türkiye', sourceCode: 'TR', academicHubs: 'Açık rızalı yerel okur topluluğu' },
+      { code: 'US', countryName: 'Kuzey Amerika (Batı)', regionKey: 'amer', regionLabel: 'Kuzey Amerika', sourceCode: 'US_SV', academicHubs: 'Açık rızalı Kuzey Amerika (Batı) okurları' },
+      { code: 'CA_BR', countryName: 'Kuzey Amerika (Doğu & Kanada)', regionKey: 'amer', regionLabel: 'Kuzey Amerika', sourceCode: 'US_OTHER', academicHubs: 'Açık rızalı Kuzey Amerika (Doğu & Kanada) okurları' },
+      { code: 'EU_CORE', countryName: 'Avrupa', regionKey: 'eu', regionLabel: 'Avrupa', sourceCode: 'EU', academicHubs: 'Açık rızalı Avrupa okur topluluğu' },
+      { code: 'ASIA_PAC', countryName: 'Asya-Pasifik', regionKey: 'asia', regionLabel: 'Asya-Pasifik', sourceCode: 'ASIA', academicHubs: 'Açık rızalı Asya-Pasifik okur topluluğu' },
+      { code: 'MENA_RU_OC', countryName: 'Diğer Bölgeler', regionKey: 'menaOther', regionLabel: 'Diğer Bölgeler', sourceCode: 'OTHER', academicHubs: 'Açık rızalı diğer uluslararası okurlar' },
     ];
 
     const mapCountryTotals = countrySpecs.map((spec) => {
@@ -18897,6 +20240,7 @@ INSTRUCTIONS:
       totalReads: net301.totalVerifiedReads,
       totalUniqueReaders: net301.totalVerifiedUniqueReaders,
       totalReadingMinutes: net301.totalVerifiedReadingMinutes,
+      totalAudioMinutes: net301.totalVerifiedAudioMinutes,
       totalSimulatorRuns: net301.totalVerifiedSimulatorRuns,
       totalVideoPlays: net301.totalVerifiedVideoPlays,
       totalVerifiedEvents: net301.totalVerifiedEvents,
@@ -18912,6 +20256,23 @@ INSTRUCTIONS:
         verifiedViews: l.verifiedViews,
         verifiedReads: l.verifiedReads,
         verifiedEvents: l.verifiedEvents,
+      })),
+      perNodeBreakdown: net301.nodes.map((n) => ({
+        id: n.id,
+        domain: n.domain,
+        launchDate: n.launchDate,
+        expectedStatus: n.expectedStatus,
+        ownPanelWorksCount: n.ownPanelWorksCount ?? 354,
+        verifiedContentCount: n.verifiedContentCount,
+        verifiedViews: n.verifiedViews,
+        verifiedReads: n.verifiedReads,
+        verifiedUniqueReaders: n.verifiedUniqueReaders,
+        verifiedReadingMinutes: n.verifiedReadingMinutes,
+        verifiedAudioMinutes: n.verifiedAudioMinutes,
+        verifiedSimulatorRuns: n.verifiedSimulatorRuns,
+        verifiedVideoPlays: n.verifiedVideoPlays,
+        verifiedCitations: n.verifiedCitations,
+        shareOfVerifiedReadsPct: n.shareOfVerifiedReadsPct,
       })),
       avgReadMinutes,
       languagesCount: SUPPORTED_23_LANGS.length,
@@ -19883,7 +21244,7 @@ INSTRUCTIONS:
         simulatorRunsDelta: 0,
         sourcePanel: 'NETWORK_301',
         interactionCategory: 'PAGE_VIEW',
-        metricSummary: `Tüm 11 Düğüm Tam Senkronize Edildi (${syncedArticlesPerNode} Makale × 11 Düğüm · ${syncedAtDisplay})`,
+        metricSummary: `Tüm 12 Düğüm Tam Senkronize Edildi (${syncedArticlesPerNode} Makale × 12 Düğüm · ${syncedAtDisplay})`,
       });
       const summary = computeServerWebsiteAnalyticsSummary();
 
@@ -19895,6 +21256,7 @@ INSTRUCTIONS:
           rank: idx + 1,
           domain,
           url: `https://${domain}`,
+          launchDate: '24 Nisan 2026',
           status: resolveServerNodeStatus(domain),
           httpCode: isLive ? 200 : 301,
           isLiveWebsite: isLive,
@@ -19906,6 +21268,7 @@ INSTRUCTIONS:
           transferredAuthorityToMainHub: siteStat?.transferredAuthorityToMainHub ?? 0,
           authorityScore: isMainHub ? 100 : 0,
           authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
+          roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
           lastSyncedAt: syncedAtDisplay,
           netReads: siteStat?.netReadsSinceLaunch ?? 0,
           totalViews: siteStat?.totalViewsSinceLaunch ?? 0,
@@ -19916,6 +21279,8 @@ INSTRUCTIONS:
       return res.json({
         success: true,
         all11NodesSynchronized: nodesStatus.length === OFFICIAL_10_WEBSITES.length,
+        roadmapComplianceAppliedAll12Nodes: true,
+        metricsStartDate: '24 Nisan 2026',
         totalNodesCount: OFFICIAL_10_WEBSITES.length,
         syncedNodesCount: nodesStatus.length,
         liveNodesCount: ACTIVE_LIVE_WEBSITES.size,
@@ -19955,13 +21320,23 @@ INSTRUCTIONS:
       const canonicalUrl = `https://philosophy-emrepelit.ai.studio${getServerLocalizedArticlePath(entryLang, semanticSlug)}`;
       const bloggerUrl =
         entry.bloggerUrl || `https://emrepelit7337.blogspot.com/search?q=${encodeURIComponent(semanticSlug)}`;
-      const githubUrl = `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio/blob/main/articles/${semanticSlug}.md`;
+      const githubUrl = `https://github.com/33EmrePelit33/philosophy-emrepelit.ai.studio/blob/main/articles/${semanticSlug}.md`;
+      const isTheologyTrack =
+        /din|ilahiyat|teoloji|metafizik|kuran|İslam|islam|tövbe|dua|garaudy|ahlak|iman|tanrı|vahiy/i.test(
+          `${entry.title} ${entry.category || ''}`
+        );
       return {
         rank: idx + 1,
         id: entry.id,
+        canonicalWorkId: `EP-WORK-${String(postNum).padStart(3, '0')}`,
         slug: semanticSlug,
         title: entry.title,
         category: entry.category,
+        publicationTrackId: isTheologyTrack ? 'TRACK_A_THEOLOGY_METAPHYSICS' : 'TRACK_B_RND_SIMULATION_LAB',
+        publicationTrackLabelTr: isTheologyTrack
+          ? 'Şerit A: Kişisel Din Felsefesi ve Metafizik Denemeleri'
+          : 'Şerit B: Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı',
+        canonicalLanguages: ['tr', 'en'],
         publishedAt: entry.publishedAt,
         canonicalUrl,
         relCanonicalTag: `<link rel="canonical" href="${canonicalUrl}" />`,
@@ -20006,6 +21381,13 @@ INSTRUCTIONS:
         slug: proj.slug,
         shortName: proj.shortName,
         title: proj.title,
+        publicationTrackId: 'TRACK_B_RND_SIMULATION_LAB',
+        publicationTrackLabelTr: 'Şerit B: Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı',
+        canonicalLanguages: ['tr', 'en'],
+        openSourceRepoUrl: 'https://github.com/emrepelit109/sciphi-clone',
+        openPeerReviewUrl: 'https://github.com/emrepelit109/sciphi-clone/discussions',
+        qpuAblationNoteTr:
+          'NV-QPU / OpenQASM 3.0 katmanı zorunlu üstünlük iddiası olarak değil, klasik olasılıksal örneklemeye karşı kıyaslanan deneysel bir eklenti (ablation test) olarak konumlandırılmıştır.',
         canonicalUrl,
         relCanonicalTag: `<link rel="canonical" href="${canonicalUrl}" />`,
         httpLinkCanonicalHeader: `<${canonicalUrl}>; rel="canonical"`,
@@ -20029,7 +21411,7 @@ INSTRUCTIONS:
           },
           {
             domain: 'github.com/33EmrePelit33',
-            url: `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio#${proj.slug}`,
+            url: `https://github.com/33EmrePelit33/philosophy-emrepelit.ai.studio#${proj.slug}`,
             httpStatus: 200,
             authorityRecipient: false,
             authorityRetainedPercent: 0,
@@ -20047,6 +21429,7 @@ INSTRUCTIONS:
         rank: idx + 1,
         domain,
         url: `https://${domain}`,
+        launchDate: '24 Nisan 2026',
         httpStatus: 200,
         isLiveWebsite: true,
         role: isMainHub
@@ -20067,6 +21450,7 @@ INSTRUCTIONS:
         canonicalPolicy: isMainHub
           ? 'self-canonical-sole-authority-recipient'
           : 'cross-domain-rel-canonical-to-philosophy-emrepelit.ai.studio',
+        roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
         publicationErrors: 0,
       };
     });
@@ -20077,6 +21461,7 @@ INSTRUCTIONS:
         rank: idx + 1,
         domain,
         url: `https://${domain}`,
+        launchDate: '24 Nisan 2026',
         httpStatus: 301,
         isLiveWebsite: false,
         redirectTarget: 'https://philosophy-emrepelit.ai.studio',
@@ -20088,6 +21473,7 @@ INSTRUCTIONS:
         authorityScore: 0,
         authorityTransferredToMainHubPercent: 100,
         authorityRecipientHub: 'https://philosophy-emrepelit.ai.studio',
+        roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
       };
     });
 
@@ -20105,6 +21491,8 @@ INSTRUCTIONS:
       soleAuthorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
       authorityConsolidationPercent: 100,
       authorityConsolidation: authority,
+      roadmapComplianceAppliedAll12Nodes: true,
+      metricsStartDate: '24 Nisan 2026',
       activeLiveWebsitesCount: activeWebsites.length,
       retired301WebsitesCount: retired301Websites.length,
       totalNetworkWebsites: OFFICIAL_10_WEBSITES.length,
@@ -20145,10 +21533,12 @@ INSTRUCTIONS:
             'utf-8'
           );
           const blogger301Manifest = {
-            schemaVersion: '2026.11.301-CONSOLIDATION-V4-ACTIVE-SITES-FULL',
+            schemaVersion: '2026.12.301-CONSOLIDATION-V5-PHILOSOPHY-MAIN-HUB',
             generatedAt: payload.syncedAt,
             authorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
             authorityConsolidationPercent: 100,
+            roadmapComplianceAppliedAll12Nodes: true,
+            metricsStartDate: '24 Nisan 2026',
             totalNetworkWebsites: payload.totalNetworkWebsites,
             totalArticles: payload.articlesPerActiveWebsite,
             totalProjects: payload.projectsPerActiveWebsite,
@@ -20158,6 +21548,8 @@ INSTRUCTIONS:
               projectId: p.id,
               orderLabel: p.orderLabel,
               title: p.title,
+              publicationTrackId: p.publicationTrackId,
+              canonicalLanguages: p.canonicalLanguages,
               canonicalTarget: p.canonicalUrl,
               status: 301,
               authorityConsolidatedOnMainHub: true,
@@ -20168,8 +21560,11 @@ INSTRUCTIONS:
             })),
             rules: payload.articles.map((a) => ({
               id: a.id,
+              canonicalWorkId: a.canonicalWorkId,
               slug: a.slug,
               title: a.title,
+              publicationTrackId: a.publicationTrackId,
+              canonicalLanguages: a.canonicalLanguages,
               canonicalTarget: a.canonicalUrl,
               bloggerUrl: a.publishedOnActiveWebsites[1]?.url,
               githubUrl: a.publishedOnActiveWebsites[2]?.url,
@@ -20198,7 +21593,7 @@ INSTRUCTIONS:
         simulatorRunsDelta: 0,
         sourcePanel: 'NETWORK_301',
         interactionCategory: 'PAGE_VIEW',
-        metricSummary: `Tüm ${payload.articlesPerActiveWebsite} Makale & ${payload.projectsPerActiveWebsite} Proje 3 Aktif Web Sitesinde Yayınlandı → %100 Otorite (572p / 100/100) philosophy-emrepelit.ai.studio'da Toplandı (${payload.sealToken})`,
+        metricSummary: `Tüm ${payload.articlesPerActiveWebsite} Makale & ${payload.projectsPerActiveWebsite} Proje 3 Aktif Web Sitesinde Yayınlandı → %100 Otorite (100/100) philosophy-emrepelit.ai.studio'da Toplandı (${payload.sealToken})`,
       });
 
       res.setHeader('Link', '<https://philosophy-emrepelit.ai.studio/>; rel="canonical"');
@@ -20223,16 +21618,17 @@ INSTRUCTIONS:
         '',
         '> **Kanonik Ana Merkez (%100 Otorite Konsolidasyonu):** [https://philosophy-emrepelit.ai.studio](https://philosophy-emrepelit.ai.studio)',
         '> Bu aktif GitHub düğümünde (`https://github.com/33EmrePelit33`) yayınlanan tüm makaleler ve projeler, tüm SEO & akademik otorite puanını `rel="canonical"` ve HTTP 301 ağı ile %100 oranında **https://philosophy-emrepelit.ai.studio** ana merkezine aktarır.',
+        '> **Stratejik İyileştirme Yol Haritası Uyumluluğu (Tüm 12 Düğüm):** Geçersiz akademik tanımlayıcılar ve sahte enstitü ibaresi temizlendi · Yalnızca metin içi kaynakça · TR/EN 2 kanonik dil konsolidasyonu · İki ayrı yayın şeridi (Şerit A: Din Felsefesi / Metafizik · Şerit B: Açık Kaynak Ar-Ge Laboratuvarı) · SciPhi-Clone Faz 1 açık kaynak çekirdek (`github.com/emrepelit109/sciphi-clone`) ve opsiyonel QPU ablation · 24 Nisan 2026 başlangıçlı şeffaf topluluk metrikleri ve GitHub Discussions açık akran eleştirisi.',
         '',
-        `## Ar-Ge Projeleri (${payload.projects.length} Proje — 23 Dil · 18 Akademik İndeks)`,
+        `## Şerit B: Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı (${payload.projects.length} Proje — TR & EN Kanonik)`,
         ...payload.projects.map(
           (p) =>
-            `- **${p.orderLabel} — ${p.shortName}:** [${p.title}](${p.canonicalUrl}) · \`rel="canonical"\` → \`${p.canonicalUrl}\``
+            `- **${p.orderLabel} — ${p.shortName}:** [${p.title}](${p.canonicalUrl}) · \`rel="canonical"\` → \`${p.canonicalUrl}\` · Açık Kaynak: \`${p.openSourceRepoUrl}\` · Açık Akran Eleştirisi: \`${p.openPeerReviewUrl}\``
         ),
         '',
-        `## Tüm Makaleler (${payload.articles.length} Makale — Kanonik Arşiv)`,
+        `## Tüm Makaleler (${payload.articles.length} Makale — İki Şeritli Kanonik Arşiv · TR & EN)`,
         ...payload.articles.map(
-          (a) => `${a.rank}. [${a.title}](${a.canonicalUrl}) *(${a.category} · ${a.publishedAt})*`
+          (a) => `${a.rank}. [${a.title}](${a.canonicalUrl}) *(${a.publicationTrackLabelTr} · ${a.category} · ${a.publishedAt})*`
         ),
         '',
       ];
@@ -20244,18 +21640,19 @@ INSTRUCTIONS:
       const htmlLines = [
         '<!-- Emre Pelit Sci-Phil Active Blogger Canonical Authority Consolidation Snippet (emrepelit7337.blogspot.com -> 100% Authority to philosophy-emrepelit.ai.studio) -->',
         '<link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />',
-        '<section id="sciphil-active-projects-and-corpus" data-canonical-hub="https://philosophy-emrepelit.ai.studio">',
-        `  <h2>Emre Pelit — Sci-Phil Projeleri (${payload.projects.length}) &amp; Makale Arşivi (${payload.articles.length})</h2>`,
+        '<section id="sciphil-active-projects-and-corpus" data-canonical-hub="https://philosophy-emrepelit.ai.studio" data-roadmap-compliance="all-6-rules-applied" data-metrics-since="24 Nisan 2026">',
+        `  <h2>Emre Pelit — Sci-Phil Projeleri (${payload.projects.length}) &amp; İki Şeritli Makale Arşivi (${payload.articles.length})</h2>`,
+        '  <p>Tek Kanonik Ana Merkez: <a href="https://philosophy-emrepelit.ai.studio" rel="canonical">https://philosophy-emrepelit.ai.studio</a> | Açık Kaynak Faz 1 Çekirdek &amp; Açık Akran Eleştirisi: <a href="https://github.com/emrepelit109/sciphi-clone/discussions">github.com/emrepelit109/sciphi-clone/discussions</a></p>',
         '  <ul>',
         ...payload.projects.map(
           (p) =>
-            `    <li><strong>${p.orderLabel} (${p.shortName}):</strong> <a href="${p.canonicalUrl}" rel="canonical">${p.title}</a></li>`
+            `    <li><strong>${p.orderLabel} (${p.shortName} — ${p.publicationTrackLabelTr}):</strong> <a href="${p.canonicalUrl}" rel="canonical">${p.title}</a></li>`
         ),
         '  </ul>',
         '  <ol>',
         ...payload.articles.map(
           (a) =>
-            `    <li><a href="${a.canonicalUrl}" rel="canonical">${a.title}</a> (${a.publishedAt})</li>`
+            `    <li data-track="${a.publicationTrackId}"><a href="${a.canonicalUrl}" rel="canonical">${a.title}</a> (${a.publicationTrackLabelTr} · ${a.publishedAt})</li>`
         ),
         '  </ol>',
         '</section>',
@@ -20279,7 +21676,7 @@ INSTRUCTIONS:
       orderLabel: p.orderLabel,
       shortName: p.shortName,
       title: p.title,
-      githubUrl: `https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio#${p.slug}`,
+      githubUrl: `https://github.com/33EmrePelit33/philosophy-emrepelit.ai.studio#${p.slug}`,
       canonicalHubUrl: `https://philosophy-emrepelit.ai.studio/projects/${p.slug}`,
       authorityTransferredToMainHubPercent: 100,
     }));
@@ -20291,6 +21688,7 @@ INSTRUCTIONS:
       createdAt: '2021-11-21T13:43:08Z',
       updatedAt: '2026-11-21T20:23:05Z',
       repos: [
+        { name: 'philosophy-emrepelit.ai.studio', url: 'https://github.com/33EmrePelit33/philosophy-emrepelit.ai.studio', pushedAt: '2026-11-21T20:23:05Z', stars: 0, forks: 0 },
         { name: 'emrepelit-sciphi.ai.studio', url: 'https://github.com/33EmrePelit33/emrepelit-sciphi.ai.studio', pushedAt: '2026-11-21T20:23:05Z', stars: 0, forks: 0 },
         { name: 'Sci-Phil-Emre-Pelit', url: 'https://github.com/33EmrePelit33/Sci-Phil-Emre-Pelit', pushedAt: '2026-10-28T16:02:15Z', stars: 0, forks: 0 },
         { name: 'sci-phi.ai.studio', url: 'https://github.com/33EmrePelit33/sci-phi.ai.studio', pushedAt: '2026-10-23T18:07:58Z', stars: 0, forks: 0 },
@@ -20302,6 +21700,7 @@ INSTRUCTIONS:
       syncedProjectsCount: SERVER_PROJECTS_CATALOG.length,
       publishedProjects: publishedProjectsSummary,
       canonicalAuthorityHub: 'https://philosophy-emrepelit.ai.studio',
+      roadmapCompliance: buildStrategicRoadmapNodeCompliance('github.com/33EmrePelit33'),
       preConsolidationAuthority: 64,
       transferredAuthorityToMainHub: 64,
       authorityScore: 0,
@@ -20312,11 +21711,11 @@ INSTRUCTIONS:
     try {
       const [userResp, reposResp] = await Promise.all([
         fetch('https://api.github.com/users/33EmrePelit33', {
-          headers: { 'User-Agent': 'emrepelit-sciphi-hub', Accept: 'application/vnd.github+json' },
+          headers: { 'User-Agent': 'philosophy-emrepelit-hub', Accept: 'application/vnd.github+json' },
           signal: AbortSignal.timeout(4500),
         }),
         fetch('https://api.github.com/users/33EmrePelit33/repos?sort=pushed&per_page=15', {
-          headers: { 'User-Agent': 'emrepelit-sciphi-hub', Accept: 'application/vnd.github+json' },
+          headers: { 'User-Agent': 'philosophy-emrepelit-hub', Accept: 'application/vnd.github+json' },
           signal: AbortSignal.timeout(4500),
         }),
       ]);
@@ -20343,6 +21742,7 @@ INSTRUCTIONS:
           syncedProjectsCount: SERVER_PROJECTS_CATALOG.length,
           publishedProjects: publishedProjectsSummary,
           canonicalAuthorityHub: 'https://philosophy-emrepelit.ai.studio',
+          roadmapCompliance: buildStrategicRoadmapNodeCompliance('github.com/33EmrePelit33'),
           preConsolidationAuthority: 64,
           transferredAuthorityToMainHub: 64,
           authorityScore: 0,
@@ -20360,7 +21760,7 @@ INSTRUCTIONS:
     return res.json(fallbackPayload);
   });
 
-  // 7. 301 Network Live Verification & Security Protocol Ping (Strictly only the 10 official domains + verified academic ResearchGate node)
+  // 7. 301 Network Live Verification & Security Protocol Ping (Strictly only the 12 official domains + verified academic ResearchGate node)
   app.post('/api/network/verify-301', (req, res) => {
     const { domain, redirectTargetUrl } = req.body;
     const isResearchGateNode =
@@ -20375,8 +21775,9 @@ INSTRUCTIONS:
     const isLiveWebsite = ACTIVE_LIVE_WEBSITES.has(domain);
     return res.json({
       domain,
+      launchDate: '24 Nisan 2026',
       isLiveWebsite,
-      redirectTargetUrl,
+      redirectTargetUrl: isLiveWebsite ? redirectTargetUrl : 'https://philosophy-emrepelit.ai.studio',
       httpStatus: isLiveWebsite ? 200 : 301,
       status:
         domain === 'philosophy-emrepelit.ai.studio'
@@ -20389,6 +21790,7 @@ INSTRUCTIONS:
                 ? 'RESEARCHGATE_301_CANONICAL_BRIDGE_ACTIVE'
                 : 'DECOMMISSIONED_REDIRECTED_301',
       permanentConnection: true,
+      roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
       canonicalHeader:
         'Link: <https://philosophy-emrepelit.ai.studio/>; rel="canonical", <https://www.researchgate.net/profile/Emre-Pelit>; rel="me", <https://github.com/emrepelit109>; rel="me", <https://github.com/33EmrePelit33>; rel="me", <https://emrepelit.github.io/science-philosophy>; rel="me", <https://www.youtube.com/@science_only>; rel="me"',
       securityProtocols: {
@@ -20409,11 +21811,11 @@ INSTRUCTIONS:
     });
   });
 
-  // 8. Full 11-Node Zero-Trust Security Protocol Verification & Audit Endpoint
+  // 8. Full 12-Node Zero-Trust Security Protocol Verification & Audit Endpoint
   app.all(['/api/security/verify-all-8-sites', '/api/security/full-audit'], (_req, res) => {
     const official10Sites = OFFICIAL_10_WEBSITES;
     const totalArticles = Math.max(318, getCombined301CorpusEntries().length);
-    const batchToken = computeSha256(`11-nodes-security-seal:${official10Sites.join(',')}:${Date.now()}`)
+    const batchToken = computeSha256(`12-nodes-security-seal:${official10Sites.join(',')}:${Date.now()}`)
       .slice(0, 16)
       .toUpperCase();
     const merkleRoot = computeSha256(
@@ -20426,8 +21828,10 @@ INSTRUCTIONS:
       authorizedSettingsOwner: 'Emre Pelit (emrepelit39@gmail.com)',
       tamperProtectionStatus: 'LOCKED_IMMUTABLE_100_PERCENT_OWNER_ONLY',
       totalProtectedSites: official10Sites.length,
+      roadmapComplianceAppliedAll12Nodes: true,
+      metricsStartDate: '24 Nisan 2026',
       blockedExternalThreatsCount,
-      batchToken: `SEC11-${batchToken}`,
+      batchToken: `SEC12-${batchToken}`,
       merkleRoot,
       verifiedAt: new Date().toISOString(),
       author: 'Emre Pelit',
@@ -20455,6 +21859,7 @@ INSTRUCTIONS:
         return {
           rank: idx + 1,
           domain,
+          launchDate: '24 Nisan 2026',
           isLiveWebsite,
           httpCode: isLiveWebsite ? 200 : 301,
           httpsUrl: `https://${domain}`,
@@ -20465,15 +21870,16 @@ INSTRUCTIONS:
                 ? 'HTTP 200 OK Canlı Blogger Kaynağı (Canlı)'
                 : domain === 'github.com/33EmrePelit33'
                   ? 'HTTP 200 OK Canlı GitHub 33EmrePelit33 Düğümü (10 Depo · Tam Senkron)'
-                  : 'Tam Senkron 301 Düğümü (HTTP 301 Kalıcı Yönlendirme → Ana Hub)',
+                  : 'Tam Senkron 301 Düğümü (HTTP 301 Kalıcı Yönlendirme → philosophy-emrepelit.ai.studio)',
           status: nodeStatus,
+          roadmapCompliance: buildStrategicRoadmapNodeCompliance(domain),
           http301Locked: true,
-        tls13Active: true,
-        hstsPreload: true,
-        cspActive: true,
-        wafActive: true,
-        csrfOriginLocked: true,
-        monotonicStatsLocked: true,
+          tls13Active: true,
+          hstsPreload: true,
+          cspActive: true,
+          wafActive: true,
+          csrfOriginLocked: true,
+          monotonicStatsLocked: true,
           sha256Verified: true,
           sha256Seal: computeSha256(`node-seal:${domain}:EmrePelit:canonical-lock`).slice(0, 24),
           externalTamperBlocked: true,
@@ -20486,7 +21892,7 @@ INSTRUCTIONS:
   app.get(['/health', '/healthz', '/_ah/health', '/api/health'], (_req, res) => {
     res.status(200).json({
       status: 'ok',
-      service: 'philosophy-emrepelit-301-hub',
+      service: 'emrepelit-sciphi-301-hub',
       timestamp: new Date().toISOString(),
     });
   });

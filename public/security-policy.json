@@ -1,11 +1,12 @@
 {
-  "schemaVersion": "2026.11.ZERO-TRUST-10-NODES",
+  "schemaVersion": "2026.12.ZERO-TRUST-12-NODES",
   "status": "ACTIVE_PRIVACY_HARDENED",
   "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",
   "sourceCms": "https://emrepelit7337.blogspot.com",
   "owner": {
     "name": "Emre Pelit",
     "contactChannel": "https://philosophy-emrepelit.ai.studio/#homepage-qa-objection-engine",
+    "openPeerReview": "https://github.com/emrepelit109/sciphi-clone/discussions",
     "researchgate": "https://www.researchgate.net/profile/Emre-Pelit",
     "github": "https://github.com/emrepelit109",
     "youtube": "https://www.youtube.com/@science_only",
@@ -19,16 +20,18 @@
     "adminTriggersLocked": true
   },
   "ecosystemNodes": [
-    { "rank": 1, "domain": "science-philosophy.grok.me", "status": "RETIRED_301_TARGET_HUB" },
-    { "rank": 2, "domain": "emrepelit7337.blogspot.com", "status": "LIVE_CMS_HTTP_200" },
-    { "rank": 3, "domain": "sci-phi.ai.studio", "status": "RETIRED_301_TARGET_HUB" },
-    { "rank": 4, "domain": "sci-phil.ai.studio", "status": "RETIRED_301_TARGET_HUB" },
-    { "rank": 5, "domain": "science-philosophy.ai.studio", "status": "RETIRED_301_TARGET_HUB" },
-    { "rank": 6, "domain": "science-philosophy-emre-pelit.ai.studio", "status": "RETIRED_301_TARGET_HUB" },
-    { "rank": 7, "domain": "emre-pelit-sci-phil.ai.studio", "status": "RETIRED_301_TARGET_HUB" },
-    { "rank": 8, "domain": "philosophy-emrepelit.ai.studio", "status": "LIVE_MAIN_HUB_HTTP_200" },
-    { "rank": 9, "domain": "emrepelit.github.io/science-philosophy", "status": "PASSIVE_ARCHIVE_404_AWAITING_REACTIVATION" },
-    { "rank": 10, "domain": "emrepelit-sci-phi.ai.studio", "status": "RETIRED_301_TARGET_HUB" }
+    { "rank": 1, "domain": "philosophy-emrepelit.ai.studio", "status": "LIVE_MAIN_HUB_HTTP_200", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 2, "domain": "emrepelit-sciphi.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 3, "domain": "emrepelit7337.blogspot.com", "status": "LIVE_CMS_HTTP_200", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 4, "domain": "science-philosophy.grok.me", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 5, "domain": "sci-phi.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 6, "domain": "sci-phil.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 7, "domain": "science-philosophy.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 8, "domain": "science-philosophy-emre-pelit.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 9, "domain": "emre-pelit-sci-phil.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 10, "domain": "emrepelit.github.io/science-philosophy", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 11, "domain": "emrepelit-sci-phi.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" },
+    { "rank": 12, "domain": "emrepelit-sciphil.ai.studio", "status": "RETIRED_301_TARGET_HUB", "launchDate": "24 Nisan 2026", "roadmapCompliance": "6/6_APPLIED" }
   ],
   "securityTxt": "https://philosophy-emrepelit.ai.studio/.well-known/security.txt"
 }

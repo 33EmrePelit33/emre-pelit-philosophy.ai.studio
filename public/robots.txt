@@ -91,10 +91,10 @@ Allow: /
 Disallow: /api/
 Disallow: /*?section=
 
-Sitemap: https://philosophy-emrepelit.ai.studio/sitemap_index.xml
-Sitemap: https://philosophy-emrepelit.ai.studio/sitemap.xml
-Sitemap: https://philosophy-emrepelit.ai.studio/sitemap-articles.xml
-Sitemap: https://philosophy-emrepelit.ai.studio/sitemap-scholar.xml
-Sitemap: https://philosophy-emrepelit.ai.studio/sitemap-projects.xml
-Sitemap: https://philosophy-emrepelit.ai.studio/rss.xml
-Sitemap: https://philosophy-emrepelit.ai.studio/atom.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/sitemap_index.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/sitemap.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/sitemap-articles.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/sitemap-scholar.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/sitemap-projects.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/rss.xml
+Sitemap: https://emrepelit-sciphi.ai.studio/atom.xml

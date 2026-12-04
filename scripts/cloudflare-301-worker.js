@@ -1,28 +1,18 @@
 /**
  * Cloudflare Edge Worker — Stage 1 CORS Blogger Proxy + Stage 6 Single-Hop HTTP 301 Consolidation
  * Eliminates browser CORS failures on feeds/posts/default?alt=json and enforces server-level HTTP 301
- * across all 8 retired legacy domains straight to https://emrepelit-sciphi.ai.studio:
- *   sci-phi.ai.studio, sci-phil.ai.studio, science-philosophy.ai.studio,
+ * across all 9 retired legacy domains straight to https://philosophy-emrepelit.ai.studio:
+ *   emrepelit-sciphi.ai.studio, sci-phi.ai.studio, sci-phil.ai.studio, science-philosophy.ai.studio,
  *   science-philosophy-emre-pelit.ai.studio, emre-pelit-sci-phil.ai.studio,
  *   emrepelit-sci-phi.ai.studio, science-philosophy.grok.me, emrepelit.github.io/science-philosophy
  */
-const CANONICAL_HOST = 'emrepelit-sciphi.ai.studio';
+const CANONICAL_HOST = 'philosophy-emrepelit.ai.studio';
 const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
 const BLOGGER_ORIGIN = 'https://emrepelit7337.blogspot.com';
-const NATIVE_LANGS = new Set(['tr', 'en', 'es', 'de', 'fr', 'ru', 'ar', 'zh', 'ja', 'pt', 'it', 'ko']);
+const NATIVE_LANGS = new Set(['tr', 'en']);
 const LANG_SEGMENT = {
   tr: 'makale',
   en: 'article',
-  es: 'articulo',
-  de: 'artikel',
-  fr: 'article',
-  ru: 'statya',
-  ar: 'maqal',
-  zh: 'wenzhang',
-  ja: 'ronbun',
-  pt: 'artigo',
-  it: 'articolo',
-  ko: 'nonmun',
 };
 
 export default {

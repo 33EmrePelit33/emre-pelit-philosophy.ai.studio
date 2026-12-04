@@ -1,0 +1,126 @@
+[
+  {
+    "campaignId": "SOC-EP-791AA2DD4B",
+    "language": "tr",
+    "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",
+    "defaultUsername": "@emrepelit109",
+    "createdAt": "2026-12-04T01:08:53.180Z",
+    "approvedCount": 1,
+    "directApiPublishedCount": 0,
+    "composerReadyCount": 1,
+    "results": [
+      {
+        "id": "soc-x-twitter",
+        "platformName": "X (Twitter)",
+        "username": "@emrepelit109",
+        "handleOrChannel": "@emrepelit109",
+        "directApiChannel": null,
+        "title": "Bilim & Felsefe",
+        "finalText": "352 eser ve 2 Ar-Ge projesi https://philosophy-emrepelit.ai.studio adresinde.\n\n— @emrepelit109\n\n#Bilim #Felsefe",
+        "charCount": 111,
+        "maxChars": 280,
+        "withinLimit": true,
+        "deliveryMode": "READY_FOR_AUTHENTICATED_COMPOSER",
+        "externalPostId": null,
+        "externalPostUrl": null,
+        "shareIntentUrl": "https://twitter.com/intent/tweet?text=Test",
+        "statusMessage": "Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.",
+        "requiredEnvVars": [],
+        "dispatchedAt": "2026-12-04T01:08:53.180Z"
+      }
+    ]
+  },
+  {
+    "campaignId": "SOC-EP-AE7D50F9CA",
+    "language": "tr",
+    "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",
+    "defaultUsername": "@emrepelit109",
+    "createdAt": "2026-12-04T00:25:30.157Z",
+    "approvedCount": 1,
+    "directApiPublishedCount": 0,
+    "composerReadyCount": 1,
+    "results": [
+      {
+        "id": "soc-x-twitter",
+        "platformName": "X (Twitter)",
+        "username": "@emrepelit109",
+        "handleOrChannel": "@emrepelit109",
+        "directApiChannel": null,
+        "title": "Bilim & Felsefe",
+        "finalText": "352 eser ve 2 Ar-Ge projesi https://philosophy-emrepelit.ai.studio adresinde.\n\n— @emrepelit109\n\n#Bilim #Felsefe",
+        "charCount": 111,
+        "maxChars": 280,
+        "withinLimit": true,
+        "deliveryMode": "READY_FOR_AUTHENTICATED_COMPOSER",
+        "externalPostId": null,
+        "externalPostUrl": null,
+        "shareIntentUrl": "https://twitter.com/intent/tweet?text=Test",
+        "statusMessage": "Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.",
+        "requiredEnvVars": [],
+        "dispatchedAt": "2026-12-04T00:25:30.157Z"
+      }
+    ]
+  },
+  {
+    "campaignId": "SOC-EP-A1778F6B78",
+    "language": "tr",
+    "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",
+    "defaultUsername": "@emrepelit109",
+    "createdAt": "2026-12-04T00:20:46.316Z",
+    "approvedCount": 1,
+    "directApiPublishedCount": 0,
+    "composerReadyCount": 1,
+    "results": [
+      {
+        "id": "soc-x-twitter",
+        "platformName": "X (Twitter)",
+        "username": "@emrepelit109",
+        "handleOrChannel": "@emrepelit109",
+        "directApiChannel": null,
+        "title": "Bilim & Felsefe",
+        "finalText": "352 eser ve 2 Ar-Ge projesi https://philosophy-emrepelit.ai.studio adresinde.\n\n— @emrepelit109\n\n#Bilim #Felsefe",
+        "charCount": 111,
+        "maxChars": 280,
+        "withinLimit": true,
+        "deliveryMode": "READY_FOR_AUTHENTICATED_COMPOSER",
+        "externalPostId": null,
+        "externalPostUrl": null,
+        "shareIntentUrl": "https://twitter.com/intent/tweet?text=Test",
+        "statusMessage": "Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.",
+        "requiredEnvVars": [],
+        "dispatchedAt": "2026-12-04T00:20:46.316Z"
+      }
+    ]
+  },
+  {
+    "campaignId": "SOC-EP-2C86A92BB5",
+    "language": "tr",
+    "canonicalMainHub": "https://emrepelit-sciphi.ai.studio",
+    "defaultUsername": "@emrepelit109",
+    "createdAt": "2026-12-03T22:29:16.250Z",
+    "approvedCount": 1,
+    "directApiPublishedCount": 0,
+    "composerReadyCount": 1,
+    "results": [
+      {
+        "id": "soc-x-twitter",
+        "platformName": "X (Twitter)",
+        "username": "@emrepelit109",
+        "handleOrChannel": "@emrepelit109",
+        "directApiChannel": null,
+        "title": "Bilim & Felsefe",
+        "finalText": "352 eser ve 2 Ar-Ge projesi https://emrepelit-sciphi.ai.studio adresinde.\n\n— @emrepelit109\n\n#Bilim #Felsefe",
+        "charCount": 107,
+        "maxChars": 280,
+        "withinLimit": true,
+        "deliveryMode": "READY_FOR_AUTHENTICATED_COMPOSER",
+        "externalPostId": null,
+        "externalPostUrl": null,
+        "shareIntentUrl": "https://twitter.com/intent/tweet?text=Test",
+        "statusMessage": "Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.",
+        "requiredEnvVars": [],
+        "dispatchedAt": "2026-12-03T22:29:16.250Z"
+      }
+    ]
+  }
+]

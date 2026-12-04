@@ -3,7 +3,7 @@
 Stage 2: 301 Consolidation Map Builder (build_301_map.py)
 Generates complete blogger-301.json and cloudflare-bulk-redirects.csv
 covering ALL 316+ articles with sole canonical destination:
-  SITE = https://emrepelit-sciphi.ai.studio
+  SITE = https://philosophy-emrepelit.ai.studio
 """
 import json
 import os
@@ -11,7 +11,7 @@ import re
 import urllib.request
 from pathlib import Path
 
-SITE = os.environ.get("SITE_URL", "https://emrepelit-sciphi.ai.studio").rstrip("/")
+SITE = os.environ.get("SITE_URL", "https://philosophy-emrepelit.ai.studio").rstrip("/")
 BLOGGER_ORIGIN = os.environ.get("BLOGGER_URL", "https://emrepelit7337.blogspot.com").rstrip("/")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -20,6 +20,7 @@ OUT_JSON_PATH = ROOT_DIR / "public" / "blogger-301.json"
 OUT_CSV_PATH = ROOT_DIR / "public" / "cloudflare-bulk-redirects.csv"
 
 RETIRED_DOMAINS = [
+    "emrepelit-sciphi.ai.studio",
     "science-philosophy.grok.me",
     "sci-phi.ai.studio",
     "sci-phil.ai.studio",
@@ -33,16 +34,6 @@ RETIRED_DOMAINS = [
 LANG_SEGMENT_MAP = {
     "tr": "makale",
     "en": "article",
-    "es": "articulo",
-    "de": "artikel",
-    "fr": "article",
-    "ru": "statya",
-    "ar": "maqal",
-    "zh": "wenzhang",
-    "ja": "ronbun",
-    "pt": "artigo",
-    "it": "articolo",
-    "ko": "nonmun",
 }
 
 STOPWORDS_7LANG = {
@@ -231,8 +222,9 @@ def build() -> dict:
         "site": SITE,
         "bloggerOrigin": BLOGGER_ORIGIN,
         "liveWebsites": [
-            "emrepelit-sciphi.ai.studio",
+            "philosophy-emrepelit.ai.studio",
             "emrepelit7337.blogspot.com",
+            "github.com/33EmrePelit33",
         ],
         "retiredDomains": RETIRED_DOMAINS,
         "totalArticles": len(rules),

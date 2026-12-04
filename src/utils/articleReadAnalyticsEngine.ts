@@ -16,6 +16,8 @@ import { computeArticleAverageReadingTime } from './articleAnalysisEngine';
 import { RESEARCH_PROJECTS, ResearchProject } from '../data/projectsData';
 
 export const ALLOWED_11_DOMAINS = new Set<string>([
+  'philosophy-emrepelit.ai.studio',
+  'emrepelit-sciphi.ai.studio',
   'science-philosophy.grok.me',
   'emrepelit7337.blogspot.com',
   'sci-phi.ai.studio',
@@ -23,7 +25,6 @@ export const ALLOWED_11_DOMAINS = new Set<string>([
   'science-philosophy.ai.studio',
   'science-philosophy-emre-pelit.ai.studio',
   'emre-pelit-sci-phil.ai.studio',
-  'emrepelit-sciphi.ai.studio',
   'emrepelit.github.io/science-philosophy',
   'emrepelit-sci-phi.ai.studio',
   'github.com/33EmrePelit33',

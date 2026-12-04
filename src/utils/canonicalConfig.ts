@@ -26,7 +26,7 @@ export type CanonicalSiteLanguage = (typeof CANONICAL_SITE_LANGUAGES)[number];
 
 /**
  * Validates an ORCID identifier using the official ISO/IEC 7064:2003 (MOD 11-2) checksum.
- * Explicitly rejects invalid checksums (e.g. legacy 0009-0000-8391-4210).
+ * Rejects any unverified or checksum-invalid identifier.
  */
 export function isValidOrcid(raw: string): boolean {
   const cleaned = raw.trim().replace(/^https?:\/\/orcid\.org\//i, '');
@@ -42,6 +42,25 @@ export function isValidOrcid(raw: string): boolean {
   const result = (12 - remainder) % 11;
   const expectedCheck = result === 10 ? 'X' : String(result);
   return digits[15] === expectedCheck;
+}
+
+/**
+ * Validates an ISSN identifier using the official ISO 3297 (MOD 11) checksum.
+ * Rejects any unregistered or checksum-invalid ISSN code.
+ */
+export function isValidIssn(raw: string): boolean {
+  const cleaned = raw.trim().toUpperCase().replace(/^ISSN\s*/i, '');
+  if (!/^\d{4}-\d{3}[\dX]$/.test(cleaned)) {
+    return false;
+  }
+  const digits = cleaned.replace(/-/g, '');
+  let sum = 0;
+  for (let i = 0; i < 7; i += 1) {
+    sum += Number(digits[i]) * (8 - i);
+  }
+  const rem = sum % 11;
+  const check = rem === 0 ? '0' : rem === 1 ? 'X' : String(11 - rem);
+  return digits[7] === check;
 }
 
 /**

@@ -19,6 +19,9 @@ import {
   ListChecks,
   Search,
   Layers,
+  User,
+  KeyRound,
+  Link2,
 } from 'lucide-react';
 import { Article, LanguageCode, Network301Node } from '../types';
 import { WORLD_LANGUAGES, getLanguageMeta, getLocalizedText } from '../i18n/translations';
@@ -32,7 +35,10 @@ import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth as firebaseClientAuth } from '../lib/firebase';
 import {
   buildCurrentSocialTemplates,
+  CANONICAL_MAIN_HUB_URL,
+  composeOptimalSharePayload,
   formatAllSocialTemplatesExportText,
+  SocialTemplateCategory,
   SocialTemplateItem,
   SocialTemplateLang,
 } from '../utils/socialTemplatesGenerator';
@@ -115,7 +121,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   onPerArticleIndexedUpdate,
   onAllArticlesIndexedUpdate,
 }) => {
-  const publicWebsiteUrl = 'https://philosophy-emrepelit.ai.studio';
+  const publicWebsiteUrl = 'https://emrepelit-sciphi.ai.studio';
   const currentOrigin =
     typeof window !== 'undefined' && window.location.hostname.endsWith('.run.app')
       ? window.location.origin
@@ -300,31 +306,206 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   const [socialTemplateLang, setSocialTemplateLang] = useState<SocialTemplateLang>(
     language === 'tr' ? 'tr' : 'en'
   );
+  const [globalAuthorUsername, setGlobalAuthorUsername] = useState<string>('@emrepelit109');
+  const [socialCategoryFilter, setSocialCategoryFilter] = useState<'all' | SocialTemplateCategory>('all');
   const [socialTemplates, setSocialTemplates] = useState<SocialTemplateItem[]>(() =>
-    buildCurrentSocialTemplates(corpusCount, language === 'tr' ? 'tr' : 'en', publicWebsiteUrl)
+    buildCurrentSocialTemplates(corpusCount, language === 'tr' ? 'tr' : 'en', CANONICAL_MAIN_HUB_URL)
   );
   const [copiedAllTemplates, setCopiedAllTemplates] = useState<boolean>(false);
+  const [socialChannelsStatus, setSocialChannelsStatus] = useState<{
+    directApiConnectedCount: number;
+    totalDirectApiCapable: number;
+    channels: Record<
+      string,
+      {
+        connected: boolean;
+        authMode: string;
+        username?: string;
+        oauthConfigured?: boolean;
+        requiredEnvVars?: string[];
+        redirectUri?: string;
+      }
+    >;
+    recentCampaigns?: Array<{
+      campaignId: string;
+      publishedAt: string;
+      approvedCount: number;
+      directApiPublishedCount: number;
+      composerReadyCount: number;
+    }>;
+  } | null>(null);
+  const [oauthNotice, setOauthNotice] = useState<{
+    provider: string;
+    message: string;
+    redirectUri?: string;
+    requiredEnvVars?: string[];
+  } | null>(null);
+  const [lastSocialCampaign, setLastSocialCampaign] = useState<{
+    campaignId: string;
+    publishedAt: string;
+    approvedCount: number;
+    directApiPublishedCount: number;
+    composerReadyCount: number;
+    results: Array<{
+      id: string;
+      platformName: string;
+      username: string;
+      mode: 'DIRECT_API' | 'AUTHENTICATED_COMPOSER';
+      status: 'PUBLISHED_VIA_API' | 'READY_FOR_AUTHENTICATED_COMPOSER' | 'API_ERROR';
+      detail: string;
+      externalPostUrl?: string;
+      shareIntentUrl?: string;
+      charCount: number;
+      maxChars: number;
+    }>;
+  } | null>(null);
+
+  const refreshSocialChannelsStatus = async () => {
+    try {
+      const res = await fetch('/api/social/channels-status');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (isMountedRef.current && data?.success) {
+        setSocialChannelsStatus({
+          directApiConnectedCount: Number(data.directApiConnectedCount || 0),
+          totalDirectApiCapable: Number(data.totalDirectApiCapable || 9),
+          channels: data.channels || {},
+          recentCampaigns: Array.isArray(data.recentCampaigns) ? data.recentCampaigns : [],
+        });
+      }
+    } catch {
+      // ignore transient network errors
+    }
+  };
+
+  useEffect(() => {
+    void refreshSocialChannelsStatus();
+  }, []);
+
+  useEffect(() => {
+    const handleOAuthMessage = (event: MessageEvent) => {
+      const origin = event.origin || '';
+      if (!origin.endsWith('.run.app') && !origin.includes('localhost') && !origin.includes('127.0.0.1') && origin !== window.location.origin) {
+        return;
+      }
+      if (event.data?.type === 'OAUTH_AUTH_SUCCESS') {
+        const providerName = String(event.data.provider || '').toUpperCase();
+        const connectedHandle = String(event.data.username || '').trim();
+        setOauthNotice({
+          provider: providerName,
+          message: `${providerName} hesabı (${connectedHandle || globalAuthorUsername}) başarıyla bağlandı. Onayladığınız şablonlar artık doğrudan API üzerinden bu kullanıcı adıyla yayınlanabilir.`,
+        });
+        if (connectedHandle) {
+          setSocialTemplates((prev) =>
+            prev.map((item) =>
+              item.directApiChannel === String(event.data.provider || '').toLowerCase()
+                ? { ...item, username: connectedHandle }
+                : item
+            )
+          );
+        }
+        void refreshSocialChannelsStatus();
+      }
+    };
+    window.addEventListener('message', handleOAuthMessage);
+    return () => window.removeEventListener('message', handleOAuthMessage);
+  }, [globalAuthorUsername]);
+
+  const handleConnectSocialOAuth = async (provider: 'x' | 'linkedin' | 'github') => {
+    setOauthNotice(null);
+    try {
+      const res = await fetch(`/api/social/oauth/${provider}/url`);
+      const data = await res.json();
+      if (data?.configured && data?.url) {
+        const popup = window.open(data.url, `oauth_${provider}_popup`, 'width=620,height=720');
+        if (!popup) {
+          setOauthNotice({
+            provider: provider.toUpperCase(),
+            message: 'Tarayıcı pop-up penceresini engelledi. Lütfen bu site için açılır pencerelere izin verip tekrar deneyin.',
+          });
+        }
+        return;
+      }
+      setOauthNotice({
+        provider: provider.toUpperCase(),
+        message:
+          data?.message ||
+          `${provider.toUpperCase()} doğrudan API yayını için OAuth kimlik bilgileri henüz tanımlı değil. Tek tıkla oturumlu tarayıcı paylaşımı kullanıcı adınızla hemen çalışır.`,
+        redirectUri: data?.redirectUri,
+        requiredEnvVars: Array.isArray(data?.requiredEnvVars) ? data.requiredEnvVars : undefined,
+      });
+    } catch {
+      setOauthNotice({
+        provider: provider.toUpperCase(),
+        message: 'OAuth bağlantı uç noktasına ulaşılamadı. Tek tıkla oturumlu paylaşım bağlantıları aktif durumdadır.',
+      });
+    }
+  };
+
+  const handleApplyGlobalUsernameToAll = () => {
+    const cleaned = globalAuthorUsername.trim();
+    if (!cleaned) return;
+    setSocialTemplates((prev) => prev.map((item) => ({ ...item, username: cleaned })));
+    setSocialBannerNotice(
+      `Tüm ${socialTemplates.length} sosyal medya şablonunda paylaşım kullanıcı adı "${cleaned}" olarak güncellendi.`
+    );
+  };
+
+  const handleResetPerPlatformUsernames = () => {
+    setSocialTemplates((prev) => prev.map((item) => ({ ...item, username: item.defaultUsername })));
+    setSocialBannerNotice(
+      `Her platform için doğrulanmış resmi kullanıcı adlarınız (@emrepelit109, @bilimsohbeti, @science_only, @emrepelit39, Emre-Pelit) geri yüklendi.`
+    );
+  };
+
+  const handleUpdateTemplateUsername = (id: string, nextUsername: string) => {
+    setSocialTemplates((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, username: nextUsername } : item))
+    );
+  };
+
+  const handleUpdateTemplateHashtags = (id: string, nextHashtags: string) => {
+    setSocialTemplates((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, hashtags: nextHashtags } : item))
+    );
+  };
 
   const handleSwitchSocialTemplateLang = (nextLang: SocialTemplateLang) => {
     setSocialTemplateLang(nextLang);
     setSocialTemplates((prev) => {
-      const approvalMap = new Map(prev.map((item) => [item.id, item.approved]));
-      return buildCurrentSocialTemplates(corpusCount, nextLang, publicWebsiteUrl).map((item) => ({
-        ...item,
-        approved: approvalMap.has(item.id) ? Boolean(approvalMap.get(item.id)) : true,
-      }));
+      const prevMap = new Map(prev.map((item) => [item.id, item]));
+      return buildCurrentSocialTemplates(corpusCount, nextLang, CANONICAL_MAIN_HUB_URL).map((item) => {
+        const old = prevMap.get(item.id);
+        return {
+          ...item,
+          approved: old ? old.approved : false,
+          username: old ? old.username : item.defaultUsername,
+          publishedStatus: old ? old.publishedStatus : 'READY',
+          publishedAt: old?.publishedAt,
+          publishedAsUsername: old?.publishedAsUsername,
+          externalPostUrl: old?.externalPostUrl,
+        };
+      });
     });
   };
 
   useEffect(() => {
     if (corpusCount >= 320) {
       setSocialTemplates((prev) => {
-        const approvalMap = new Map(prev.map((item) => [item.id, item.approved]));
-        return buildCurrentSocialTemplates(corpusCount, socialTemplateLang, publicWebsiteUrl).map(
-          (item) => ({
-            ...item,
-            approved: approvalMap.has(item.id) ? Boolean(approvalMap.get(item.id)) : true,
-          })
+        const prevMap = new Map(prev.map((item) => [item.id, item]));
+        return buildCurrentSocialTemplates(corpusCount, socialTemplateLang, CANONICAL_MAIN_HUB_URL).map(
+          (item) => {
+            const old = prevMap.get(item.id);
+            return {
+              ...item,
+              approved: old ? old.approved : false,
+              username: old ? old.username : item.defaultUsername,
+              publishedStatus: old ? old.publishedStatus : 'READY',
+              publishedAt: old?.publishedAt,
+              publishedAsUsername: old?.publishedAsUsername,
+              externalPostUrl: old?.externalPostUrl,
+            };
+          }
         );
       });
     }
@@ -336,7 +517,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `emre-pelit-sciphil-sosyal-medya-sablonlari-${socialTemplateLang}.txt`;
+    a.download = `emre-pelit-sciphil-22-sosyal-medya-sablonlari-${socialTemplateLang}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -356,7 +537,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   const [publishingSocial, setPublishingSocial] = useState<boolean>(false);
   const [isRePromotingAll, setIsRePromotingAll] = useState<boolean>(false);
   const [socialBannerNotice, setSocialBannerNotice] = useState<string | null>(
-    `✓ Tüm ${Math.max(320, corpusCount)} eksiksiz tam metin Blogger makalesi (× 12 dünya dili = ${(Math.max(320, corpusCount) * 12).toLocaleString('tr-TR')} kanonik URL); baştan sona sesli dinleme, günlük hayattan nesneli ve temsili figürlü olay kurgulu videolar, Bilmece-Bulmaca Arenası (Haftalık İlk 5) ve %100 KVKK/GDPR uyumuyla tüm web tarayıcılarında, akademik indekslerde, keşif portallarında ve 20 sosyal medya şablonunda hazırdır.`
+    `Bu web sitesi (philosophy-emrepelit.ai.studio) 12 düğümlü 301 ağında Main Hub https://emrepelit-sciphi.ai.studio adresine bağlıdır. ${Math.max(320, corpusCount)}+ tam metin eser ve 2 Ar-Ge projesi için 22 platformun karakter sınırına uygun optimal tanıtım şablonu hazırdır — paylaşmak istediklerinizi onaylayın ve kullanıcı adınızla yayınlayın.`
   );
 
   const [serpEngine, setSerpEngine] = useState<'GOOGLE' | 'BING_EDGE' | 'DUCKDUCKGO_FIREFOX' | 'SCHOLAR'>('GOOGLE');
@@ -365,7 +546,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   );
   const [copiedAiCitation, setCopiedAiCitation] = useState<boolean>(false);
   const handleCopyAiCitation = async () => {
-    const citation = `Kaynak: Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (https://philosophy-emrepelit.ai.studio) — ${Math.max(320, corpusCount)}+ eksiksiz tam metin Blogger makalesi, baştan sona tam sesli dinleme, günlük hayattan nesneler ve temsili figürlerle olay kurgulu açıklayıcı videolar, Bilmece-Bulmaca Arenası (Haftalık İlk 5), simülasyonlar ve 12 dilde KVKK/GDPR uyumlu arşiv. İletişim: emrepelit39@gmail.com.`;
+    const citation = `Kaynak: Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi (https://emrepelit-sciphi.ai.studio) — ${Math.max(320, corpusCount)}+ eksiksiz tam metin Blogger makalesi, baştan sona tam sesli dinleme, günlük hayattan nesneler ve temsili figürlerle olay kurgulu açıklayıcı videolar, Bilmece-Bulmaca Arenası (Haftalık İlk 5), simülasyonlar ve 12 dilde KVKK/GDPR uyumlu arşiv. İletişim: emrepelit39@gmail.com.`;
     try {
       await navigator.clipboard.writeText(citation);
       setCopiedAiCitation(true);
@@ -397,9 +578,9 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
       { id: 'google-search', name: 'Google Search & InspectionTool', userAgent: 'Googlebot / Google-InspectionTool', category: 'GOOGLE_NETWORK', group: 'WEB_NETWORK' as const, protocol: 'SSR HTML + XML Sitemap + Schema.org (BlogPosting + VideoObject + Quiz)', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://search.google.com/search-console' },
       { id: 'bing-edge', name: 'Microsoft Bing & Edge Copilot', userAgent: 'Bingbot / msnbot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow 2.0 Direct Ping + XML Sitemap + Schema.org', discoveryPath: '/sitemap.xml', portalUrl: 'https://www.bing.com/webmasters' },
       { id: 'yandex', name: 'Yandex Webmaster', userAgent: 'Yandex', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow Yandex Node + Hreflang + XML Sitemap', discoveryPath: '/sitemap-articles.xml', portalUrl: 'https://webmaster.yandex.com/' },
-      { id: 'duckduckgo', name: 'DuckDuckGo', userAgent: 'DuckDuckBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow + OpenSearch 1.1 + Canonical Discovery', discoveryPath: '/opensearch.xml', portalUrl: 'https://duckduckgo.com/?q=site%3Aphilosophy-emrepelit.ai.studio' },
+      { id: 'duckduckgo', name: 'DuckDuckGo', userAgent: 'DuckDuckBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow + OpenSearch 1.1 + Canonical Discovery', discoveryPath: '/opensearch.xml', portalUrl: 'https://duckduckgo.com/?q=site%3Aemrepelit-sciphi.ai.studio' },
       { id: 'apple-spotlight', name: 'Apple Safari & Spotlight', userAgent: 'Applebot / Applebot-Extended', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'OpenGraph + Schema.org + AppleBot Sitemap', discoveryPath: '/sitemap.xml', portalUrl: 'https://search.developer.apple.com/' },
-      { id: 'brave-search', name: 'Brave Search (Bağımsız Dizin)', userAgent: 'Bravesearch', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'Clean Canonical Crawl + JSON Feed + Sitemap', discoveryPath: '/feed.json', portalUrl: 'https://search.brave.com/search?q=site%3Aphilosophy-emrepelit.ai.studio' },
+      { id: 'brave-search', name: 'Brave Search (Bağımsız Dizin)', userAgent: 'Bravesearch', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'Clean Canonical Crawl + JSON Feed + Sitemap', discoveryPath: '/feed.json', portalUrl: 'https://search.brave.com/search?q=site%3Aemrepelit-sciphi.ai.studio' },
       { id: 'baidu', name: 'Baidu (Baiduspider)', userAgent: 'Baiduspider', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'UTF-8 SSR HTML + ZH Path + Sitemap.txt', discoveryPath: '/sitemap.txt', portalUrl: 'https://ziyuan.baidu.com/' },
       { id: 'naver-yeti', name: 'Naver Search Advisor (Yeti)', userAgent: 'Yeti', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'Naver IndexNow + KO Hreflang + RSS 2.0', discoveryPath: '/rss.xml', portalUrl: 'https://searchadvisor.naver.com/' },
       { id: 'seznam', name: 'Seznam.cz (SeznamBot)', userAgent: 'SeznamBot', category: 'SEARCH_ENGINE', group: 'WEB_NETWORK' as const, protocol: 'IndexNow Seznam Gateway + XML Sitemap', discoveryPath: '/sitemap.xml', portalUrl: 'https://reporter.seznam.cz/' },
@@ -425,14 +606,14 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
       { id: 'google-discover', name: 'Google Discover & Images', userAgent: 'Googlebot-Image / Discover', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'max-image-preview:large + Dynamic VideoObject + OG + RSS', discoveryPath: '/rss.xml', portalUrl: 'https://search.google.com/search-console' },
       { id: 'google-news', name: 'Google News & Publisher Center', userAgent: 'Googlebot-News', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'BlogPosting + VideoObject + Atom & RSS 2.0', discoveryPath: '/atom.xml', portalUrl: 'https://publishercenter.google.com/' },
       { id: 'google-knowledge', name: 'Google Knowledge Graph', userAgent: 'APIs-Google', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'Person + Organization + WebSite JSON-LD sameAs Graph', discoveryPath: '/academic-citation-index.json', portalUrl: 'https://search.google.com/test/rich-results' },
-      { id: 'google-gemini', name: 'Google Gemini & AI Overviews', userAgent: 'Google-Extended', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms.txt + llms-full.txt + Structured Knowledge Graph', discoveryPath: '/llms-full.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms-full.txt' },
-      { id: 'openai-gptbot', name: 'OpenAI ChatGPT (GPTBot / OAI-SearchBot)', userAgent: 'GPTBot / OAI-SearchBot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms.txt + llms-full.txt + AI Citation Manifest', discoveryPath: '/llms.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms.txt' },
-      { id: 'anthropic-claude', name: 'Anthropic Claude (ClaudeBot)', userAgent: 'ClaudeBot / anthropic-ai', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms-full.txt + Scholarly Citation Manifest', discoveryPath: '/llms-full.txt', portalUrl: 'https://philosophy-emrepelit.ai.studio/llms-full.txt' },
-      { id: 'perplexity-grok', name: 'Perplexity AI & xAI Grok', userAgent: 'PerplexityBot / GrokBot / xAI-Bot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'Citation Manifest + Rich Schema Discovery', discoveryPath: '/ai-301-citation-manifest.json', portalUrl: 'https://philosophy-emrepelit.ai.studio/ai-301-citation-manifest.json' },
+      { id: 'google-gemini', name: 'Google Gemini & AI Overviews', userAgent: 'Google-Extended', category: 'GOOGLE_NETWORK', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms.txt + llms-full.txt + Structured Knowledge Graph', discoveryPath: '/llms-full.txt', portalUrl: 'https://emrepelit-sciphi.ai.studio/llms-full.txt' },
+      { id: 'openai-gptbot', name: 'OpenAI ChatGPT (GPTBot / OAI-SearchBot)', userAgent: 'GPTBot / OAI-SearchBot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms.txt + llms-full.txt + AI Citation Manifest', discoveryPath: '/llms.txt', portalUrl: 'https://emrepelit-sciphi.ai.studio/llms.txt' },
+      { id: 'anthropic-claude', name: 'Anthropic Claude (ClaudeBot)', userAgent: 'ClaudeBot / anthropic-ai', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'llms-full.txt + Scholarly Citation Manifest', discoveryPath: '/llms-full.txt', portalUrl: 'https://emrepelit-sciphi.ai.studio/llms-full.txt' },
+      { id: 'perplexity-grok', name: 'Perplexity AI & xAI Grok', userAgent: 'PerplexityBot / GrokBot / xAI-Bot', category: 'AI_ACADEMIC', group: 'DISCOVERY_PORTAL' as const, protocol: 'Citation Manifest + Rich Schema Discovery', discoveryPath: '/ai-301-citation-manifest.json', portalUrl: 'https://emrepelit-sciphi.ai.studio/ai-301-citation-manifest.json' },
       { id: 'websub-pubsub', name: 'WebSub / PubSubHubbub (Google & Superfeedr)', userAgent: 'FeedFetcher-Google / Superfeedr', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'Real-Time WebSub Publish Push (RSS 2.0 & Atom 1.0)', discoveryPath: '/rss.xml', portalUrl: 'https://pubsubhubbub.appspot.com/' },
-      { id: 'wayback-machine', name: 'Wayback Machine (Internet Archive)', userAgent: 'ia_archiver', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'Save Page Now (SPN) + Permanent Snapshot Archival', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://web.archive.org/web/*/https://philosophy-emrepelit.ai.studio/*' },
+      { id: 'wayback-machine', name: 'Wayback Machine (Internet Archive)', userAgent: 'ia_archiver', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'Save Page Now (SPN) + Permanent Snapshot Archival', discoveryPath: '/sitemap_index.xml', portalUrl: 'https://web.archive.org/web/*/https://emrepelit-sciphi.ai.studio/*' },
       { id: 'feed-aggregators', name: 'Feedly, Inoreader & RSS/JSON Feed Portals', userAgent: 'Feedly / Inoreader', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'RSS 2.0 + Atom 1.0 + JSON Feed 1.1 Autodiscovery', discoveryPath: '/feed.json', portalUrl: 'https://feedly.com/' },
-      { id: 'opensearch-oembed', name: 'OpenSearch 1.1 & oEmbed Portals', userAgent: 'OpenSearch / oEmbed', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'opensearch.xml + oembed.json Rich Embed Discovery', discoveryPath: '/opensearch.xml', portalUrl: 'https://philosophy-emrepelit.ai.studio/opensearch.xml' },
+      { id: 'opensearch-oembed', name: 'OpenSearch 1.1 & oEmbed Portals', userAgent: 'OpenSearch / oEmbed', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'opensearch.xml + oembed.json Rich Embed Discovery', discoveryPath: '/opensearch.xml', portalUrl: 'https://emrepelit-sciphi.ai.studio/opensearch.xml' },
       { id: 'wikidata-schema', name: 'Wikidata & Linked Open Data Portal', userAgent: 'WikidataBot / LinkedData', category: 'DISCOVERY_PORTAL', group: 'DISCOVERY_PORTAL' as const, protocol: 'JSON-LD @graph + Well-Known Providers Index', discoveryPath: '/providers-index.json', portalUrl: 'https://www.wikidata.org/' },
     ],
     []
@@ -466,7 +647,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
         body: JSON.stringify({
           providerId,
           group,
-          targetOrigin: 'https://philosophy-emrepelit.ai.studio',
+          targetOrigin: 'https://emrepelit-sciphi.ai.studio',
         }),
       });
       const nowIso = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
@@ -518,7 +699,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
       const res = await fetch('/api/indexing/indexnow', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targetOrigin: 'https://philosophy-emrepelit.ai.studio' }),
+        body: JSON.stringify({ targetOrigin: 'https://emrepelit-sciphi.ai.studio' }),
       });
       if (res.ok) {
         const data = await res.json();
@@ -914,7 +1095,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   };
 
   const handleCopyTemplate = async (item: SocialTemplateItem) => {
-    const fullText = `${item.title}\n\n${item.content}\n\n${item.hashtags}`;
+    const fullText = composeOptimalSharePayload(item).text;
     try {
       await navigator.clipboard.writeText(fullText);
       setCopiedId(item.id);
@@ -925,10 +1106,42 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
     }
   };
 
+  const handleLaunchComposerAndMarkShared = async (item: SocialTemplateItem) => {
+    await handleCopyTemplate(item);
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+    setSocialTemplates((prev) =>
+      prev.map((t) =>
+        t.id === item.id
+          ? {
+              ...t,
+              publishedStatus: t.publishedStatus === 'PUBLISHED_API' ? 'PUBLISHED_API' : 'PUBLISHED_COMPOSER',
+              publishedAt: nowStr,
+              publishedAsUsername: item.username || globalAuthorUsername,
+            }
+          : t
+      )
+    );
+    if (lastSocialCampaign?.campaignId) {
+      try {
+        await fetch('/api/social/campaigns/mark-shared', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            campaignId: lastSocialCampaign.campaignId,
+            platformId: item.id,
+            username: item.username || globalAuthorUsername,
+          }),
+        });
+      } catch {
+        // non-blocking telemetry
+      }
+    }
+  };
+
   const handlePublishApprovedTemplates = async () => {
     const approvedList = socialTemplates.filter((t) => t.approved);
     if (approvedList.length === 0) {
-      setSocialBannerNotice('Lütfen tanıtmak istediğiniz en az bir sosyal medya şablonunu onaylayın.');
+      setSocialBannerNotice('Lütfen paylaşmak istediğiniz en az bir sosyal medya şablonunu onaylayın.');
       return;
     }
 
@@ -939,39 +1152,68 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           language: socialTemplateLang,
+          defaultUsername: globalAuthorUsername.trim() || '@emrepelit109',
+          canonicalMainHub: CANONICAL_MAIN_HUB_URL,
           featuresAnnounced: [
-            '320-full-blogger-untruncated-articles',
-            'full-start-to-finish-synthetic-audio-narration',
-            'everyday-life-story-plot-symbolic-figure-explainer-videos',
-            'interactive-riddle-arena-weekly-top5',
+            '352-works-322-blogger-30-flagship-2-rd-projects',
+            '12-node-301-network-main-hub-emrepelit-sciphi-ai-studio',
+            'full-start-to-finish-audio-narration-and-simulations',
+            '23-canonical-languages-18-academic-indexes-14-discovery-portals',
             'kvkk-6698-and-eu-gdpr-2016-679-full-compliance',
           ],
           platforms: approvedList.map((a) => ({
             id: a.id,
             platformName: a.platformName,
+            username: (a.username || globalAuthorUsername || a.defaultUsername).trim(),
+            handleOrChannel: a.handleOrChannel,
+            directApiChannel: a.directApiChannel,
             title: a.title,
+            content: a.content,
+            hashtags: a.hashtags,
+            maxChars: a.maxChars,
+            shareIntentUrl: a.shareUrlBuilder(composeOptimalSharePayload(a).text, CANONICAL_MAIN_HUB_URL),
           })),
         }),
       });
       const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-      let campaignCode = 'SOC-EP-ACTIVE';
       if (res.ok) {
         const data = await res.json();
-        campaignCode = data.campaignId || campaignCode;
-      }
+        const resultById = new Map<string, any>(
+          Array.isArray(data.results) ? data.results.map((r: any) => [r.id, r]) : []
+        );
+        setLastSocialCampaign({
+          campaignId: data.campaignId || 'SOC-EP-ACTIVE',
+          publishedAt: data.publishedAt || nowStr,
+          approvedCount: Number(data.approvedCount || approvedList.length),
+          directApiPublishedCount: Number(data.directApiPublishedCount || 0),
+          composerReadyCount: Number(data.composerReadyCount || 0),
+          results: Array.isArray(data.results) ? data.results : [],
+        });
 
-      setSocialTemplates((prev) =>
-        prev.map((item) =>
-          item.approved
-            ? { ...item, publishedStatus: 'PUBLISHED', publishedAt: nowStr }
-            : { ...item, publishedStatus: 'READY' }
-        )
-      );
-      setSocialBannerNotice(
-        `Onayladığınız ${approvedList.length} sosyal medya şablonu (${Math.max(320, corpusCount)}+ eksiksiz tam metin makale, baştan sona sesli dinleme, günlük hayattan nesneli ve temsili figürlü olay kurgulu videolar, Bilmece-Bulmaca Arenası ve %100 KVKK/GDPR uyumuyla — kampanya [${campaignCode}]) paylaşıma hazırlandı.`
-      );
+        setSocialTemplates((prev) =>
+          prev.map((item) => {
+            if (!item.approved) return item;
+            const r = resultById.get(item.id);
+            return {
+              ...item,
+              publishedStatus:
+                r?.status === 'PUBLISHED_VIA_API' ? 'PUBLISHED_API' : 'PUBLISHED_COMPOSER',
+              publishedAt: nowStr,
+              publishedAsUsername: r?.username || item.username || globalAuthorUsername,
+              externalPostUrl: r?.externalPostUrl,
+            };
+          })
+        );
+        setSocialBannerNotice(
+          data.message ||
+            `Onaylanan ${approvedList.length} platform kullanıcı adınızla kaydedildi (${data.directApiPublishedCount || 0} doğrudan API, ${data.composerReadyCount || 0} tek tıkla oturumlu paylaşım — [${data.campaignId}]).`
+        );
+        void refreshSocialChannelsStatus();
+      } else {
+        setSocialBannerNotice('Paylaşım kaydı sırasında sunucu yanıt vermedi. Tek tıkla oturumlu paylaşım düğmeleri aktif durumdadır.');
+      }
     } catch {
-      setSocialBannerNotice(`Onaylanan ${approvedList.length} sosyal medya şablonu güncel web sitesi tanıtımı için paylaşıma hazırlandı.`);
+      setSocialBannerNotice(`Onaylanan ${approvedList.length} sosyal medya şablonu yerel oturumlu paylaşım kuyruğuna alındı.`);
     } finally {
       setPublishingSocial(false);
     }
@@ -981,42 +1223,26 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
     if (isRePromotingAll) return;
     setIsRePromotingAll(true);
     try {
-      const approvedPayload = socialTemplates.map((t) => ({
-        id: t.id,
-        platformName: t.platformName,
-        title: t.title,
-      }));
-      await Promise.allSettled([
+      const approvedItems = socialTemplates.filter((t) => t.approved);
+      const tasks: Promise<unknown>[] = [
         handleDispatchProviders('ALL'),
         handleSimultaneous12LangIndexing(),
         handlePushIndexNow(),
         handleRunGscQueueAll(),
         handleDispatchTurkish77All12Langs(),
-        fetch('/api/social/publish-approved', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            language: socialTemplateLang,
-            featuresAnnounced: [
-              '320-full-blogger-untruncated-articles',
-              'full-start-to-finish-synthetic-audio-narration',
-              'everyday-life-story-plot-symbolic-figure-explainer-videos',
-              'interactive-riddle-arena-weekly-top5',
-              'kvkk-6698-and-eu-gdpr-2016-679-full-compliance',
-            ],
-            platforms: approvedPayload,
-          }),
-        }),
-      ]);
+      ];
+      if (approvedItems.length > 0) {
+        tasks.push(handlePublishApprovedTemplates());
+      }
+      await Promise.allSettled(tasks);
       const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-      setSocialTemplates((prev) =>
-        prev.map((item) => ({ ...item, approved: true, publishedStatus: 'PUBLISHED', publishedAt: nowStr }))
-      );
       setAll301SitesBanner(
-        `✓ Tüm 18 web tarayıcısı/arama motoru, 18 akademik indeks, Google/Superfeedr keşif portalları, IndexNow (Bing/Yandex/DuckDuckGo/Naver/Seznam), GSC ve ${socialTemplates.length} sosyal medya şablonu; ${Math.max(320, corpusCount)}+ eksiksiz tam metin makale, baştan sona sesli dinleme, olay kurgulu temsili figürlü videolar, Bilmece-Bulmaca Arenası ve %100 KVKK/GDPR uyumuyla eşzamanlı indekslendi ve tanıtıldı (${nowStr}).`
+        `Tüm 16 web tarayıcısı/arama ağı, 18 akademik indeks, 14 keşif portalı, IndexNow (Bing/Yandex/DuckDuckGo/Naver/Seznam), WebSub ve 12 düğümlü 301 ağı (Main Hub: https://emrepelit-sciphi.ai.studio) eşzamanlı indekslendi (${nowStr}).${approvedItems.length > 0 ? ` Onaylı ${approvedItems.length} sosyal medya platformu da kullanıcı adınızla dağıtıldı.` : ''}`
       );
       setSocialBannerNotice(
-        `✓ Tüm web tarayıcıları, akademik indeksler, keşif portalları ve ${socialTemplates.length} sosyal medya kanalı sitenin en güncel haliyle eşzamanlı olarak indekslendi ve paylaşıma hazırlandı (${nowStr}).`
+        approvedItems.length > 0
+          ? `Tüm web ağları, 18 akademik indeks, 14 keşif portalı indekslendi ve onayladığınız ${approvedItems.length} sosyal medya hesabı kullanıcı adınızla paylaşıma geçirildi (${nowStr}).`
+          : `Tüm web ağları, 18 akademik indeks ve 14 keşif portalı (Main Hub: https://emrepelit-sciphi.ai.studio) başarıyla indekslendi (${nowStr}). Sosyal medya paylaşımı için aşağıdan istediğiniz şablonları onaylayın.`
       );
     } finally {
       if (isMountedRef.current) {
@@ -1026,6 +1252,13 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   };
 
   const approvedCount = socialTemplates.filter((s) => s.approved).length;
+  const filteredSocialTemplates = useMemo(
+    () =>
+      socialCategoryFilter === 'all'
+        ? socialTemplates
+        : socialTemplates.filter((t) => t.category === socialCategoryFilter),
+    [socialTemplates, socialCategoryFilter]
+  );
 
   const [isIndexingAll301Sites, setIsIndexingAll301Sites] = useState<boolean>(false);
   const [all301SitesBanner, setAll301SitesBanner] = useState<string | null>(null);
@@ -1334,7 +1567,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             domain: cleanedUrl,
-            redirectTargetUrl: 'https://philosophy-emrepelit.ai.studio',
+            redirectTargetUrl: 'https://emrepelit-sciphi.ai.studio',
           }),
         }),
       ]);
@@ -1603,7 +1836,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
   const [isInspectingUrl, setIsInspectingUrl] = useState(false);
 
   const [gscTargetSiteUrl, setGscTargetSiteUrl] = useState<string>(
-    'https://philosophy-emrepelit.ai.studio/'
+    'https://emrepelit-sciphi.ai.studio/'
   );
   const [gscVerificationMethod, setGscVerificationMethod] = useState<'FILE' | 'META'>('FILE');
   const [gscOAuthAccessToken, setGscOAuthAccessToken] = useState<string | null>(null);
@@ -1808,7 +2041,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               type="url"
               value={gscTargetSiteUrl}
               onChange={(e) => setGscTargetSiteUrl(e.target.value)}
-              placeholder="https://philosophy-emrepelit.ai.studio/"
+              placeholder="https://emrepelit-sciphi.ai.studio/"
               className="w-full px-3 py-2 text-xs font-mono bg-stone-50 border border-stone-300 rounded-xs text-stone-900"
             />
           </div>
@@ -3165,7 +3398,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               <ExternalLink className="w-3 h-3" />
             </a>
             <a
-              href="/oembed.json?url=https%3A%2F%2Fphilosophy-emrepelit.ai.studio%2F"
+              href="/oembed.json?url=https%3A%2F%2Femrepelit-sciphi.ai.studio%2F"
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 bg-white border border-stone-300 text-[#1E3A8A] hover:underline rounded-sm inline-flex items-center gap-1"
@@ -3174,7 +3407,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               <ExternalLink className="w-3 h-3" />
             </a>
             <a
-              href="/.well-known/webfinger?resource=acct:emrepelit@philosophy-emrepelit.ai.studio"
+              href="/.well-known/webfinger?resource=acct:emrepelit@emrepelit-sciphi.ai.studio"
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 bg-white border border-stone-300 text-[#1E3A8A] hover:underline rounded-sm inline-flex items-center gap-1"
@@ -3638,7 +3871,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-[10px] text-emerald-300">
                   <span className="font-extrabold uppercase tracking-wide">
-                    https://philosophy-emrepelit.ai.studio · {ALL_WEB_PROVIDERS.length} Ayrı Kanal
+                    https://emrepelit-sciphi.ai.studio · {ALL_WEB_PROVIDERS.length} Ayrı Kanal
                   </span>
                   <span aria-hidden="true">·</span>
                   <a
@@ -3760,7 +3993,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[10px] text-amber-300 hover:underline truncate"
-                          title={`https://philosophy-emrepelit.ai.studio${prov.discoveryPath}`}
+                          title={`https://emrepelit-sciphi.ai.studio${prov.discoveryPath}`}
                         >
                           {prov.discoveryPath} ↗
                         </a>
@@ -4337,7 +4570,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                   <strong>Zengin Medya &amp; Test:</strong> {articles.length} Makalede Süre Kısıtsız 12 Dilli HTML5 Geniş Özet Video + Çoktan Seçmeli Sorular + 4 İnteraktif Uygulama
                 </div>
                 <div>
-                  <strong>Kanonik 301 Ağı:</strong> Tek Kanonik Ana Hub (philosophy-emrepelit.ai.studio) + Canlı Blogger (8 eski alan adı HTTP 301 ile konsolide)
+                  <strong>Kanonik 301 Ağı:</strong> Tek Kanonik Ana Hub (emrepelit-sciphi.ai.studio) + Canlı Blogger (8 eski alan adı HTTP 301 ile konsolide)
                 </div>
                 <div>
                   <strong>GitHub Profili &amp; 301:</strong>{' '}
@@ -4366,7 +4599,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 6 AŞAMALI TEKİL ANA HUB · 301 KÖPRÜ &amp; CLOUDFLARE EDGE KONSOLİDASYON KİTİ
               </span>
               <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 font-bold rounded-xs">
-                TEKİL OTORİTE HUB: philosophy-emrepelit.ai.studio · {articles.length} MAKALE × 12 DİL
+                TEKİL OTORİTE HUB: emrepelit-sciphi.ai.studio · {articles.length} MAKALE × 12 DİL
               </span>
               <span className="px-2.5 py-0.5 bg-amber-500/20 text-amber-200 border border-amber-400/40 font-bold rounded-xs">
                 JSONP (alt=json-in-script) + PROXY AKTİF
@@ -4520,7 +4753,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 <button
                   type="button"
                   onClick={async () => {
-                    const rgSnippet = `Canonical Research & Simulation Hub (HTTP 301 Verified): https://philosophy-emrepelit.ai.studio | Direct 301 Bridge: https://philosophy-emrepelit.ai.studio/researchgate?target=hub | Live Blogger CMS: https://emrepelit7337.blogspot.com`;
+                    const rgSnippet = `Canonical Research & Simulation Hub (HTTP 301 Verified): https://emrepelit-sciphi.ai.studio | Direct 301 Bridge: https://emrepelit-sciphi.ai.studio/researchgate?target=hub | Live Blogger CMS: https://emrepelit7337.blogspot.com`;
                     try {
                       await navigator.clipboard.writeText(rgSnippet);
                     } catch {}
@@ -4544,7 +4777,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                 <button
                   type="button"
                   onClick={async () => {
-                    const bridgeHtml = `Link: <https://philosophy-emrepelit.ai.studio/>; rel="canonical", <${rgProfileUrl}>; rel="me"\n<link rel="me" href="${rgProfileUrl}" />\n<link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />\n301 Yönlendirme Rotası: https://philosophy-emrepelit.ai.studio/researchgate`;
+                    const bridgeHtml = `Link: <https://emrepelit-sciphi.ai.studio/>; rel="canonical", <${rgProfileUrl}>; rel="me"\n<link rel="me" href="${rgProfileUrl}" />\n<link rel="canonical" href="https://emrepelit-sciphi.ai.studio/" />\n301 Yönlendirme Rotası: https://emrepelit-sciphi.ai.studio/researchgate`;
                     try {
                       await navigator.clipboard.writeText(bridgeHtml);
                     } catch {}
@@ -4574,8 +4807,8 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               {
                 id: 'tpl-cloudflare',
                 title: 'Aşama 1 & 6 · Cloudflare Worker (JSONP/CORS Proxy + Edge 301)',
-                desc: 'Hem /api/blogger-proxy CORS proxy sağlar hem 8 eski alan adını ve ?article= ID’lerini tek adımda HTTP 301 ile yeni semantik URL’lere taşır.',
-                code: `# scripts/cloudflare-301-worker.js + Bulk Redirects CSV:\n# 1) /api/blogger-proxy -> CORS Access-Control-Allow-Origin: *\n# 2) blogger-301.json (${Math.max(316, articles.length)} kural) üzerinden ?article= çözümleme\n# 3) Özel Kök Alan Adı (Custom Domain) -> Cloud Run + Cloudflare Proxy\n\n# Bulk Redirects CSV Örneği (/cloudflare-bulk-redirects.csv):\nhttps://sci-phi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://science-philosophy.grok.me/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://emrepelit-sci-phi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true`,
+                desc: 'Hem /api/blogger-proxy CORS proxy sağlar hem 9 emekli alan adını ve ?article= ID’lerini tek adımda HTTP 301 ile yeni semantik URL’lere taşır.',
+                code: `# scripts/cloudflare-301-worker.js + Bulk Redirects CSV:\n# 1) /api/blogger-proxy -> CORS Access-Control-Allow-Origin: *\n# 2) blogger-301.json (${Math.max(316, articles.length)} kural) üzerinden ?article= çözümleme\n# 3) Özel Kök Alan Adı (Custom Domain) -> Cloud Run + Cloudflare Proxy\n\n# Bulk Redirects CSV Örneği (/cloudflare-bulk-redirects.csv):\nhttps://emrepelit-sciphi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://sci-phi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://science-philosophy.grok.me/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true\nhttps://emrepelit-sci-phi.ai.studio/*,https://philosophy-emrepelit.ai.studio/$1,301,true,false,true`,
               },
               {
                 id: 'tpl-buildmap',
@@ -4592,14 +4825,14 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               {
                 id: 'tpl-ghpages',
                 title: 'Aşama 4 · GitHub Pages (index.html + 404.html) & Eski Konteyner Köprüsü',
-                desc: 'emrepelit.github.io/science-philosophy ve silinen/eski .ai.studio konteynerleri (sci-phi, emrepelit-sci-phi) için 404 önleyici yönlendirici.',
+                desc: 'emrepelit.github.io/science-philosophy ve silinen/eski .ai.studio konteynerleri (emrepelit-sciphi, sci-phi, emrepelit-sci-phi) için 404 önleyici yönlendirici.',
                 code: `<!doctype html>\n<html lang="tr">\n<head>\n  <meta charset="utf-8" />\n  <meta name="robots" content="noindex, follow" />\n  <link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />\n  <meta http-equiv="refresh" content="0; url=https://philosophy-emrepelit.ai.studio/" />\n  <script>\n    var p = (location.pathname || '/').replace(/^\\/science-philosophy\\/?/, '/');\n    location.replace('https://philosophy-emrepelit.ai.studio' + (p.startsWith('/') ? p : '/' + p) + location.search + location.hash);\n  </script>\n</head>\n<body><a href="https://philosophy-emrepelit.ai.studio/">Ana Hub’a Git</a></body>\n</html>`,
               },
               {
                 id: 'tpl-backlinks',
                 title: 'Aşama 5 · NSosyal, Medium & Google Search Console Backlink Temizliği',
-                desc: 'Kırık tireli emrepelit-sci-phi.ai.studio ve eski sci-phi.ai.studio bağlantıları yerine yalnızca çalışan tekil URL kullanılır.',
-                code: `# Eski Kırık Linkler -> Güncel Tekil Ana Hub:\n✗ https://emrepelit-sci-phi.ai.studio  -> ✓ https://philosophy-emrepelit.ai.studio\n✗ https://sci-phi.ai.studio            -> ✓ https://philosophy-emrepelit.ai.studio\n✗ https://science-philosophy.grok.me   -> ✓ https://philosophy-emrepelit.ai.studio (301)\n\n# Search Console Sitemap Index (Yalnızca Tekil Ana Hub):\nhttps://philosophy-emrepelit.ai.studio/sitemap_index.xml`,
+                desc: 'Eski emrepelit-sciphi.ai.studio, emrepelit-sci-phi.ai.studio ve sci-phi.ai.studio bağlantıları yerine yalnızca çalışan tekil URL kullanılır.',
+                code: `# Eski Kırık Linkler -> Güncel Tekil Ana Hub:\n✗ https://emrepelit-sciphi.ai.studio   -> ✓ https://philosophy-emrepelit.ai.studio (301)\n✗ https://emrepelit-sci-phi.ai.studio  -> ✓ https://philosophy-emrepelit.ai.studio (301)\n✗ https://sci-phi.ai.studio            -> ✓ https://philosophy-emrepelit.ai.studio (301)\n✗ https://science-philosophy.grok.me   -> ✓ https://philosophy-emrepelit.ai.studio (301)\n\n# Search Console Sitemap Index (Yalnızca Tekil Ana Hub):\nhttps://philosophy-emrepelit.ai.studio/sitemap_index.xml`,
               },
               {
                 id: 'tpl-webhook',
@@ -4648,23 +4881,38 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
         </div>
       </div>
 
-      {/* PART 2: Social Media Promotion Templates & Approved Publishing Hub */}
+      {/* PART 2: Social Media Optimal Templates, Username-Attributed Approval & Publishing Hub */}
       <div className="bg-white border border-stone-300 p-6 lg:p-8 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-stone-300">
-          <div className="space-y-1">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#1E3A8A] font-semibold">
-              TÜM {socialTemplates.length} SOSYAL MEDYA &amp; KEŞİF HESABI · GÜNCEL WEB SİTESİ TANITIM ŞABLONLARI
+        {/* 301 Network Main Hub Consolidation Strip */}
+        <div className="border border-[#1E3A8A]/25 bg-[#FBF9F5] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs text-stone-800">
+            <Link2 className="w-4 h-4 text-[#1E3A8A] shrink-0" />
+            <span>
+              <strong className="text-stone-900">12 Düğümlü 301 Ağı Main Hub:</strong>{' '}
+              <span className="font-mono text-[#1E3A8A] font-semibold">https://philosophy-emrepelit.ai.studio</span>{' '}
+              <span className="text-stone-500">← Tüm 12 düğüm (emrepelit-sciphi.ai.studio dahil 9 adet HTTP 301 düğümü + Blogger + GitHub) 24 Nisan 2026&apos;dan beri bu ana merkeze bağlıdır.</span>
+            </span>
+          </div>
+          <span className="font-mono text-[11px] tabular-nums text-emerald-800 font-semibold">
+            12 Düğüm · 352 Eser + 2 Proje · %100 Otorite Konsolidasyonu
+          </span>
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-stone-300">
+          <div className="space-y-1.5">
+            <div className="text-[11px] font-mono uppercase tracking-widest text-[#1E3A8A] font-semibold">
+              {socialTemplates.length} SOSYAL MEDYA, YAYIN &amp; AKADEMİK HESAP · KARAKTER SINIRINA OPTİMAL ŞABLONLAR
             </div>
             <h3 className="text-2xl sm:text-3xl font-editorial font-semibold text-stone-900">
-              Tüm Sosyal Medya Hesapları İçin Hazır Tanıtım Şablonları ({socialTemplates.length} Platform)
+              Optimal Sosyal Medya Tanıtım &amp; Kullanıcı Adıyla Onaylı Paylaşım Merkezi
             </h3>
             <p className="text-xs text-stone-600 max-w-3xl leading-relaxed">
-              Web sitesinin en güncel haliyle (<strong>{Math.max(320, corpusCount)}+ eksiksiz tam metin Blogger makalesi</strong>, <strong>baştan sona tam sesli dinleme</strong>, <strong>günlük hayattan nesneli ve temsili figürlü olay kurgulu videolar</strong>, <strong>Bilmece-Bulmaca Arenası + Haftalık İlk 5</strong> ve <strong>%100 KVKK/GDPR uyumu</strong>) tüm sosyal medya hesaplarınız için tek tıkla kopyalanabilir, düzenlenebilir ve indirilebilir tanıtım şablonları.
+              Her platformun karakter sınırına ve algoritmasına uygun hazırlanmış <strong>{socialTemplates.length} optimal tanıtım şablonunu</strong> inceleyip düzenleyin, sadece paylaşmak istediklerinize onay verin ve <strong>kendi kullanıcı adınızla</strong> (Doğrudan OAuth/API veya tek tıkla oturumlu paylaşım penceresi üzerinden) yayınlayın.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="inline-flex border border-stone-300 bg-[#FBF9F5] rounded-sm overflow-hidden">
+            <div className="inline-flex border border-stone-300 bg-[#FBF9F5] overflow-hidden">
               <button
                 type="button"
                 onClick={() => handleSwitchSocialTemplateLang('tr')}
@@ -4692,12 +4940,12 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
             <button
               type="button"
               onClick={handleCopyAllSocialTemplates}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 cursor-pointer"
             >
               {copiedAllTemplates ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-700" />
-                  <span className="text-emerald-800">20 Şablon Kopyalandı</span>
+                  <span className="text-emerald-800">{socialTemplates.length} Şablon Kopyalandı</span>
                 </>
               ) : (
                 <>
@@ -4710,34 +4958,181 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
             <button
               type="button"
               onClick={handleDownloadAllSocialTemplates}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono font-semibold text-stone-800 bg-[#FBF9F5] border border-stone-300 hover:bg-stone-100 rounded-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono font-semibold text-stone-800 bg-[#FBF9F5] border border-stone-300 hover:bg-stone-100 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Tüm Şablonları İndir (.txt)</span>
+              <span>İndir (.txt)</span>
             </button>
 
             <button
               type="button"
               onClick={handleRePromoteAllNetworksAndSocial}
               disabled={isRePromotingAll}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold text-white bg-[#1E3A8A] hover:bg-blue-950 rounded-sm cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono font-bold text-white bg-[#1E3A8A] hover:bg-blue-950 cursor-pointer disabled:opacity-50"
             >
               <Globe className={`w-3.5 h-3.5 text-amber-300 ${isRePromotingAll ? 'animate-spin' : ''}`} />
               <span>
                 {isRePromotingAll
-                  ? 'Eşzamanlı İndeksleniyor...'
-                  : `Tarayıcı + Akademik + Keşif + ${socialTemplates.length} Sosyal Medyada Eşzamanlı İndeksle`}
+                  ? 'Web, Akademik & Keşif İndeksleniyor...'
+                  : 'Web Ağları + 18 Akademik + 14 Keşif İndeksle'}
               </span>
             </button>
+          </div>
+        </div>
 
+        {/* Author Username Attribution & Direct OAuth / API Connection Bar */}
+        <div className="border border-stone-300 bg-[#FBF9F5] p-4 space-y-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <label
+                htmlFor="global-author-username"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-stone-800"
+              >
+                <User className="w-3.5 h-3.5 text-[#1E3A8A]" />
+                <span>Paylaşım Kullanıcı Adım:</span>
+              </label>
+              <input
+                id="global-author-username"
+                type="text"
+                value={globalAuthorUsername}
+                onChange={(e) => setGlobalAuthorUsername(e.target.value)}
+                placeholder="@emrepelit109"
+                className="px-2.5 py-1.5 text-xs font-mono text-stone-900 bg-white border border-stone-300 focus:outline-none focus:border-[#1E3A8A] w-48"
+              />
+              <button
+                type="button"
+                onClick={handleApplyGlobalUsernameToAll}
+                className="px-3 py-1.5 text-xs font-mono font-semibold text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 cursor-pointer"
+              >
+                Tümüne Uygula
+              </button>
+              <button
+                type="button"
+                onClick={handleResetPerPlatformUsernames}
+                className="px-3 py-1.5 text-xs font-mono text-stone-600 bg-white border border-stone-300 hover:bg-stone-100 cursor-pointer"
+              >
+                Platform Hesaplarıma Dön
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-mono text-stone-600 flex items-center gap-1">
+                <KeyRound className="w-3.5 h-3.5 text-[#1E3A8A]" />
+                <span>
+                  Doğrudan OAuth/API ({socialChannelsStatus?.directApiConnectedCount ?? 0}/
+                  {socialChannelsStatus?.totalDirectApiCapable ?? 9} Bağlı):
+                </span>
+              </span>
+              {(['x', 'linkedin', 'github'] as const).map((provider) => {
+                const ch = socialChannelsStatus?.channels?.[provider];
+                const isConnected = Boolean(ch?.connected);
+                return (
+                  <button
+                    key={provider}
+                    type="button"
+                    onClick={() => handleConnectSocialOAuth(provider)}
+                    className={`px-2.5 py-1 text-[11px] font-mono font-semibold border cursor-pointer transition-colors ${
+                      isConnected
+                        ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                        : 'border-stone-300 bg-white text-stone-800 hover:border-[#1E3A8A]'
+                    }`}
+                  >
+                    {provider === 'x' ? 'X' : provider === 'linkedin' ? 'LinkedIn' : 'GitHub'}:{' '}
+                    {isConnected ? `Bağlı (${ch?.username || 'OK'})` : 'OAuth Bağla'}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {oauthNotice && (
+            <div className="p-3 bg-white border border-stone-300 text-xs text-stone-800 space-y-1.5">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="font-mono font-bold text-[#1E3A8A] mr-2">[{oauthNotice.provider}]</span>
+                  <span>{oauthNotice.message}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOauthNotice(null)}
+                  className="text-stone-400 hover:text-stone-700 cursor-pointer"
+                  aria-label="Bildirimi kapat"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              {oauthNotice.redirectUri && (
+                <div className="font-mono text-[11px] text-stone-600">
+                  Callback URL: <span className="text-stone-900 select-all">{oauthNotice.redirectUri}</span>
+                  {oauthNotice.requiredEnvVars && oauthNotice.requiredEnvVars.length > 0 && (
+                    <span className="ml-3">
+                      Ortam Değişkenleri: <span className="text-stone-900">{oauthNotice.requiredEnvVars.join(', ')}</span>
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Category Filter & Approval Action Bar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-stone-200">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'all', label: `Tümü (${socialTemplates.length})` },
+                {
+                  id: 'social',
+                  label: `Sosyal Ağlar (${socialTemplates.filter((t) => t.category === 'social').length})`,
+                },
+                {
+                  id: 'video',
+                  label: `Video & Görsel (${socialTemplates.filter((t) => t.category === 'video').length})`,
+                },
+                {
+                  id: 'messaging',
+                  label: `Mesajlaşma (${socialTemplates.filter((t) => t.category === 'messaging').length})`,
+                },
+                {
+                  id: 'editorial',
+                  label: `Yayın & Kod (${socialTemplates.filter((t) => t.category === 'editorial').length})`,
+                },
+                {
+                  id: 'academic',
+                  label: `Akademik (${socialTemplates.filter((t) => t.category === 'academic').length})`,
+                },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSocialCategoryFilter(tab.id)}
+                className={`px-3 py-1.5 text-xs font-mono border cursor-pointer transition-colors ${
+                  socialCategoryFilter === tab.id
+                    ? 'bg-stone-900 text-white border-stone-900 font-semibold'
+                    : 'bg-white text-stone-700 border-stone-300 hover:bg-stone-100'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() =>
-                setSocialTemplates((prev) => prev.map((item) => ({ ...item, approved: true })))
+                setSocialTemplates((prev) =>
+                  prev.map((item) =>
+                    socialCategoryFilter === 'all' || item.category === socialCategoryFilter
+                      ? { ...item, approved: true }
+                      : item
+                  )
+                )
               }
-              className="px-3.5 py-2 text-xs font-mono text-stone-800 bg-[#FBF9F5] border border-stone-300 hover:bg-stone-100 rounded-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-mono text-stone-800 bg-[#FBF9F5] border border-stone-300 hover:bg-stone-100 cursor-pointer"
             >
-              Tümünü Onayla ({socialTemplates.length})
+              Görünürleri Onayla ({filteredSocialTemplates.length})
             </button>
 
             <button
@@ -4747,7 +5142,7 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                   prev.map((item) => ({ ...item, approved: false, publishedStatus: 'READY' }))
                 )
               }
-              className="px-3.5 py-2 text-xs font-mono text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 rounded-sm cursor-pointer"
+              className="px-3 py-1.5 text-xs font-mono text-stone-700 bg-white border border-stone-300 hover:bg-stone-100 cursor-pointer"
             >
               Onayları Temizle
             </button>
@@ -4756,105 +5151,141 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
               type="button"
               onClick={handlePublishApprovedTemplates}
               disabled={publishingSocial || approvedCount === 0}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-sm transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 transition-colors cursor-pointer disabled:opacity-50"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>
+              <span className="tabular-nums">
                 {publishingSocial
-                  ? 'Onaylanan Platformlar Hazırlanıyor...'
+                  ? 'Kullanıcı Adınızla Paylaşılıyor...'
                   : approvedCount > 0
-                  ? `Onayladıklarımı Paylaşıma Hazırla (${approvedCount} Platform)`
-                  : 'Önce Paylaşılacak Şablonları Onaylayın'}
+                  ? `Onayladıklarımı Kullanıcı Adımla Paylaş (${approvedCount} Platform)`
+                  : 'Paylaşmak İçin Önce Şablon Onaylayın'}
               </span>
             </button>
           </div>
         </div>
 
         {socialBannerNotice && (
-          <div className="p-4 bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 space-y-3">
+          <div className="p-4 bg-emerald-50/70 border border-emerald-300 text-xs text-emerald-950 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span className="font-medium">{socialBannerNotice}</span>
+                <span className="font-medium leading-relaxed">{socialBannerNotice}</span>
               </div>
-              <span className="font-mono text-[11px] text-emerald-800 shrink-0">
-                Aktif Dil: {langMeta.nativeName}
+              <span className="font-mono text-[11px] tabular-nums text-emerald-800 shrink-0">
+                Onaylı: {approvedCount}/{socialTemplates.length} · Dil: {socialTemplateLang.toUpperCase()}
               </span>
             </div>
-            {approvedCount > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-emerald-200">
-                <span className="text-[11px] font-mono font-semibold text-emerald-900">
-                  ONAYLANAN WEB SİTESİ PAYLAŞIM BAĞLANTILARI:
-                </span>
-                {socialTemplates
-                  .filter((t) => t.approved)
-                  .map((item) => {
-                    const href = item.shareUrlBuilder(
-                      `${item.title}\n\n${item.content}\n\n${item.hashtags}`,
-                      currentOrigin
-                    );
-                    return (
-                      <a
-                        key={`quick-${item.id}`}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xs transition-colors"
-                      >
-                        <Share2 className="w-3 h-3" />
-                        <span>{item.platformName} ({item.handleOrChannel.split(' ')[0]})</span>
-                        <ExternalLink className="w-2.5 h-2.5" />
-                      </a>
-                    );
-                  })}
+
+            {lastSocialCampaign && lastSocialCampaign.results.length > 0 && (
+              <div className="pt-3 border-t border-emerald-200 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-emerald-900">
+                  <span className="font-semibold">
+                    KAMPANYA [{lastSocialCampaign.campaignId}] — DOĞRUDAN API: {lastSocialCampaign.directApiPublishedCount} · TEK TIKLA OTURUMLU PAYLAŞIM: {lastSocialCampaign.composerReadyCount}
+                  </span>
+                  <span>{lastSocialCampaign.publishedAt}</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {lastSocialCampaign.results.map((r) => (
+                    <div
+                      key={`res-${r.id}`}
+                      className="flex items-center justify-between gap-2 bg-white border border-emerald-200 px-3 py-2 text-[11px]"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-mono font-semibold text-stone-900 truncate">
+                          {r.platformName} · <span className="text-[#1E3A8A]">{r.username}</span>
+                        </div>
+                        <div className="text-[10px] text-stone-600 truncate">
+                          {r.status === 'PUBLISHED_VIA_API'
+                            ? 'Doğrudan API ile yayınlandı'
+                            : 'Kullanıcı adınızla oturumlu paylaşım hazır'}{' '}
+                          ({r.charCount}/{r.maxChars} krk)
+                        </div>
+                      </div>
+                      {r.externalPostUrl ? (
+                        <a
+                          href={r.externalPostUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 font-mono font-semibold text-white bg-emerald-700 hover:bg-emerald-800 shrink-0"
+                        >
+                          <span>Yayını Aç</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ) : r.shareIntentUrl ? (
+                        <a
+                          href={r.shareIntentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            const found = socialTemplates.find((s) => s.id === r.id);
+                            if (found) void handleLaunchComposerAndMarkShared(found);
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 font-mono font-semibold text-white bg-[#1E3A8A] hover:bg-blue-950 shrink-0"
+                        >
+                          <span>Paylaş</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {socialTemplates.map((item) => {
-            const shareHref = item.shareUrlBuilder(
-              `${item.title}\n\n${item.content}\n\n${item.hashtags}`,
-              currentOrigin
-            );
+          {filteredSocialTemplates.map((item) => {
+            const sharePayload = composeOptimalSharePayload(item);
+            const charCount = sharePayload.charCount;
+            const isOverLimit = !sharePayload.withinLimit;
+            const shareHref = item.shareUrlBuilder(sharePayload.text, CANONICAL_MAIN_HUB_URL);
+            const directCh = item.directApiChannel
+              ? socialChannelsStatus?.channels?.[item.directApiChannel]
+              : undefined;
 
             return (
               <div
                 key={item.id}
-                className={`border p-5 space-y-3.5 transition-colors ${
+                className={`border p-5 space-y-3 transition-colors ${
                   item.approved
                     ? 'border-[#1E3A8A] bg-[#FBF9F5]'
-                    : 'border-stone-200 bg-stone-50/60'
+                    : 'border-stone-200 bg-white'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-stone-200">
-                  <div>
-                    <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-stone-200">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-editorial font-bold text-lg text-stone-900">
                         {item.platformName}
                       </span>
                       <span className="text-[11px] font-mono text-stone-500">
-                        ({item.badge})
+                        {item.badge}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-[#1E3A8A]">
-                      Hesap / Kanal: {item.handleOrChannel}
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                      <span className="text-stone-500">Kullanıcı Adı:</span>
+                      <input
+                        type="text"
+                        value={item.username}
+                        onChange={(e) => handleUpdateTemplateUsername(item.id, e.target.value)}
+                        aria-label={`${item.platformName} kullanıcı adı`}
+                        className="px-2 py-0.5 text-[11px] font-mono text-[#1E3A8A] font-semibold bg-white border border-stone-300 focus:outline-none focus:border-[#1E3A8A] w-44"
+                      />
+                      <a
+                        href={item.accountProfileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-stone-500 hover:text-[#1E3A8A] underline inline-flex items-center gap-0.5"
+                      >
+                        <span>Profil</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5">
-                    {item.approved ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono font-semibold text-emerald-800 bg-emerald-100 border border-emerald-300">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-700" />
-                        <span>ONAYLANDI</span>
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono font-semibold text-amber-800 bg-amber-50 border border-amber-300">
-                        <span>ONAY BEKLİYOR</span>
-                      </span>
-                    )}
-
+                  <div className="flex flex-col items-end gap-1.5 shrink-0">
                     <label className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-stone-900 cursor-pointer select-none bg-white px-2.5 py-1 border border-stone-300 hover:border-[#1E3A8A]">
                       <input
                         type="checkbox"
@@ -4862,32 +5293,79 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                         onChange={() => toggleApproveTemplate(item.id)}
                         className="accent-[#1E3A8A] w-3.5 h-3.5"
                       />
-                      <span>{item.approved ? 'Onay Verildi' : 'Paylaşım İçin Onayla'}</span>
+                      <span>{item.approved ? 'Onaylandı' : 'Onayla'}</span>
                     </label>
+                    <div className="text-[10px] font-mono tabular-nums flex items-center gap-2">
+                      <span
+                        className={
+                          isOverLimit ? 'text-red-700 font-bold' : 'text-emerald-800 font-semibold'
+                        }
+                      >
+                        {charCount}/{item.maxChars} krk · {isOverLimit ? 'Sınır Aşıldı' : 'Optimal'}
+                      </span>
+                      {directCh?.connected && (
+                        <span className="text-emerald-700 font-semibold">API Bağlı</span>
+                      )}
+                    </div>
                   </div>
+                </div>
+
+                <div className="text-[11px] text-stone-600 flex flex-wrap items-center justify-between gap-2 bg-stone-50 border border-stone-200 px-2.5 py-1.5">
+                  <span>
+                    <strong className="text-stone-800">Format:</strong> {item.optimalFormatTip}
+                  </span>
+                  <span className="font-mono text-[10px] text-stone-500">
+                    En İyi Saat: {item.bestPostingWindow}
+                  </span>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="text-xs font-semibold text-stone-800">{item.title}</div>
                   <textarea
-                    rows={5}
+                    rows={item.maxChars <= 500 ? 4 : 6}
                     value={item.content}
                     onChange={(e) => handleUpdateTemplateText(item.id, e.target.value)}
                     className="w-full p-2.5 text-xs font-academic-body text-stone-800 bg-white border border-stone-300 focus:outline-none focus:border-[#1E3A8A] leading-relaxed"
                   />
-                  <div className="text-[11px] font-mono text-[#1E3A8A]">{item.hashtags}</div>
+                  <input
+                    type="text"
+                    value={item.hashtags}
+                    onChange={(e) => handleUpdateTemplateHashtags(item.id, e.target.value)}
+                    aria-label={`${item.platformName} etiketleri`}
+                    className="w-full px-2 py-1 text-[11px] font-mono text-[#1E3A8A] bg-white border border-stone-200 focus:outline-none focus:border-[#1E3A8A]"
+                  />
                 </div>
+
+                {item.publishedStatus !== 'READY' && (
+                  <div className="text-[11px] font-mono text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <span>
+                      {item.publishedStatus === 'PUBLISHED_API'
+                        ? `Doğrudan API ile yayınlandı (${item.publishedAsUsername || item.username})`
+                        : `Kullanıcı adınızla (${item.publishedAsUsername || item.username}) paylaşım kaydı oluşturuldu`}
+                    </span>
+                    {item.externalPostUrl && (
+                      <a
+                        href={item.externalPostUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline font-semibold"
+                      >
+                        Gönderi
+                      </a>
+                    )}
+                  </div>
+                )}
 
                 <div className="pt-2 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => handleCopyTemplate(item)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 rounded-sm cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-stone-800 bg-white border border-stone-300 hover:bg-stone-100 cursor-pointer transition-colors"
                   >
                     {copiedId === item.id ? (
                       <>
                         <Check className="w-3.5 h-3.5 text-emerald-700" />
-                        <span className="text-emerald-800 font-semibold">Web Sitesi Şablonu Kopyalandı</span>
+                        <span className="text-emerald-800 font-semibold">Kopyalandı</span>
                       </>
                     ) : (
                       <>
@@ -4902,20 +5380,20 @@ export const GlobalIndexingAndSocialHub: React.FC<GlobalIndexingAndSocialHubProp
                       href={shareHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => handleCopyTemplate(item)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-[#1E3A8A] hover:bg-[#172E6E] rounded-sm transition-colors"
+                      onClick={() => void handleLaunchComposerAndMarkShared(item)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-[#1E3A8A] hover:bg-[#172E6E] transition-colors"
                     >
                       <Share2 className="w-3.5 h-3.5" />
-                      <span>{item.platformName} Üzerinde Web Sitesini Paylaş</span>
+                      <span>{item.username || globalAuthorUsername} ile Paylaş</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   ) : (
                     <button
                       type="button"
                       onClick={() => toggleApproveTemplate(item.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold text-stone-700 bg-stone-200 hover:bg-stone-300 rounded-sm transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-mono font-semibold text-stone-700 bg-stone-100 border border-stone-300 hover:bg-stone-200 transition-colors cursor-pointer"
                     >
-                      <span>Paylaşmak İçin Önce Onay Verin</span>
+                      <span>Paylaşmak İçin Onayla</span>
                     </button>
                   )}
                 </div>

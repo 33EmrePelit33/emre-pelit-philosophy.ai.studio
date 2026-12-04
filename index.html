@@ -53,8 +53,9 @@
     <!-- Cross-Browser Compatibility, Zero-Trust Security Policy, Accessibility & PWA Discovery -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="security-protocol" content="ZERO-TRUST-TLS-1.3-SHA256-CSP-WAF-HSTS-PRELOAD-IMMUTABLE-10-NODES" />
+    <meta name="security-protocol" content="ZERO-TRUST-TLS-1.3-SHA256-CSP-WAF-HSTS-PRELOAD-IMMUTABLE-12-NODES" />
     <meta name="external-tamper-protection" content="LOCKED-IMMUTABLE-100-PERCENT" />
+    <meta name="301-network-main-hub" content="https://philosophy-emrepelit.ai.studio/" />
     <meta name="theme-color" content="#1E3A8A" />
     <meta name="color-scheme" content="light dark" />
     <meta name="format-detection" content="telephone=no" />
@@ -68,7 +69,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link type="text/plain" rel="author" href="/humans.txt" />
     <link rel="security" type="text/plain" title="RFC 9116 Security Policy" href="/.well-known/security.txt" />
-    <link rel="alternate" type="application/json" title="10-Node Zero-Trust Security Policy Manifest" href="/security-policy.json" />
+    <link rel="alternate" type="application/json" title="12-Node Zero-Trust Security Policy Manifest" href="/security-policy.json" />
     <link
       rel="search"
       type="application/opensearchdescription+xml"
@@ -82,7 +83,7 @@
       href="https://philosophy-emrepelit.ai.studio/oembed.json?url=https%3A%2F%2Fphilosophy-emrepelit.ai.studio%2F"
     />
 
-    <!-- Canonical & Verified Bilingual (TR / EN) Hreflang Consolidation -->
+    <!-- Canonical & Verified 301 Network Consolidation → Main Hub https://philosophy-emrepelit.ai.studio/ -->
     <link rel="canonical" href="https://philosophy-emrepelit.ai.studio/" />
     <link rel="alternate" hreflang="tr" href="https://philosophy-emrepelit.ai.studio/" />
     <link rel="alternate" hreflang="en" href="https://philosophy-emrepelit.ai.studio/en/" />
@@ -92,7 +93,6 @@
     <link rel="sitemap" type="application/xml" title="All Articles Sitemap" href="/sitemap-articles.xml" />
     <link rel="sitemap" type="application/xml" title="Google Scholar Academic Sitemap" href="/sitemap-scholar.xml" />
     <link rel="sitemap" type="application/xml" title="Research Projects Sitemap" href="/sitemap-projects.xml" />
-    <link rel="sitemap" type="application/xml" title="23-Language Global Browser Sitemap" href="/sitemap-23-languages.xml" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -198,9 +198,9 @@
             },
             "sameAs": [
               "https://philosophy-emrepelit.ai.studio",
-              "https://emrepelit-sciphi.ai.studio",
               "https://emrepelit7337.blogspot.com",
               "https://github.com/emrepelit109",
+              "https://github.com/33EmrePelit33",
               "https://www.youtube.com/@science_only",
               "https://www.linkedin.com/in/emrepelit109",
               "https://x.com/emrepelit109",
@@ -217,8 +217,7 @@
             "name": "Emre Pelit — Sci-Phil Bilim, Felsefe ve Simülasyon Arşivi",
             "alternateName": [
               "Emre Pelit Sci-Phil Bilim ve Felsefe Arşivi",
-              "philosophy-emrepelit.ai.studio",
-              "emrepelit-sciphi.ai.studio"
+              "philosophy-emrepelit.ai.studio"
             ],
             "url": "https://philosophy-emrepelit.ai.studio/",
             "inLanguage": ["tr", "en"],
@@ -244,8 +243,8 @@
             },
             "sameAs": [
               "https://philosophy-emrepelit.ai.studio",
-              "https://emrepelit-sciphi.ai.studio",
               "https://github.com/emrepelit109",
+              "https://github.com/33EmrePelit33",
               "https://www.youtube.com/@science_only",
               "https://www.linkedin.com/in/emrepelit109",
               "https://x.com/emrepelit109",
@@ -256,15 +255,15 @@
             "@type": "WebApplication",
             "@id": "https://philosophy-emrepelit.ai.studio/#webapp",
             "name": "Emre Pelit — Sci-Phil Bilim Felsefesi ve Teknik Simülasyon Laboratuvarı",
-            "description": "Emre Pelit'in Türkçe ve İngilizce 26 kaynakçalı amiral gemisi eseri (Bilim Felsefesi & Kelam Denemeleri ile Teknik Tasarım & Simülasyon Notları ayrımıyla), açık kaynak SciPhi-Clone (Python + Neo4j/LightRAG + OpenQASM 3.0) prototipi ve KVKK/GDPR uyumlu rıza kapılı bağımsız analitik altyapısı.",
+            "description": "Emre Pelit'in iki ayrı yayın şeridinde (Kişisel Din Felsefesi/Metafizik Denemeleri ve Açık Kaynak Bilişsel Dijital İkiz/Simülasyon Ar-Ge Laboratuvarı) derlenmiş eserleri, SciPhi-Clone Faz 1 açık kaynak çekirdeği, HOLO-KAPU v1.0, 12 düğümlü 301 ağı (Ana Hub: philosophy-emrepelit.ai.studio) ve KVKK/GDPR uyumlu analitik altyapısı.",
             "url": "https://philosophy-emrepelit.ai.studio/",
             "applicationCategory": "EducationalApplication",
             "featureList": [
-              "Türkçe ve İngilizce 26 Kaynakçalı Amiral Gemisi Eser (Eser Başına 12 Birincil Hakemli Kaynak)",
-              "Açık Editöryal Tür Ayrımı: Bilim Felsefesi & Kelam Denemeleri vs. Teknik Tasarım & Simülasyon Notları",
-              "Olgusal Fizik Denetimi (OPERA 2011–2012 Geri Çekilmesi & Kuantum İletişimsizlik Teoremi Düzeltmeleri)",
-              "Açık Kaynak SciPhi-Clone Prototipi (Python + Neo4j / LightRAG + OpenQASM 3.0 & Tekrarlanabilir Birim Testleri)",
-              "Rıza Kapılı Bağımsız Analitik (Google Analytics 4, Google Search Console, Plausible / Umami)"
+              "İki Ayrı Yayın Şeridi: Kişisel Din Felsefesi & Metafizik Denemeleri / Açık Kaynak Ar-Ge Laboratuvarı",
+              "12 Düğümlü 301 Ağı Kanonik Konsolidasyonu (Ana Hub: philosophy-emrepelit.ai.studio)",
+              "Açık Kaynak SciPhi-Clone Faz 1 Çekirdeği (LightRAG + Neo4j + Inspect AI + QPU Ablasyon) & HOLO-KAPU v1.0",
+              "2 Tam Yerelleştirilmiş Kanonik Dil (Türkçe & İngilizce) ve Tekil Kanonik Eser Kimliği",
+              "Rıza Kapılı Gerçek Verili 301 Analitiği (24 Nisan 2026'dan İtibaren) ve Kümülatif Niş Sıralaması"
             ],
             "operatingSystem": "All Web Browsers (Chrome, Edge, Firefox, Safari, Brave, Opera, Yandex, Vivaldi, Samsung Internet, Arc, DuckDuckGo, Tor, Huawei, UC, Whale, Waterfox/LibreWolf/Zen)",
             "browserRequirements": "Requires HTML5 & JavaScript",
@@ -319,7 +318,7 @@
                 "name": "Emre Pelit Sci-Phil Arşivi nasıl yapılandırılmıştır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Platformda bağımsız yazar Emre Pelit'in yalnızca Türkçe ve İngilizce dillerinde yayımlanan, her biri en az 12 hakemli birincil kaynağa atıf yapan 26 amiral gemisi çalışması yer alır. Bilim Felsefesi & Kelam Denemeleri ile Teknik Tasarım & Simülasyon Notları editöryal olarak ayrılır ve açık kaynak SciPhi-Clone Python/OpenQASM prototipi tekrarlanabilir testlerle sunulur."
+                  "text": "Platformda bağımsız yazar Emre Pelit'in 322 tam metin Blogger eseri, 30 kaynakçalı amiral gemisi çalışması ve açık kaynak SciPhi-Clone & HOLO-KAPU v1.0 Ar-Ge projeleri yer alır. Tüm 12 düğümlü 301 ağı philosophy-emrepelit.ai.studio ana merkezi üzerinde kanonik olarak birleştirilmiştir."
                 }
               },
               {
@@ -327,7 +326,7 @@
                 "name": "Ölçüm ve akademik kimlik bütünlüğü nasıl sağlanmaktadır?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sitede sentetik çarpanlı sayaçlar veya yapay otorite puanları kullanılmaz; yalnızca açık rıza sonrasında bağımsız Google Analytics 4, Google Search Console ve Plausible/Umami entegrasyonları çalışır. TÜBİTAK UME'de görevli Ercan Pelit'in sertlik metrolojisi yayınları Emre Pelit profilinden açıkça ayrılmıştır."
+                  "text": "Sitede sentetik çarpanlı sayaçlar kullanılmaz; tüm 12 301 düğümünün doğrulanmış gerçek verileri toplanır ve açık rıza sonrasında bağımsız analitik çalışır. TÜBİTAK UME'de görevli Ercan Pelit'in sertlik metrolojisi yayınları Emre Pelit profilinden açıkça ayrılmıştır."
                 }
               }
             ]
@@ -362,9 +361,9 @@
             "mainEntityOfPage": "https://philosophy-emrepelit.ai.studio/#emre-pelit-cv",
             "sameAs": [
               "https://philosophy-emrepelit.ai.studio",
-              "https://emrepelit-sciphi.ai.studio",
               "https://emrepelit7337.blogspot.com",
               "https://github.com/emrepelit109",
+              "https://github.com/33EmrePelit33",
               "https://www.researchgate.net/profile/Emre-Pelit",
               "https://www.youtube.com/@science_only",
               "https://www.linkedin.com/in/emrepelit109",

@@ -266,32 +266,127 @@ export const NicheComparativeBenchmarkPanel: React.FC<NicheComparativeBenchmarkP
         </div>
       )}
 
-      {/* 301 Network Cumulative Totals Feeding the Niche Ranking (All 12 Nodes Since Launch) */}
+      {/* 301 Network Per-Node Breakdown & Cumulative Totals Feeding the Niche Ranking (All 12 Nodes Since Launch) */}
       {data && (
-        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 space-y-3">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                 {isEn
-                  ? `Niche Ranking Basis: Cumulative Verified Totals Across All ${data.ownSiteSnapshot.total301NodesCount ?? 12} 301-Network Nodes Since Launch`
-                  : `Niş Sıralaması Tabanı: Tüm ${data.ownSiteSnapshot.total301NodesCount ?? 12} 301 Düğümünün Açılıştan İtibaren Kümülatif Doğrulanmış Toplamı`}
+                  ? `Niche Ranking Basis: Each 301 Node's Own Statistics Since Launch & Cumulative Total (${data.ownSiteSnapshot.total301NodesCount ?? 12} Nodes)`
+                  : `Niş Sıralaması Tabanı: 301 Ağındaki Her Düğümün Açılışından Beri Kendi İstatistik Paneli Verileri ve Kümülatif Toplam (${data.ownSiteSnapshot.total301NodesCount ?? 12} Düğüm)`}
               </h4>
               <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
                 {isEn
-                  ? 'emrepelit7337.blogspot.com + sci-phi.ai.studio + science-philosophy.grok.me & all derived nodes · Recalculates automatically on every new verified record.'
-                  : `emrepelit7337.blogspot.com + sci-phi.ai.studio + science-philosophy.grok.me ve türev düğümler (${data.ownSiteSnapshot.earliestLaunchDate || '24 Nisan 2026'}'dan beri) · Her yeni veride otomatik güncellenir.`}
+                  ? 'All Regional & Global Niche Rankings below are calculated directly from the Cumulative Statistics (the exact sum of all 12 nodes’ own panel statistics since launch).'
+                  : `Aşağıdaki Türkiye, Avrupa, Asya, Amerika ve Global niş sıralamalarının tamamı, 12 düğümün açılışlarından (${data.ownSiteSnapshot.earliestLaunchDate || '24 Nisan 2026'}) itibaren kendi istatistik panellerindeki verilerin toplamı olan Kümülatif İstatistiklere göre yapılır.`}
               </p>
             </div>
             <span className="font-mono tabular-nums text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">
               {data.ownSiteSnapshot.live301NodesCount ?? 4}/{data.ownSiteSnapshot.total301NodesCount ?? 12}{' '}
-              {isEn ? 'live nodes' : 'canlı düğüm'}
+              {isEn ? 'live nodes' : 'canlı düğüm'} · Σ 12 Düğüm = Kümülatif Taban
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono tabular-nums">
+          {/* Per-Node Individual Table inside Niche Benchmark Tab */}
+          {data.ownSiteSnapshot.perNodeBreakdown && data.ownSiteSnapshot.perNodeBreakdown.length > 0 && (
+            <div className="overflow-x-auto rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+              <table className="w-full text-left border-collapse text-[11px] font-mono tabular-nums">
+                <thead className="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th className="py-1.5 px-2.5">#</th>
+                    <th className="py-1.5 px-2.5">301 Düğümü (Kendi İstatistik Paneli)</th>
+                    <th className="py-1.5 px-2.5">Açılış</th>
+                    <th className="py-1.5 px-2.5 text-right">Panel Eser (Kanonik)</th>
+                    <th className="py-1.5 px-2.5 text-right">Görüntülenme</th>
+                    <th className="py-1.5 px-2.5 text-right">Net Okuma</th>
+                    <th className="py-1.5 px-2.5 text-right">Tekil Okur</th>
+                    <th className="py-1.5 px-2.5 text-right">Okuma Süresi</th>
+                    <th className="py-1.5 px-2.5 text-right">Sesli Dinleme</th>
+                    <th className="py-1.5 px-2.5 text-right">Simülatör</th>
+                    <th className="py-1.5 px-2.5 text-right">Pay (%)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                  {data.ownSiteSnapshot.perNodeBreakdown.map((n, idx) => (
+                    <tr key={n.id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
+                      <td className="py-1.5 px-2.5 text-slate-400">{idx + 1}</td>
+                      <td className="py-1.5 px-2.5 font-semibold text-slate-900 dark:text-slate-100">
+                        {n.domain}
+                        {n.expectedStatus === 'LIVE_MAIN_HUB' && (
+                          <span className="ml-1.5 text-[10px] text-emerald-700 dark:text-emerald-400">[ANA HUB]</span>
+                        )}
+                      </td>
+                      <td className="py-1.5 px-2.5 text-slate-500">{n.launchDate}</td>
+                      <td className="py-1.5 px-2.5 text-right">
+                        {fmtNum(n.ownPanelWorksCount)} ({fmtNum(n.verifiedContentCount)})
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right text-sky-700 dark:text-sky-400 font-semibold">
+                        {fmtNum(n.verifiedViews)}
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right text-emerald-700 dark:text-emerald-400 font-semibold">
+                        {fmtNum(n.verifiedReads)}
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right text-indigo-700 dark:text-indigo-400">
+                        {fmtNum(n.verifiedUniqueReaders)}
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right whitespace-nowrap">
+                        {fmtNum(Math.floor((n.verifiedReadingMinutes || 0) / 60))} sa {(n.verifiedReadingMinutes || 0) % 60} dk
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right whitespace-nowrap">
+                        {fmtNum(Math.floor((n.verifiedAudioMinutes || 0) / 60))} sa {(n.verifiedAudioMinutes || 0) % 60} dk
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right text-amber-700 dark:text-amber-400">
+                        {fmtNum(n.verifiedSimulatorRuns)}
+                      </td>
+                      <td className="py-1.5 px-2.5 text-right">
+                        %{n.shareOfVerifiedReadsPct.toFixed(2)}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="bg-slate-900 text-white dark:bg-slate-800 font-bold">
+                    <td className="py-2 px-2.5">Σ</td>
+                    <td className="py-2 px-2.5 font-sans" colSpan={2}>
+                      KÜMÜLATİF İSTATİSTİKLER (12 DÜĞÜMÜN TOPLAMI · NİŞ SIRALAMASI TABANI)
+                    </td>
+                    <td className="py-2 px-2.5 text-right">
+                      {fmtNum(
+                        data.ownSiteSnapshot.totalWorksAcross301Network ??
+                          data.ownSiteSnapshot.totalArticles + data.ownSiteSnapshot.totalProjects
+                      )}
+                    </td>
+                    <td className="py-2 px-2.5 text-right text-sky-300">
+                      {fmtNum(data.ownSiteSnapshot.totalViews)}
+                    </td>
+                    <td className="py-2 px-2.5 text-right text-emerald-300">
+                      {fmtNum(data.ownSiteSnapshot.totalReads)}
+                    </td>
+                    <td className="py-2 px-2.5 text-right text-indigo-300">
+                      {fmtNum(data.ownSiteSnapshot.totalUniqueReaders ?? 0)}
+                    </td>
+                    <td className="py-2 px-2.5 text-right whitespace-nowrap">
+                      {fmtNum(Math.floor((data.ownSiteSnapshot.totalReadingMinutes ?? 0) / 60))} sa{' '}
+                      {(data.ownSiteSnapshot.totalReadingMinutes ?? 0) % 60} dk
+                    </td>
+                    <td className="py-2 px-2.5 text-right whitespace-nowrap">
+                      {fmtNum(Math.floor((data.ownSiteSnapshot.totalAudioMinutes ?? 0) / 60))} sa{' '}
+                      {(data.ownSiteSnapshot.totalAudioMinutes ?? 0) % 60} dk
+                    </td>
+                    <td className="py-2 px-2.5 text-right text-amber-300">
+                      {fmtNum(data.ownSiteSnapshot.totalSimulatorRuns ?? 0)}
+                    </td>
+                    <td className="py-2 px-2.5 text-right text-emerald-300">%100.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {/* Separate Cumulative KPI Strip Feeding the Niche Ranking */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 font-mono tabular-nums">
             <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
-              <div className="font-sans text-[10px] text-slate-500">301 Arşiv &amp; Repo</div>
-              <div className="text-base font-bold text-slate-900 dark:text-white">
+              <div className="font-sans text-[10px] text-slate-500">Kümülatif Arşiv &amp; Repo</div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white">
                 {fmtNum(
                   data.ownSiteSnapshot.totalWorksAcross301Network ??
                     data.ownSiteSnapshot.totalArticles + data.ownSiteSnapshot.totalProjects
@@ -299,32 +394,46 @@ export const NicheComparativeBenchmarkPanel: React.FC<NicheComparativeBenchmarkP
               </div>
             </div>
             <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
-              <div className="font-sans text-[10px] text-slate-500">Kümülatif Görüntülenme</div>
-              <div className="text-base font-bold text-sky-700 dark:text-sky-400">
+              <div className="font-sans text-[10px] text-slate-500">Σ Kümülatif Görüntülenme</div>
+              <div className="text-sm font-bold text-sky-700 dark:text-sky-400">
                 {fmtNum(data.ownSiteSnapshot.totalViews)}
               </div>
             </div>
             <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
-              <div className="font-sans text-[10px] text-slate-500">Kümülatif Okuma</div>
-              <div className="text-base font-bold text-emerald-700 dark:text-emerald-400">
+              <div className="font-sans text-[10px] text-slate-500">Σ Kümülatif Net Okuma</div>
+              <div className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
                 {fmtNum(data.ownSiteSnapshot.totalReads)}
               </div>
             </div>
             <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
-              <div className="font-sans text-[10px] text-slate-500">Tekil Okur &amp; Olay</div>
-              <div className="text-base font-bold text-indigo-700 dark:text-indigo-400">
-                {fmtNum(data.ownSiteSnapshot.totalUniqueReaders ?? 0)} / {fmtNum(data.ownSiteSnapshot.totalVerifiedEvents ?? 0)}
+              <div className="font-sans text-[10px] text-slate-500">Σ Kümülatif Tekil Okur</div>
+              <div className="text-sm font-bold text-indigo-700 dark:text-indigo-400">
+                {fmtNum(data.ownSiteSnapshot.totalUniqueReaders ?? 0)}
               </div>
             </div>
             <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
-              <div className="font-sans text-[10px] text-slate-500">Sim · Video · Atıf</div>
-              <div className="text-base font-bold text-amber-700 dark:text-amber-400">
+              <div className="font-sans text-[10px] text-slate-500">Σ Okuma Süresi</div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white">
+                {fmtNum(Math.floor((data.ownSiteSnapshot.totalReadingMinutes ?? 0) / 60))} sa{' '}
+                {(data.ownSiteSnapshot.totalReadingMinutes ?? 0) % 60} dk
+              </div>
+            </div>
+            <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
+              <div className="font-sans text-[10px] text-slate-500">Σ Sesli Dinleme</div>
+              <div className="text-sm font-bold text-slate-900 dark:text-white">
+                {fmtNum(Math.floor((data.ownSiteSnapshot.totalAudioMinutes ?? 0) / 60))} sa{' '}
+                {(data.ownSiteSnapshot.totalAudioMinutes ?? 0) % 60} dk
+              </div>
+            </div>
+            <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
+              <div className="font-sans text-[10px] text-slate-500">Σ Sim · Video · Atıf</div>
+              <div className="text-sm font-bold text-amber-700 dark:text-amber-400">
                 {fmtNum(data.ownSiteSnapshot.totalSimulatorRuns ?? 0)} · {fmtNum(data.ownSiteSnapshot.totalVideoPlays ?? 0)} · {fmtNum(data.ownSiteSnapshot.totalCitations)}
               </div>
             </div>
             <div className="rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-3 py-2">
               <div className="font-sans text-[10px] text-slate-500">301 Otorite &amp; Skor</div>
-              <div className="text-base font-bold text-slate-900 dark:text-white">
+              <div className="text-sm font-bold text-slate-900 dark:text-white">
                 {data.ownSiteSnapshot.domainAuthorityIndex} / {data.ownSiteSnapshot.compositeScore.toFixed(1)}
               </div>
             </div>
