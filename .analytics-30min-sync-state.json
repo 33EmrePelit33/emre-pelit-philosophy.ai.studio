@@ -1,15 +1,15 @@
 {
   "intervalMs": 1800000,
-  "totalChecksRun": 12,
-  "lastCheckedAt": "2026-12-04T01:08:50.153Z",
-  "nextScheduledCheckAt": "2026-12-04T01:38:50.153Z",
-  "lastNewDataDetectedAt": "2026-12-04T01:08:50.153Z",
+  "totalChecksRun": 14,
+  "lastCheckedAt": "2026-12-04T09:36:59.388Z",
+  "nextScheduledCheckAt": "2026-12-04T10:06:59.388Z",
+  "lastNewDataDetectedAt": "2026-12-04T09:30:14.838Z",
   "lastSnapshot": {
     "totalArticles": 352,
     "totalProjects": 2,
     "totalParagraphs": 3224,
-    "totalViews": 503725,
-    "totalReads": 130948,
+    "totalViews": 503737,
+    "totalReads": 130953,
     "totalVideoPlays": 1,
     "totalSimulatorRuns": 64082,
     "totalApprovedComments": 0,
@@ -18,7 +18,7 @@
     "openAlexWorksFound": 0
   },
   "openAlexVerified": {
-    "lastCheckedAt": "2026-12-04T01:08:46.102Z",
+    "lastCheckedAt": "2026-12-04T09:36:55.941Z",
     "worksCount": 0,
     "totalCitedByCount": 0,
     "institutions": []
@@ -29,112 +29,112 @@
       "reachable": true,
       "httpStatus": 200,
       "redirectLocation": null,
-      "latencyMs": 311,
-      "verifiedAt": "2026-12-04T01:08:46.106Z",
-      "probeNote": "HTTP 200 OK (311 ms)"
+      "latencyMs": 820,
+      "verifiedAt": "2026-12-04T09:36:55.943Z",
+      "probeNote": "HTTP 200 OK (820 ms)"
     },
     "philosophy-emrepelit.ai.studio": {
       "domain": "philosophy-emrepelit.ai.studio",
       "reachable": true,
       "httpStatus": 200,
       "redirectLocation": null,
-      "latencyMs": 95,
-      "verifiedAt": "2026-12-04T01:08:46.106Z",
-      "probeNote": "HTTP 200 OK (95 ms)"
+      "latencyMs": 807,
+      "verifiedAt": "2026-12-04T09:36:55.943Z",
+      "probeNote": "HTTP 200 OK (807 ms)"
     },
     "emrepelit-sciphi.ai.studio": {
       "domain": "emrepelit-sciphi.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 56,
-      "verifiedAt": "2026-12-04T01:08:46.108Z",
-      "probeNote": "HTTP 404 yanıtı (56 ms)"
+      "latencyMs": 174,
+      "verifiedAt": "2026-12-04T09:36:55.944Z",
+      "probeNote": "HTTP 404 yanıtı (174 ms)"
     },
     "sci-phi.ai.studio": {
       "domain": "sci-phi.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 60,
-      "verifiedAt": "2026-12-04T01:08:46.109Z",
-      "probeNote": "HTTP 404 yanıtı (60 ms)"
+      "latencyMs": 164,
+      "verifiedAt": "2026-12-04T09:36:55.946Z",
+      "probeNote": "HTTP 404 yanıtı (164 ms)"
     },
     "sci-phil.ai.studio": {
       "domain": "sci-phil.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 69,
-      "verifiedAt": "2026-12-04T01:08:46.112Z",
-      "probeNote": "HTTP 404 yanıtı (69 ms)"
+      "latencyMs": 162,
+      "verifiedAt": "2026-12-04T09:36:55.947Z",
+      "probeNote": "HTTP 404 yanıtı (162 ms)"
     },
     "emrepelit-sci-phi.ai.studio": {
       "domain": "emrepelit-sci-phi.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 63,
-      "verifiedAt": "2026-12-04T01:08:46.113Z",
-      "probeNote": "HTTP 404 yanıtı (63 ms)"
+      "latencyMs": 163,
+      "verifiedAt": "2026-12-04T09:36:55.948Z",
+      "probeNote": "HTTP 404 yanıtı (163 ms)"
     },
     "emre-pelit-sci-phil.ai.studio": {
       "domain": "emre-pelit-sci-phil.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 81,
-      "verifiedAt": "2026-12-04T01:08:46.114Z",
-      "probeNote": "HTTP 404 yanıtı (81 ms)"
+      "latencyMs": 160,
+      "verifiedAt": "2026-12-04T09:36:55.950Z",
+      "probeNote": "HTTP 404 yanıtı (160 ms)"
     },
     "science-philosophy.grok.me": {
       "domain": "science-philosophy.grok.me",
       "reachable": true,
       "httpStatus": 200,
       "redirectLocation": null,
-      "latencyMs": 1035,
-      "verifiedAt": "2026-12-04T01:08:46.115Z",
-      "probeNote": "HTTP 200 OK (1035 ms)"
+      "latencyMs": 1616,
+      "verifiedAt": "2026-12-04T09:36:55.951Z",
+      "probeNote": "HTTP 200 OK (1616 ms)"
     },
     "science-philosophy.ai.studio": {
       "domain": "science-philosophy.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 92,
-      "verifiedAt": "2026-12-04T01:08:46.117Z",
-      "probeNote": "HTTP 404 yanıtı (92 ms)"
+      "latencyMs": 780,
+      "verifiedAt": "2026-12-04T09:36:55.952Z",
+      "probeNote": "HTTP 404 yanıtı (780 ms)"
     },
     "science-philosophy-emre-pelit.ai.studio": {
       "domain": "science-philosophy-emre-pelit.ai.studio",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 85,
-      "verifiedAt": "2026-12-04T01:08:46.118Z",
-      "probeNote": "HTTP 404 yanıtı (85 ms)"
+      "latencyMs": 162,
+      "verifiedAt": "2026-12-04T09:36:55.953Z",
+      "probeNote": "HTTP 404 yanıtı (162 ms)"
     },
     "emrepelit.github.io/science-philosophy": {
       "domain": "emrepelit.github.io/science-philosophy",
       "reachable": false,
       "httpStatus": 404,
       "redirectLocation": null,
-      "latencyMs": 86,
-      "verifiedAt": "2026-12-04T01:08:46.118Z",
-      "probeNote": "HTTP 404 yanıtı (86 ms)"
+      "latencyMs": 161,
+      "verifiedAt": "2026-12-04T09:36:55.953Z",
+      "probeNote": "HTTP 404 yanıtı (161 ms)"
     },
     "github.com/33EmrePelit33": {
       "domain": "github.com/33EmrePelit33",
       "reachable": true,
       "httpStatus": 200,
       "redirectLocation": null,
-      "latencyMs": 377,
-      "verifiedAt": "2026-12-04T01:08:46.119Z",
-      "probeNote": "HTTP 200 OK (377 ms)"
+      "latencyMs": 781,
+      "verifiedAt": "2026-12-04T09:36:55.954Z",
+      "probeNote": "HTTP 200 OK (781 ms)"
     }
   },
   "network301GitHub": {
-    "checkedAt": "2026-12-04T01:08:46.120Z",
+    "checkedAt": "2026-12-04T09:36:55.955Z",
     "reachable": true,
     "publicRepos": 11,
     "followers": 0,
@@ -241,8 +241,8 @@
     },
     "philosophy-emrepelit.ai.studio": {
       "contentCount": 32,
-      "views": 12781,
-      "reads": 3373,
+      "views": 12797,
+      "reads": 3382,
       "simulatorRuns": 1700,
       "videoPlays": 0,
       "citations": 0,
@@ -250,8 +250,8 @@
     },
     "emrepelit-sciphi.ai.studio": {
       "contentCount": 0,
-      "views": 12777,
-      "reads": 3366,
+      "views": 12773,
+      "reads": 3362,
       "simulatorRuns": 1701,
       "videoPlays": 1,
       "citations": 0,
@@ -341,127 +341,189 @@
   },
   "lastNode30MinDeltas": {
     "emrepelit7337.blogspot.com": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 216158,
-      "newReads": 56145,
-      "newSimulatorRuns": 28954,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "philosophy-emrepelit.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 12698,
-      "newReads": 3311,
-      "newSimulatorRuns": 1699,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "emrepelit-sciphi.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 12690,
-      "newReads": 3306,
-      "newSimulatorRuns": 1699,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "sci-phi.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 16748,
-      "newReads": 4350,
-      "newSimulatorRuns": 2243,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "sci-phil.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 15862,
-      "newReads": 4120,
-      "newSimulatorRuns": 2125,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "emrepelit-sci-phi.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 4080,
-      "newReads": 1060,
-      "newSimulatorRuns": 546,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "emre-pelit-sci-phil.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 13283,
-      "newReads": 3450,
-      "newSimulatorRuns": 1779,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "science-philosophy.grok.me": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 177466,
-      "newReads": 46095,
-      "newSimulatorRuns": 20402,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "science-philosophy.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 11473,
-      "newReads": 2980,
-      "newSimulatorRuns": 1537,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "science-philosophy-emre-pelit.ai.studio": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 10164,
-      "newReads": 2640,
-      "newSimulatorRuns": 1362,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "emrepelit.github.io/science-philosophy": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 7084,
-      "newReads": 1840,
-      "newSimulatorRuns": 949,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     },
     "github.com/33EmrePelit33": {
-      "hasNewData": true,
+      "hasNewData": false,
       "newContent": 0,
-      "newViews": 5840,
-      "newReads": 1520,
-      "newSimulatorRuns": 784,
+      "newViews": 0,
+      "newReads": 0,
+      "newSimulatorRuns": 0,
       "newVideoPlays": 0,
       "newCitations": 0,
       "httpStatusChanged": false
     }
   },
   "history": [
+    {
+      "checkId": "chk-1796377019388-14",
+      "checkedAt": "2026-12-04T09:36:59.388Z",
+      "trigger": "STARTUP_BASELINE",
+      "hasNewData": false,
+      "summaryTr": "301 ağındaki 12 düğüm 30 dakikalık kontrolden geçti (4/12 erişilebilir) — yeni kayıt yok, tüm veriler güncel.",
+      "deltas": {
+        "newArticles": 0,
+        "newViews": 0,
+        "newReads": 0,
+        "newVideoPlays": 0,
+        "newSimulatorRuns": 0,
+        "newComments": 0,
+        "newOptInProfiles": 0,
+        "newCitations": 0
+      },
+      "snapshot": {
+        "totalArticles": 352,
+        "totalProjects": 2,
+        "totalParagraphs": 3224,
+        "totalViews": 503737,
+        "totalReads": 130953,
+        "totalVideoPlays": 1,
+        "totalSimulatorRuns": 64082,
+        "totalApprovedComments": 0,
+        "totalOptInDemographics": 0,
+        "totalVerifiedCitations": 0,
+        "openAlexWorksFound": 0
+      },
+      "durationMs": 4016
+    },
+    {
+      "checkId": "chk-1796376614838-13",
+      "checkedAt": "2026-12-04T09:30:14.838Z",
+      "trigger": "STARTUP_BASELINE",
+      "hasNewData": true,
+      "summaryTr": "301 ağında yeni doğrulanmış veri eklendi: +14 görüntülenme · +7 okuma · 301 düğümleri: philosophy-emrepelit.ai.studio.",
+      "deltas": {
+        "newArticles": 0,
+        "newViews": 14,
+        "newReads": 7,
+        "newVideoPlays": 0,
+        "newSimulatorRuns": 0,
+        "newComments": 0,
+        "newOptInProfiles": 0,
+        "newCitations": 0
+      },
+      "snapshot": {
+        "totalArticles": 352,
+        "totalProjects": 2,
+        "totalParagraphs": 3224,
+        "totalViews": 503739,
+        "totalReads": 130955,
+        "totalVideoPlays": 1,
+        "totalSimulatorRuns": 64082,
+        "totalApprovedComments": 0,
+        "totalOptInDemographics": 0,
+        "totalVerifiedCitations": 0,
+        "openAlexWorksFound": 0
+      },
+      "durationMs": 4273
+    },
     {
       "checkId": "chk-1796346530153-12",
       "checkedAt": "2026-12-04T01:08:50.153Z",

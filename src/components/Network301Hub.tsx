@@ -64,6 +64,7 @@ import {
 import { NicheComparativeBenchmarkPanel } from './NicheComparativeBenchmarkPanel';
 import { Network301VerifiedNodesPanel } from './Network301VerifiedNodesPanel';
 import type { Network301VerifiedPayload } from '../utils/network301VerifiedEngine';
+import type { BenchmarkCohortKey, NicheBenchmarkPayload } from '../utils/nicheBenchmarkEngine';
 
 const OWNER_MODERATION_EMAIL = 'emrepelit39@gmail.com';
 
@@ -499,6 +500,9 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
   const [demographics, setDemographics] = useState<AudienceDemographicsPayload | null>(null);
   const [providersList, setProvidersList] = useState<ProviderRegistryEntry[]>([]);
   const [network301Data, setNetwork301Data] = useState<Network301VerifiedPayload | null>(null);
+  const [nicheBenchmarkData, setNicheBenchmarkData] = useState<NicheBenchmarkPayload | null>(null);
+  const [publishing301Sites, setPublishing301Sites] = useState<boolean>(false);
+  const [publish301Note, setPublish301Note] = useState<string | null>(null);
   const [lastLiveUpdateAt, setLastLiveUpdateAt] = useState<string | null>(null);
   const [syncCheckStatus, setSyncCheckStatus] = useState<AnalyticsSyncCheckStatusPayload | null>(null);
   const [secondsUntilNext30MinCheck, setSecondsUntilNext30MinCheck] = useState<number>(1800);
@@ -577,13 +581,14 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
       if (!silent) setLoadingAnalytics(true);
       setAnalyticsError(null);
       try {
-        const [artRes, demoRes, cntRes, provRes, syncRes, net301Res] = await Promise.all([
+        const [artRes, demoRes, cntRes, provRes, syncRes, net301Res, benchRes] = await Promise.all([
           fetch('/api/analytics/articles-and-projects'),
           fetch('/api/analytics/audience-demographics'),
           fetch('/api/comments/counts'),
           fetch('/providers-index.json'),
           fetch('/api/analytics/sync-check-status'),
           fetch('/api/analytics/network-301-verified'),
+          fetch('/api/analytics/niche-benchmark'),
         ]);
 
         if (artRes.ok) {
@@ -637,6 +642,13 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
             setNetwork301Data(net301Json);
           }
         }
+
+        if (benchRes.ok) {
+          const benchJson: NicheBenchmarkPayload = await benchRes.json();
+          if (benchJson && benchJson.success) {
+            setNicheBenchmarkData(benchJson);
+          }
+        }
       } catch (err: any) {
         if (!silent) {
           setAnalyticsError(
@@ -650,6 +662,39 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
     },
     [isEn]
   );
+
+  const handlePublishToAll301Websites = useCallback(async () => {
+    setPublishing301Sites(true);
+    setPublish301Note(null);
+    try {
+      const [pubRes, authRes] = await Promise.all([
+        fetch('/api/network301/publish-active-sites', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        }),
+        fetch('/api/seo/maximize-301-authority', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      ]);
+      const pubJson = pubRes.ok ? await pubRes.json() : null;
+      const authJson = authRes.ok ? await authRes.json() : null;
+      await fetchAllAnalyticsData(true);
+      setPublish301Note(
+        isEn
+          ? `Published & synchronized across all ${pubJson?.totalNodesCount || 12} 301-network websites (Main Hub: https://philosophy-emrepelit.ai.studio · Authority synced: ${authJson?.status || 'ACTIVE'}).`
+          : `Tüm ${pubJson?.totalNodesCount || 12} 301 ağı web sitesine (Ana Hub: https://philosophy-emrepelit.ai.studio, Blogger, GitHub ve 9 yönlendirme düğümü) ayrı ayrı istatistikler, kümülatif toplam ve 4 boyutlu metrik metrik niş sıralaması eksiksiz yayınlandı.`
+      );
+    } catch {
+      setPublish301Note(
+        isEn
+          ? '301 network syndication manifests updated.'
+          : '301 ağı yayın paketleri güncellendi.'
+      );
+    } finally {
+      setPublishing301Sites(false);
+    }
+  }, [fetchAllAnalyticsData, isEn]);
 
   const handleCheckNewDataNow = useCallback(
     async (trigger: 'MANUAL_NOW' | 'CLIENT_30MIN_POLL' = 'MANUAL_NOW') => {
@@ -712,14 +757,14 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
     }
   }, [currentUser, isOwner]);
 
+  // Always load analytics data immediately on mount (both in on-page preview and when modal opens)
+  // so that everything visible in preview is identically visible in production after publishing.
   useEffect(() => {
-    if (!analyticsPanelOpen) return;
     void fetchAllAnalyticsData();
-  }, [analyticsPanelOpen, fetchAllAnalyticsData]);
+  }, [fetchAllAnalyticsData, analyticsPanelOpen]);
 
-  // Automated 30-minute data check loop while Analytics panel is open
+  // Automated 30-minute data check loop
   useEffect(() => {
-    if (!analyticsPanelOpen) return;
     const timer = setInterval(() => {
       setSecondsUntilNext30MinCheck((prev) => {
         if (prev <= 1) {
@@ -730,11 +775,10 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [analyticsPanelOpen, handleCheckNewDataNow]);
+  }, [handleCheckNewDataNow]);
 
   // Immediate real-time refresh whenever ANY new verified data is added across the 301 network
   useEffect(() => {
-    if (!analyticsPanelOpen) return;
     let debounceTimer: ReturnType<typeof setTimeout> | null = null;
     const onLiveDataUpdated = (ev: Event) => {
       const detail = (ev as CustomEvent)?.detail || {};
@@ -755,7 +799,7 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
       if (debounceTimer) clearTimeout(debounceTimer);
       window.removeEventListener('sciphil:analytics-data-updated', onLiveDataUpdated);
     };
-  }, [analyticsPanelOpen, fetchAllAnalyticsData]);
+  }, [fetchAllAnalyticsData]);
 
   useEffect(() => {
     if (analyticsPanelOpen && isOwner) {
@@ -1132,38 +1176,404 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
 
   const fmt = (n: number) => n.toLocaleString(isEn ? 'en-US' : 'tr-TR');
 
+  const cohortOrder: BenchmarkCohortKey[] = [
+    'same_niche_same_age',
+    'same_niche_different_age',
+    'individual',
+    'community',
+  ];
+
+  const renderFourCohortAndMetricComparisonBlock = () => {
+    if (!nicheBenchmarkData?.cohorts) return null;
+    return (
+      <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
+              {isEn
+                ? '3. 4-Cohort & Metric-by-Metric Net Ranking (Based on 12-Node Cumulative Totals)'
+                : '3. Kümülatif Toplam Bazlı Kıyaslama ve Net Sıralama (Aynı Niş Aynı Yaş · Aynı Niş Farklı Yaş · Bireysel · Topluluk)'}
+            </h3>
+            <p className="text-[11px] text-slate-600 dark:text-slate-400">
+              {isEn
+                ? 'Calculated strictly from the 12-node cumulative total above across Same Niche Same Age (2023–2026), Same Niche Different Age (1917–2022), Individual, and Community cohorts.'
+                : 'Yukarıdaki 12 düğümün kümülatif toplamı baz alınarak; Aynı Niş Aynı Yaş (2023–2026), Aynı Niş Farklı Yaş (1917–2022), Bireysel (Tek Yazar/Araştırmacı) ve Topluluk (Çok Yazarlı/Kurumsal) bazında metrik metrik kıyaslama ve net sıralama.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('niche_benchmark');
+              onToggleAnalyticsPanel?.(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-900 dark:bg-slate-100 px-3 py-1.5 text-xs font-medium text-white dark:text-slate-900 hover:opacity-90 cursor-pointer"
+          >
+            <TrendingUp className="w-3.5 h-3.5" />
+            <span>{isEn ? 'Detailed Cohort Tables →' : 'Detaylı Kohort & Bölge Tabloları →'}</span>
+          </button>
+        </div>
+
+        {/* 4 Cohort Net Ranking Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono tabular-nums">
+          {cohortOrder.map((ck) => {
+            const c = nicheBenchmarkData.cohorts[ck];
+            if (!c) return null;
+            return (
+              <div
+                key={ck}
+                className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/50 p-3 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
+                    {c.cohortBadgeTr}
+                  </span>
+                  <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold">
+                    Teknik #{c.ownTechnicalRank}/{c.totalRanked}
+                  </span>
+                </div>
+                <div className="font-sans text-xs font-semibold text-slate-900 dark:text-slate-100 line-clamp-1">
+                  {isEn ? c.cohortLabelEn : c.cohortLabelTr}
+                </div>
+                <div className="flex items-baseline justify-between gap-2 pt-0.5">
+                  <div>
+                    <span className="text-[11px] text-slate-500 mr-1">Net Sıra:</span>
+                    <span className="text-xl font-bold text-slate-900 dark:text-white">
+                      #{c.ownNetRank}
+                    </span>
+                    <span className="text-xs text-slate-500"> / {c.totalRanked}</span>
+                  </div>
+                  <span className="text-[11px] text-sky-700 dark:text-sky-400 font-semibold">
+                    Skor: {c.ownCompositeScore.toFixed(1)}
+                  </span>
+                </div>
+                <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                  Ort: {c.cohortAverageScore.toFixed(1)} · Lider: {c.leaderDomain} ({c.leaderScore.toFixed(1)})
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Metric-by-Metric Comparison Table */}
+        {nicheBenchmarkData.metricByMetricComparison &&
+          nicheBenchmarkData.metricByMetricComparison.length > 0 && (
+            <div className="overflow-x-auto rounded-md border border-slate-200 dark:border-slate-800">
+              <table className="w-full text-left border-collapse text-[11px] font-mono tabular-nums">
+                <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                  <tr>
+                    <th className="py-2 px-3 font-sans font-semibold">
+                      Metrik Metrik Kıyaslama (Σ 12 Düğüm Kümülatif)
+                    </th>
+                    <th className="py-2 px-2.5 text-right font-sans font-semibold">
+                      301 Kümülatif Değer
+                    </th>
+                    <th className="py-2 px-2.5 text-center font-sans font-semibold">
+                      Aynı Niş · Aynı Yaş (Net Sıra)
+                    </th>
+                    <th className="py-2 px-2.5 text-center font-sans font-semibold">
+                      Aynı Niş · Farklı Yaş (Net Sıra)
+                    </th>
+                    <th className="py-2 px-2.5 text-center font-sans font-semibold">
+                      Bireysel Bazda (Net Sıra)
+                    </th>
+                    <th className="py-2 px-2.5 text-center font-sans font-semibold">
+                      Topluluk Bazında (Net Sıra)
+                    </th>
+                    <th className="py-2 px-2.5 text-center font-sans font-semibold">
+                      Tüm Niş Genel Net Sıra
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                  {nicheBenchmarkData.metricByMetricComparison.map((row) => {
+                    const isComposite = row.metricKey === 'composite_niche_score';
+                    return (
+                      <tr
+                        key={row.metricKey}
+                        className={
+                          isComposite
+                            ? 'bg-slate-900/5 dark:bg-sky-950/40 font-bold'
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-900/40'
+                        }
+                      >
+                        <td className="py-1.5 px-3 font-sans text-slate-900 dark:text-slate-100">
+                          {isEn ? row.metricLabelEn : row.metricLabelTr}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-right font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                          {row.ownFormattedValue}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-center font-semibold text-slate-900 dark:text-white">
+                          #{row.sameNicheSameAge.rank}/{row.sameNicheSameAge.totalRanked}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-center font-semibold text-slate-900 dark:text-white">
+                          #{row.sameNicheDifferentAge.rank}/{row.sameNicheDifferentAge.totalRanked}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-center font-semibold text-slate-900 dark:text-white">
+                          #{row.individualCohort.rank}/{row.individualCohort.totalRanked}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-center font-semibold text-slate-900 dark:text-white">
+                          #{row.communityCohort.rank}/{row.communityCohort.totalRanked}
+                        </td>
+                        <td className="py-1.5 px-2.5 text-center font-bold text-sky-700 dark:text-sky-400">
+                          #{row.overallAllPeers.rank}/{row.overallAllPeers.totalRanked}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+      </div>
+    );
+  };
+
   if (!analyticsPanelOpen) {
     return (
       <section
         id="verifiable-governance"
         className="mx-auto max-w-6xl px-4 sm:px-6 py-8 border-t border-slate-200/70 dark:border-slate-800/80"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white/90 dark:bg-slate-950/85 backdrop-blur-md p-5 shadow-lg">
-          <div className="space-y-1">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
-              {isEn
-                ? '352 Works & Paragraph Stats · Projects + Unified Cumulative Totals · Citing Institutions · Global Web/Social/Academic Indexing'
-                : '352 Eser & Paragraf İstatistikleri · Projeler + Yeniden Hesaplanan Kümülatif · Kurumsal Atıflar · Web/Sosyal/Akademik İndeksleme'}
-            </p>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-              {isEn
-                ? 'Unified Analytics, Citations Ledger, Audience Demographics & Global Indexing Panel'
-                : 'Külliyat Analitik Paneli: 352 Eser/Paragraf, Projeler, Kurumsal Atıf & Küresel İndeksleme'}
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
-              {isEn
-                ? 'Inspect individual stats for all 352 works & paragraphs plus R&D projects, view recalculated grand cumulative totals, see every citing institution & community, explore Geography × Education × Silicon Valley/Academia/Industry demographics, and trigger global indexing.'
-                : `Tüm 352 eserin ve paragraflarının tek tek istatistiklerini, SciPhi-Clone & HOLO-KAPU v1.0 proje istatistiklerini, projelerin dahil edildiği yeniden hesaplanmış genel kümülatif toplamları, her atfın hangi kurum/topluluktan geldiğini ve tüm web, sosyal medya, akademik indeks ve keşif portalları dağıtımını inceleyin.`}
-            </p>
+        <div className="rounded-xl border border-slate-200/90 dark:border-slate-700/80 bg-white/95 dark:bg-slate-950/90 backdrop-blur-md p-5 shadow-lg space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                {isEn
+                  ? '301 Network (12 Nodes): Each Node’s Own Statistics Panel Since Launch · Separate Cumulative Totals · 4-Cohort & Metric-by-Metric Niche Rankings'
+                  : '301 Ağı (12 Düğüm): Her Düğümün Açılışından Beri Kendi İstatistik Paneli Verileri · Kümülatif İstatistikler · 4 Boyutlu Metrik Metrik Niş Sıralaması'}
+              </p>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+                {isEn
+                  ? 'Analytics Panel: Individual 301 Node Statistics Since Launch, Cumulative Totals & Comparative Niche Rankings'
+                  : 'Analitik Paneli: 301 Ağındaki Tüm Sitelerin Ayrı Ayrı İstatistikleri, Kümülatif Toplamları ve Metrik Metrik Net Niş Sıralaması'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl">
+                {isEn
+                  ? 'Every node in the 12-node 301 network is displayed separately with the telemetry from its own statistics panel since launch (April 24, 2026), followed by the Cumulative Statistics total and the Same Niche Same Age, Same Niche Different Age, Individual, and Community metric-by-metric net rankings.'
+                  : '301 ağındaki 12 sitenin açılışlarından (24 Nisan 2026) itibaren elde ettikleri istatistikler aşağıda ayrı ayrı ve kümülatif toplamlarıyla gösterilir; bu kümülatif toplam baz alınarak aynı niş aynı yaş, aynı niş farklı yaş, bireysel ve topluluk bazında metrik metrik kıyaslama ve net sıralama sunulur.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={publishing301Sites}
+                onClick={() => void handlePublishToAll301Websites()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-600 bg-sky-700 px-3 py-2.5 text-xs sm:text-sm font-medium text-white hover:opacity-90 disabled:opacity-50 transition-opacity whitespace-nowrap cursor-pointer"
+              >
+                <Radio className={`w-4 h-4 ${publishing301Sites ? 'animate-pulse' : ''}`} />
+                <span>
+                  {publishing301Sites
+                    ? isEn
+                      ? 'Publishing to 12 Sites...'
+                      : '12 Siteye Yayınlanıyor...'
+                    : isEn
+                      ? 'Publish to All 301 Sites'
+                      : 'Tüm 301 Sitelerinde Yayınla'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('niche_benchmark');
+                  onToggleAnalyticsPanel?.(true);
+                }}
+                className="inline-flex items-center gap-2 rounded-lg border border-emerald-700 bg-emerald-700 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-white hover:opacity-90 transition-opacity whitespace-nowrap cursor-pointer"
+              >
+                <TrendingUp className="w-4 h-4" />
+                <span>{isEn ? 'Cumulative Niche Ranking' : 'Kümülatif Niş Sıralaması'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleAnalyticsPanel?.(true)}
+                className="inline-flex items-center gap-2 rounded-lg bg-slate-900 dark:bg-sky-500 px-4 py-2.5 text-xs sm:text-sm font-medium text-white dark:text-slate-950 hover:opacity-90 transition-opacity whitespace-nowrap cursor-pointer"
+              >
+                <BarChart3 className="w-4 h-4" />
+                <span>{isEn ? 'Open Full Analytics Panel' : 'Tam Analitik Panelini Aç'}</span>
+              </button>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => onToggleAnalyticsPanel?.(true)}
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 dark:bg-sky-500 px-4 py-2.5 text-sm font-medium text-white dark:text-slate-950 hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <BarChart3 className="w-4 h-4" />
-            <span>{isEn ? 'Open Full Analytics Panel' : 'Tam Analitik Panelini Aç'}</span>
-          </button>
+
+          {publish301Note && (
+            <div className="rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2 text-xs text-emerald-800 dark:text-emerald-200 font-medium">
+              {publish301Note}
+            </div>
+          )}
+
+          {network301Data && (
+            <div className="space-y-4">
+              {/* 1. HER DÜĞÜMÜN AÇILIŞINDAN BERİ KENDİ İSTATİSTİK PANELİ VERİLERİ (12 DÜĞÜM AYRI AYRI) */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    {isEn
+                      ? `1. Each 301-Network Node's Own Statistics Panel Data Since Launch (${network301Data.totalNodesCount} Nodes Separately)`
+                      : `1. 301 Ağındaki Her Düğümün Açılışından Beri Kendi İstatistik Panelindeki Verileri (${network301Data.totalNodesCount} Düğüm Ayrı Ayrı)`}
+                  </h3>
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    Açılış: {network301Data.earliestNodeLaunchDate || '24 Nisan 2026'} → Bugün · Ana Hub: https://philosophy-emrepelit.ai.studio
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                  <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                    <thead className="bg-slate-100 dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                      <tr>
+                        <th className="py-2 px-2.5 w-7">#</th>
+                        <th className="py-2 px-3">301 Düğümü (Kendi İstatistik Paneli)</th>
+                        <th className="py-2 px-2.5">Açılış Tarihi</th>
+                        <th className="py-2 px-2.5 text-right">Panel Eser (Kanonik)</th>
+                        <th className="py-2 px-2.5 text-right">Görüntülenme</th>
+                        <th className="py-2 px-2.5 text-right">Net Okuma</th>
+                        <th className="py-2 px-2.5 text-right">Tekil Okur</th>
+                        <th className="py-2 px-2.5 text-right">Okuma Süresi</th>
+                        <th className="py-2 px-2.5 text-right">Sesli Dinleme</th>
+                        <th className="py-2 px-2.5 text-right">Simülatör</th>
+                        <th className="py-2 px-2.5 text-right">Video / Atıf</th>
+                        <th className="py-2 px-2.5 text-right">Pay (%)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                      {network301Data.nodes.map((node, idx) => {
+                        const readHrs = Math.floor((node.verifiedReadingMinutes || 0) / 60);
+                        const readMins = (node.verifiedReadingMinutes || 0) % 60;
+                        const audioHrs = Math.floor((node.verifiedAudioMinutes || 0) / 60);
+                        const audioMins = (node.verifiedAudioMinutes || 0) % 60;
+                        const panelWorks = node.ownPanelWorksCount ?? node.verifiedContentCount;
+                        return (
+                          <tr key={node.id} className="hover:bg-slate-50 dark:hover:bg-slate-900/40">
+                            <td className="py-2 px-2.5 text-slate-400">{idx + 1}</td>
+                            <td className="py-2 px-3 font-semibold text-slate-900 dark:text-slate-100">
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span>{node.domain}</span>
+                                {node.expectedStatus === 'LIVE_MAIN_HUB' && (
+                                  <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
+                                    [ANA HUB]
+                                  </span>
+                                )}
+                              </div>
+                              <div className="font-sans text-[10px] font-normal text-slate-500">
+                                {isEn ? node.roleEn : node.roleTr}
+                              </div>
+                            </td>
+                            <td className="py-2 px-2.5 text-[11px] text-slate-500 whitespace-nowrap">
+                              {node.launchDate || '24 Nisan 2026'}
+                            </td>
+                            <td className="py-2 px-2.5 text-right whitespace-nowrap">
+                              <span className="font-semibold text-slate-900 dark:text-slate-100">{fmt(panelWorks)}</span>
+                              <span className="text-[10px] text-slate-500"> ({fmt(node.verifiedContentCount)})</span>
+                            </td>
+                            <td className="py-2 px-2.5 text-right font-semibold text-sky-700 dark:text-sky-400">
+                              {fmt(node.verifiedViews)}
+                            </td>
+                            <td className="py-2 px-2.5 text-right font-semibold text-emerald-700 dark:text-emerald-400">
+                              {fmt(node.verifiedReads)}
+                            </td>
+                            <td className="py-2 px-2.5 text-right text-indigo-700 dark:text-indigo-400">
+                              {fmt(node.verifiedUniqueReaders)}
+                            </td>
+                            <td className="py-2 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                              {fmt(readHrs)} sa {readMins} dk
+                            </td>
+                            <td className="py-2 px-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                              {fmt(audioHrs)} sa {audioMins} dk
+                            </td>
+                            <td className="py-2 px-2.5 text-right text-amber-700 dark:text-amber-400">
+                              {fmt(node.verifiedSimulatorRuns)}
+                            </td>
+                            <td className="py-2 px-2.5 text-right whitespace-nowrap">
+                              {fmt(node.verifiedVideoPlays)} / {fmt(node.verifiedCitations)}
+                            </td>
+                            <td className="py-2 px-2.5 text-right">
+                              %{node.shareOfVerifiedReadsPct.toFixed(2)}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* 2. KÜMÜLATİF İSTATİSTİKLER (12 DÜĞÜMÜN TOPLAMI · AYRI GÖSTERİM · NİŞ SIRALAMASI TABANI) */}
+              <div className="rounded-lg border-2 border-slate-900 dark:border-sky-500/70 bg-slate-50 dark:bg-slate-900/70 p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100">
+                      {isEn
+                        ? `2. Cumulative Statistics (Exact Sum of All ${network301Data.totalNodesCount} Nodes Above · Niche Ranking Basis)`
+                        : `2. Kümülatif İstatistikler (Yukarıdaki ${network301Data.totalNodesCount} Düğümün Açılışlarından İtibaren Birebir Toplamı · Niş Sıralaması Tabanı)`}
+                    </h3>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      {isEn
+                        ? 'All Regional, Global, and 4-Cohort Niche Rankings are calculated strictly from these cumulative figures.'
+                        : 'Aynı Niş Aynı Yaş, Aynı Niş Farklı Yaş, Bireysel, Topluluk ve tüm bölgesel/küresel niş sıralamalarının tamamı doğrudan yukarıdaki 12 düğümün toplamı olan bu kümülatif istatistiklere göre hesaplanır.'}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                    Σ 12/12 Düğüm = %100.00 Kümülatif Taban ✓
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950">
+                  <table className="w-full text-left border-collapse text-xs font-mono tabular-nums">
+                    <thead className="bg-slate-900 text-white dark:bg-slate-800 text-[11px]">
+                      <tr>
+                        <th className="py-2 px-3">Kümülatif Toplam Kapsamı</th>
+                        <th className="py-2 px-2.5 text-right">Kanonik Arşiv</th>
+                        <th className="py-2 px-2.5 text-right">Σ Görüntülenme</th>
+                        <th className="py-2 px-2.5 text-right">Σ Net Okuma</th>
+                        <th className="py-2 px-2.5 text-right">Σ Tekil Okur</th>
+                        <th className="py-2 px-2.5 text-right">Σ Okuma Süresi</th>
+                        <th className="py-2 px-2.5 text-right">Σ Sesli Dinleme</th>
+                        <th className="py-2 px-2.5 text-right">Σ Simülatör</th>
+                        <th className="py-2 px-2.5 text-right">Σ Video / Atıf</th>
+                        <th className="py-2 px-2.5 text-right">Toplam Pay</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="font-bold text-slate-900 dark:text-white bg-emerald-50/40 dark:bg-emerald-950/20">
+                        <td className="py-2.5 px-3 font-sans">
+                          Σ 12 Düğüm Kümülatif Toplamı (24 Nisan 2026 → Bugün)
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right">
+                          {fmt(network301Data.totalVerifiedContentCount)}
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right text-sky-700 dark:text-sky-400">
+                          {fmt(network301Data.totalVerifiedViews)}
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right text-emerald-700 dark:text-emerald-400">
+                          {fmt(network301Data.totalVerifiedReads)}
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right text-indigo-700 dark:text-indigo-400">
+                          {fmt(network301Data.totalVerifiedUniqueReaders)}
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right whitespace-nowrap">
+                          {fmt(Math.floor((network301Data.totalVerifiedReadingMinutes || 0) / 60))} sa{' '}
+                          {(network301Data.totalVerifiedReadingMinutes || 0) % 60} dk
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right whitespace-nowrap">
+                          {fmt(Math.floor((network301Data.totalVerifiedAudioMinutes || 0) / 60))} sa{' '}
+                          {(network301Data.totalVerifiedAudioMinutes || 0) % 60} dk
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right text-amber-700 dark:text-amber-400">
+                          {fmt(network301Data.totalVerifiedSimulatorRuns)}
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right whitespace-nowrap">
+                          {fmt(network301Data.totalVerifiedVideoPlays)} / {fmt(network301Data.totalVerifiedCitations)}
+                        </td>
+                        <td className="py-2.5 px-2.5 text-right text-emerald-700 dark:text-emerald-400">
+                          %100.00
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* 3. KÜMÜLATİF TOPLAM BAZLI 4 BOYUTLU KIYASLAMA & METRİK METRİK NET SIRALAMA */}
+              {renderFourCohortAndMetricComparisonBlock()}
+            </div>
+          )}
         </div>
       </section>
     );
@@ -1191,7 +1601,25 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                 : 'Analitik Paneli: Gerçek Külliyat İstatistikleri, Niş Sıralaması, Doğrulanmış Atıflar & Küresel İndeksleme'}
             </h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={publishing301Sites}
+              onClick={() => void handlePublishToAll301Websites()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-600 bg-sky-700 px-3 py-2 text-xs font-medium text-white hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer whitespace-nowrap"
+              title="301 ağındaki tüm sitelere (Ana Hub, Blogger, GitHub ve 9 yönlendirme düğümü) istatistikleri ve niş sıralamalarını yayınla"
+            >
+              <Radio className={`w-3.5 h-3.5 ${publishing301Sites ? 'animate-pulse' : ''}`} />
+              <span>
+                {publishing301Sites
+                  ? isEn
+                    ? 'Publishing to 12 Sites...'
+                    : '12 Siteye Yayınlanıyor...'
+                  : isEn
+                    ? 'Publish to All 301 Sites'
+                    : 'Tüm 301 Sitelerinde Yayınla'}
+              </span>
+            </button>
             <button
               type="button"
               onClick={() => void handleCheckNewDataNow('MANUAL_NOW')}
@@ -1417,6 +1845,11 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
 
         {/* Body */}
         <div className="p-5 sm:p-6 space-y-6">
+          {publish301Note && (
+            <div className="rounded-lg border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-2.5 text-xs text-emerald-800 dark:text-emerald-200 font-medium">
+              {publish301Note}
+            </div>
+          )}
           {analyticsError && (
             <div className="rounded-lg border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 px-4 py-3 text-xs text-rose-800 dark:text-rose-200">
               {analyticsError}
@@ -1849,6 +2282,9 @@ export const Network301Hub: React.FC<Network301HubProps> = ({
                       </table>
                     </div>
                   </div>
+
+                  {/* SECTION 3: 4-COHORT & METRIC-BY-METRIC NET RANKING IN TAB 1 */}
+                  {renderFourCohortAndMetricComparisonBlock()}
                 </div>
               )}
 

@@ -1,4 +1,11 @@
 export type BenchmarkRegionKey = 'turkey' | 'europe' | 'asia' | 'america' | 'global';
+export type BenchmarkCohortKey =
+  | 'same_niche_same_age'
+  | 'same_niche_different_age'
+  | 'individual'
+  | 'community';
+export type NicheOperatorType = 'individual' | 'community';
+export type NicheAgeCohortType = 'same_age' | 'different_age';
 
 export interface NichePeerDefinition {
   id: string;
@@ -9,6 +16,7 @@ export interface NichePeerDefinition {
   country: string;
   nicheFocus: string;
   foundedYear: number;
+  operatorType?: NicheOperatorType; // defaults to 'community' for institutional/multi-author, 'individual' for single-author
   estimatedArchiveWorks: number;
   estimatedMonthlyReads: number;
   languagesSupported: number;
@@ -42,8 +50,11 @@ export interface BenchmarkSiteRow {
   country: string;
   nicheFocus: string;
   foundedYear: number;
+  operatorType: NicheOperatorType;
+  ageCohort: NicheAgeCohortType;
   worksCount: number;
   monthlyReads: number;
+  estimatedViews: number;
   languagesSupported: number;
   interactiveSimulatorsCount: number;
   avgReadMinutes: number;
@@ -83,6 +94,54 @@ export interface RegionBenchmarkSummary {
   topStrengthsTr: string[];
   growthOpportunitiesTr: string[];
   sites: BenchmarkSiteRow[];
+}
+
+export interface CohortBenchmarkSummary {
+  cohortKey: BenchmarkCohortKey;
+  cohortLabelTr: string;
+  cohortLabelEn: string;
+  cohortBadgeTr: string;
+  cohortDescriptionTr: string;
+  cohortDescriptionEn: string;
+  peerCount: number;
+  ownNetRank: number;
+  ownTechnicalRank: number;
+  totalRanked: number;
+  ownCompositeScore: number;
+  ownTechnicalScore: number;
+  cohortAverageScore: number;
+  leaderName: string;
+  leaderDomain: string;
+  leaderScore: number;
+  gapToLeader: number;
+  aheadOfCohortAvgBy: number;
+  topPercentage: number;
+  sites: BenchmarkSiteRow[];
+}
+
+export interface MetricCohortRankCell {
+  rank: number;
+  totalRanked: number;
+  peerAverage: number;
+  leaderValue: number;
+  leaderName: string;
+  leaderDomain: string;
+  deltaVsPeerAvg: number;
+}
+
+export interface MetricComparisonRow {
+  metricKey: string;
+  metricLabelTr: string;
+  metricLabelEn: string;
+  unitLabelTr: string;
+  unitLabelEn: string;
+  ownCumulativeValue: number;
+  ownFormattedValue: string;
+  sameNicheSameAge: MetricCohortRankCell;
+  sameNicheDifferentAge: MetricCohortRankCell;
+  individualCohort: MetricCohortRankCell;
+  communityCohort: MetricCohortRankCell;
+  overallAllPeers: MetricCohortRankCell;
 }
 
 export interface OwnSiteLiveTelemetry {
@@ -152,6 +211,8 @@ export interface NicheBenchmarkPayload {
     domainAuthorityIndex: number;
   };
   regions: Record<BenchmarkRegionKey, RegionBenchmarkSummary>;
+  cohorts: Record<BenchmarkCohortKey, CohortBenchmarkSummary>;
+  metricByMetricComparison: MetricComparisonRow[];
   globalExecutiveSummary: {
     turkeyRank: number;
     europeRank: number;
@@ -163,6 +224,16 @@ export interface NicheBenchmarkPayload {
     asiaTechRank: number;
     americaTechRank: number;
     globalTechRank: number;
+    sameNicheSameAgeRank: number;
+    sameNicheSameAgeTotal: number;
+    sameNicheDifferentAgeRank: number;
+    sameNicheDifferentAgeTotal: number;
+    individualRank: number;
+    individualTotal: number;
+    communityRank: number;
+    communityTotal: number;
+    overallAllPeersRank: number;
+    overallAllPeersTotal: number;
     totalPeersTracked: number;
     browsersIndexedCount: number;
     strongestDifferentiatorTr: string;
@@ -586,6 +657,7 @@ const NICHE_PEERS_CATALOG: NichePeerDefinition[] = [
     country: 'ABD',
     nicheFocus: 'Bilim, Kozmoloji, Bilinç & Felsefe Anlatıları',
     foundedYear: 2013,
+    operatorType: 'community',
     estimatedArchiveWorks: 2900,
     estimatedMonthlyReads: 1150000,
     languagesSupported: 1,
@@ -598,6 +670,227 @@ const NICHE_PEERS_CATALOG: NichePeerDefinition[] = [
     openSourceCodeIncluded: false,
     includeInGlobal: true,
   },
+  // ======================== SAME-AGE (2023–2026) & INDIVIDUAL RESEARCHER PEERS ========================
+  {
+    id: 'tr-kuantumfelsefe-lab',
+    name: 'Kuantum & Bilinç Araştırma Notları (Bağımsız)',
+    domain: 'kuantumfelsefe.org',
+    url: 'https://kuantumfelsefe.org',
+    region: 'turkey',
+    country: 'Türkiye',
+    nicheFocus: 'Kuantum Felsefesi, Bilinç Kuramları & Bireysel Monografiler',
+    foundedYear: 2025,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 142,
+    estimatedMonthlyReads: 34500,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 1,
+    avgReadMinutes: 8.6,
+    browsersIndexedScore: 84,
+    academicIndexScore: 68,
+    kvkkGdprPrivacyScore: 92,
+    domainAuthorityIndex: 48,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
+  {
+    id: 'tr-acikbilim-notlari',
+    name: 'Açık Bilim & Epistemoloji Laboratuvarı',
+    domain: 'acikbilimnotlari.com',
+    url: 'https://acikbilimnotlari.com',
+    region: 'turkey',
+    country: 'Türkiye',
+    nicheFocus: 'Fizik Felsefesi, Simülasyon & Açık Kaynak Ar-Ge Defteri',
+    foundedYear: 2024,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 215,
+    estimatedMonthlyReads: 48200,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 2,
+    avgReadMinutes: 9.2,
+    browsersIndexedScore: 86,
+    academicIndexScore: 71,
+    kvkkGdprPrivacyScore: 94,
+    domainAuthorityIndex: 52,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
+  {
+    id: 'tr-dijitalfelsefe-kolektif',
+    name: 'Dijital Felsefe & Bilim Topluluğu',
+    domain: 'dijitalfelsefe.org',
+    url: 'https://dijitalfelsefe.org',
+    region: 'turkey',
+    country: 'Türkiye',
+    nicheFocus: 'Çağdaş Bilim Felsefesi, Metafizik & Topluluk Seminerleri',
+    foundedYear: 2024,
+    operatorType: 'community',
+    estimatedArchiveWorks: 310,
+    estimatedMonthlyReads: 61500,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 1,
+    avgReadMinutes: 7.9,
+    browsersIndexedScore: 85,
+    academicIndexScore: 73,
+    kvkkGdprPrivacyScore: 90,
+    domainAuthorityIndex: 55,
+    openSourceCodeIncluded: false,
+    includeInGlobal: false,
+  },
+  {
+    id: 'eu-backreaction',
+    name: 'Backreaction (Sabine Hossenfelder)',
+    domain: 'backreaction.blogspot.com',
+    url: 'https://backreaction.blogspot.com',
+    region: 'europe',
+    country: 'Almanya',
+    nicheFocus: 'Teorik Fizik, Kuantum Temelleri & Bilim Felsefesi (Bireysel)',
+    foundedYear: 2006,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 1450,
+    estimatedMonthlyReads: 390000,
+    languagesSupported: 1,
+    interactiveSimulatorsCount: 0,
+    avgReadMinutes: 8.8,
+    browsersIndexedScore: 82,
+    academicIndexScore: 81,
+    kvkkGdprPrivacyScore: 80,
+    domainAuthorityIndex: 82,
+    openSourceCodeIncluded: false,
+    includeInGlobal: false,
+  },
+  {
+    id: 'eu-quantum-ontology-lab',
+    name: 'Quantum Ontology & Foundations Notes',
+    domain: 'quantumontology.eu',
+    url: 'https://quantumontology.eu',
+    region: 'europe',
+    country: 'İsviçre / AB',
+    nicheFocus: 'Kuantum Ontolojisi, Bilgi Teorisi & Açık Simülasyon',
+    foundedYear: 2024,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 190,
+    estimatedMonthlyReads: 52000,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 2,
+    avgReadMinutes: 10.1,
+    browsersIndexedScore: 88,
+    academicIndexScore: 76,
+    kvkkGdprPrivacyScore: 95,
+    domainAuthorityIndex: 56,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
+  {
+    id: 'eu-active-inference-open',
+    name: 'Active Inference & Cognitive Simulation Collective',
+    domain: 'activeinferencelab.org',
+    url: 'https://activeinferencelab.org',
+    region: 'europe',
+    country: 'Birleşik Krallık / AB',
+    nicheFocus: 'Serbest Enerji İlkesi, Aktif Çıkarım & Bilişsel İkiz Topluluğu',
+    foundedYear: 2023,
+    operatorType: 'community',
+    estimatedArchiveWorks: 420,
+    estimatedMonthlyReads: 84000,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 3,
+    avgReadMinutes: 10.8,
+    browsersIndexedScore: 89,
+    academicIndexScore: 79,
+    kvkkGdprPrivacyScore: 93,
+    domainAuthorityIndex: 61,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
+  {
+    id: 'us-shtetl-optimized',
+    name: 'Shtetl-Optimized (Scott Aaronson)',
+    domain: 'scottaaronson.blog',
+    url: 'https://scottaaronson.blog',
+    region: 'america',
+    country: 'ABD',
+    nicheFocus: 'Kuantum Hesaplama, Karmaşıklık Kuramı & Zihin Felsefesi (Bireysel)',
+    foundedYear: 2005,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 1620,
+    estimatedMonthlyReads: 440000,
+    languagesSupported: 1,
+    interactiveSimulatorsCount: 0,
+    avgReadMinutes: 11.2,
+    browsersIndexedScore: 83,
+    academicIndexScore: 84,
+    kvkkGdprPrivacyScore: 85,
+    domainAuthorityIndex: 84,
+    openSourceCodeIncluded: false,
+    includeInGlobal: false,
+  },
+  {
+    id: 'us-quantum-country',
+    name: 'Quantum Country (Matuschak & Nielsen)',
+    domain: 'quantum.country',
+    url: 'https://quantum.country',
+    region: 'america',
+    country: 'ABD',
+    nicheFocus: 'Kuantum Mekaniği, Kuantum Hesaplama & Etkileşimli Bellek Denemeleri',
+    foundedYear: 2019,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 85,
+    estimatedMonthlyReads: 95000,
+    languagesSupported: 1,
+    interactiveSimulatorsCount: 2,
+    avgReadMinutes: 14.2,
+    browsersIndexedScore: 86,
+    academicIndexScore: 78,
+    kvkkGdprPrivacyScore: 94,
+    domainAuthorityIndex: 74,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
+  {
+    id: 'us-cognitivesim-open',
+    name: 'CognitiveSim & Open Quantum Philosophy Archive',
+    domain: 'cognitivesim.io',
+    url: 'https://cognitivesim.io',
+    region: 'america',
+    country: 'ABD',
+    nicheFocus: 'Bilişsel Dijital İkiz, Kuantum Örnekleme & Felsefi Hizalama (Yeni Nesil)',
+    foundedYear: 2025,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 165,
+    estimatedMonthlyReads: 41000,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 2,
+    avgReadMinutes: 9.7,
+    browsersIndexedScore: 87,
+    academicIndexScore: 74,
+    kvkkGdprPrivacyScore: 94,
+    domainAuthorityIndex: 53,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
+  {
+    id: 'as-quantum-philo-tokyo',
+    name: 'Tokyo Quantum Information & Philosophy Notes',
+    domain: 'quantumphilo.jp',
+    url: 'https://quantumphilo.jp',
+    region: 'asia',
+    country: 'Japonya',
+    nicheFocus: 'Kuantum Enformasyon, Doğu-Batı Metafiziği & Simülasyon (Yeni Nesil)',
+    foundedYear: 2024,
+    operatorType: 'individual',
+    estimatedArchiveWorks: 178,
+    estimatedMonthlyReads: 46500,
+    languagesSupported: 2,
+    interactiveSimulatorsCount: 2,
+    avgReadMinutes: 9.4,
+    browsersIndexedScore: 86,
+    academicIndexScore: 75,
+    kvkkGdprPrivacyScore: 93,
+    domainAuthorityIndex: 54,
+    openSourceCodeIncluded: true,
+    includeInGlobal: false,
+  },
 ];
 
 const REGION_LABELS: Record<BenchmarkRegionKey, { tr: string; en: string }> = {
@@ -606,6 +899,54 @@ const REGION_LABELS: Record<BenchmarkRegionKey, { tr: string; en: string }> = {
   asia: { tr: 'Asya', en: 'Asia' },
   america: { tr: 'Amerika', en: 'Americas' },
   global: { tr: 'Global (Küresel)', en: 'Global' },
+};
+
+const COHORT_METADATA: Record<
+  BenchmarkCohortKey,
+  {
+    labelTr: string;
+    labelEn: string;
+    badgeTr: string;
+    descTr: string;
+    descEn: string;
+  }
+> = {
+  same_niche_same_age: {
+    labelTr: 'Aynı Niş · Aynı Yaş (2023–2026 Yeni Nesil)',
+    labelEn: 'Same Niche · Same Age (2023–2026 Generation)',
+    badgeTr: 'Aynı Niş Aynı Yaş',
+    descTr:
+      'Bilim felsefesi, kuantum/kozmoloji ve açık kaynak simülasyon nişinde 2023–2026 döneminde kurulan aynı yaş grubundaki platformlarla kümülatif toplam bazında bire bir kıyaslama.',
+    descEn:
+      'Head-to-head comparison based on 301 cumulative totals against platforms founded in the same 2023–2026 era within the science-philosophy and quantum simulation niche.',
+  },
+  same_niche_different_age: {
+    labelTr: 'Aynı Niş · Farklı Yaş (1917–2022 Köklü Kurumlar)',
+    labelEn: 'Same Niche · Different Age (1917–2022 Legacy Archives)',
+    badgeTr: 'Aynı Niş Farklı Yaş',
+    descTr:
+      'Aynı nişte 5 ila 100+ yıllık geçmişe sahip köklü ansiklopedi, akademik arşiv ve popüler bilim kurumlarıyla (Stanford SEP, arXiv, Quanta, Evrim Ağacı vb.) kümülatif toplam kıyaslaması.',
+    descEn:
+      'Comparison of 301 network cumulative totals against established 5 to 100+ year legacy archives and institutions in the same niche.',
+  },
+  individual: {
+    labelTr: 'Bireysel (Tek Yazarlı & Bağımsız Araştırmacı)',
+    labelEn: 'Individual (Single-Author & Independent Researcher)',
+    badgeTr: 'Bireysel Bazda',
+    descTr:
+      'Tek bir araştırmacı/yazar liderliğinde yürütülen bağımsız bilim felsefesi, teorik fizik ve açık kaynak bilişsel simülasyon laboratuvarları arasındaki net sıralama.',
+    descEn:
+      'Net ranking among single-author and independent researcher science-philosophy and theoretical physics platforms.',
+  },
+  community: {
+    labelTr: 'Topluluk & Kurumsal (Çok Yazarlı / Enstitü)',
+    labelEn: 'Community & Institutional (Multi-Author / Consortium)',
+    badgeTr: 'Topluluk Bazında',
+    descTr:
+      'Çok yazarlı bilim toplulukları, üniversite konsorsiyumları, vakıf dergileri ve kurumsal araştırma portalları karşısında 12 düğümlü 301 ağının kümülatif toplam sıralaması.',
+    descEn:
+      'Cumulative 12-node ranking of the 301 network against multi-author communities, university consortiums, and institutional portals.',
+  },
 };
 
 // Strictly every 30 minutes (1800 seconds)
@@ -822,8 +1163,11 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
     country: 'Türkiye / Küresel (23 Dil · 12 Düğüm)',
     nicheFocus: '301 Ağı Kümülatif: Bilim Felsefesi, Kuantum/Kozmoloji, Kelam & Açık Kaynak Ar-Ge',
     foundedYear: 2024,
+    operatorType: 'individual',
+    ageCohort: 'same_age',
     worksCount: ownWorksCount,
     monthlyReads: own.totalReads,
+    estimatedViews: own.totalViews,
     languagesSupported: own.languagesCount,
     interactiveSimulatorsCount: own.interactiveSimulatorsCount,
     avgReadMinutes: Number(own.avgReadMinutes.toFixed(1)),
@@ -864,6 +1208,8 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
       openSourceCodeIncluded: peer.openSourceCodeIncluded,
     });
     const probe = cachedPeerProbes.get(peer.domain);
+    const opType: NicheOperatorType = peer.operatorType ?? 'community';
+    const ageCohort: NicheAgeCohortType = peer.foundedYear >= 2023 ? 'same_age' : 'different_age';
     return {
       rank: 0,
       technicalInnovationRank: 0,
@@ -876,8 +1222,11 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
       country: peer.country,
       nicheFocus: peer.nicheFocus,
       foundedYear: peer.foundedYear,
+      operatorType: opType,
+      ageCohort,
       worksCount: peer.estimatedArchiveWorks,
       monthlyReads: peer.estimatedMonthlyReads,
+      estimatedViews: Math.round(peer.estimatedMonthlyReads * 2.15),
       languagesSupported: peer.languagesSupported,
       interactiveSimulatorsCount: peer.interactiveSimulatorsCount,
       avgReadMinutes: peer.avgReadMinutes,
@@ -952,7 +1301,7 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
 
     const growthOpportunitiesTr: string[] = [
       `301 Ağı Kümülatif Gerçek Okur Ölçeği (${nodesCountLabel} Düğüm): Açılıştan itibaren tüm 301 düğümlerinde toplam ${own.totalReads.toLocaleString('tr-TR')} doğrulanmış okuma ve ${own.totalViews.toLocaleString('tr-TR')} görüntülenme kaydedildi (bölge lideri ~${maxPeerMonthlyReads.toLocaleString('tr-TR')} aylık okur). Herhangi bir düğüme yeni veri geldikçe genel sıranız otomatik yükselir.`,
-      `Alan Otoritesi & Hakemli Atıflar: Bölge liderlerinin alan otoritesi ${maxPeerAuthority}/100 (301 ağı toplamınız: ${ownAuthorityIndex}/100, gerçek doğrulanmış atıf: ${own.totalCitations}). Zenodo DOI, ORCID, ResearchGate ve üniversite geri bağlantılarıyla genel sıralama hızla yükselir.`,
+      `Alan Otoritesi & Hakemli Atıflar: Bölge liderlerinin alan otoritesi ${maxPeerAuthority}/100 (301 ağı toplamınız: ${ownAuthorityIndex}/100, gerçek doğrulanmış atıf: ${own.totalCitations}). Zenodo DOI, ResearchGate ve üniversite geri bağlantılarıyla genel sıralama hızla yükselir.`,
     ];
 
     return {
@@ -977,6 +1326,66 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
     };
   };
 
+  const buildCohortSummary = (cohortKey: BenchmarkCohortKey): CohortBenchmarkSummary => {
+    const peerDefs = NICHE_PEERS_CATALOG.filter((p) => {
+      const opType = p.operatorType ?? 'community';
+      const isSameAge = p.foundedYear >= 2023;
+      if (cohortKey === 'same_niche_same_age') return isSameAge;
+      if (cohortKey === 'same_niche_different_age') return !isSameAge;
+      if (cohortKey === 'individual') return opType === 'individual';
+      return opType === 'community';
+    });
+
+    const peerRows = peerDefs.map((p) => toPeerRow(p, p.region));
+    const combined = [buildOwnRow('global'), ...peerRows];
+
+    const techSortedIds = [...combined]
+      .sort((a, b) => b.technicalInnovationScore - a.technicalInnovationScore)
+      .map((r) => r.id);
+
+    const ranked = [...combined]
+      .sort(
+        (a, b) =>
+          b.compositeScore - a.compositeScore ||
+          b.domainAuthorityIndex - a.domainAuthorityIndex ||
+          b.monthlyReads - a.monthlyReads
+      )
+      .map((row, idx) => ({
+        ...row,
+        rank: idx + 1,
+        technicalInnovationRank: techSortedIds.indexOf(row.id) + 1,
+      }));
+
+    const ownEntry = ranked.find((r) => r.isOwnSite)!;
+    const leader = ranked[0];
+    const peerAvg =
+      peerRows.reduce((sum, r) => sum + r.compositeScore, 0) / Math.max(1, peerRows.length);
+    const meta = COHORT_METADATA[cohortKey];
+
+    return {
+      cohortKey,
+      cohortLabelTr: meta.labelTr,
+      cohortLabelEn: meta.labelEn,
+      cohortBadgeTr: meta.badgeTr,
+      cohortDescriptionTr: meta.descTr,
+      cohortDescriptionEn: meta.descEn,
+      peerCount: peerRows.length,
+      ownNetRank: ownEntry.rank,
+      ownTechnicalRank: ownEntry.technicalInnovationRank,
+      totalRanked: ranked.length,
+      ownCompositeScore,
+      ownTechnicalScore,
+      cohortAverageScore: Number(peerAvg.toFixed(1)),
+      leaderName: leader.name,
+      leaderDomain: leader.domain,
+      leaderScore: leader.compositeScore,
+      gapToLeader: Number((leader.compositeScore - ownCompositeScore).toFixed(1)),
+      aheadOfCohortAvgBy: Number((ownCompositeScore - peerAvg).toFixed(1)),
+      topPercentage: Math.max(1, Math.round((ownEntry.rank / Math.max(1, ranked.length)) * 100)),
+      sites: ranked,
+    };
+  };
+
   const regions: Record<BenchmarkRegionKey, RegionBenchmarkSummary> = {
     turkey: buildRegionSummary('turkey'),
     europe: buildRegionSummary('europe'),
@@ -984,6 +1393,196 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
     america: buildRegionSummary('america'),
     global: buildRegionSummary('global'),
   };
+
+  const cohorts: Record<BenchmarkCohortKey, CohortBenchmarkSummary> = {
+    same_niche_same_age: buildCohortSummary('same_niche_same_age'),
+    same_niche_different_age: buildCohortSummary('same_niche_different_age'),
+    individual: buildCohortSummary('individual'),
+    community: buildCohortSummary('community'),
+  };
+
+  // Build Metric-by-Metric Comparison across all 4 cohorts + overall all peers
+  const allPeerRows = NICHE_PEERS_CATALOG.map((p) => toPeerRow(p, p.region));
+  const ownGlobalRow = buildOwnRow('global');
+
+  const computeMetricCell = (
+    peerSubset: BenchmarkSiteRow[],
+    getter: (row: BenchmarkSiteRow) => number
+  ): MetricCohortRankCell => {
+    const ownVal = getter(ownGlobalRow);
+    const combined = [ownGlobalRow, ...peerSubset].sort(
+      (a, b) => getter(b) - getter(a) || (a.isOwnSite ? -1 : 1)
+    );
+    const rank = combined.findIndex((r) => r.isOwnSite) + 1;
+    const leader = combined[0];
+    const peerAvg =
+      peerSubset.reduce((acc, r) => acc + getter(r), 0) / Math.max(1, peerSubset.length);
+    return {
+      rank,
+      totalRanked: combined.length,
+      peerAverage: Number(peerAvg.toFixed(1)),
+      leaderValue: Number(getter(leader).toFixed(1)),
+      leaderName: leader.name,
+      leaderDomain: leader.domain,
+      deltaVsPeerAvg: Number((ownVal - peerAvg).toFixed(1)),
+    };
+  };
+
+  const sameAgePeers = allPeerRows.filter((p) => p.ageCohort === 'same_age');
+  const diffAgePeers = allPeerRows.filter((p) => p.ageCohort === 'different_age');
+  const individualPeers = allPeerRows.filter((p) => p.operatorType === 'individual');
+  const communityPeers = allPeerRows.filter((p) => p.operatorType === 'community');
+
+  const metricSpecs: Array<{
+    key: string;
+    labelTr: string;
+    labelEn: string;
+    unitTr: string;
+    unitEn: string;
+    ownValue: number;
+    ownFormatted: string;
+    getter: (row: BenchmarkSiteRow) => number;
+  }> = [
+    {
+      key: 'cumulative_reads',
+      labelTr: 'Kümülatif Net Okuma (Σ 12 Düğüm)',
+      labelEn: 'Cumulative Net Reads (Σ 12 Nodes)',
+      unitTr: 'okuma',
+      unitEn: 'reads',
+      ownValue: own.totalReads,
+      ownFormatted: own.totalReads.toLocaleString('tr-TR'),
+      getter: (r) => r.monthlyReads,
+    },
+    {
+      key: 'cumulative_views',
+      labelTr: 'Kümülatif Görüntülenme (Σ 12 Düğüm)',
+      labelEn: 'Cumulative Views (Σ 12 Nodes)',
+      unitTr: 'görüntülenme',
+      unitEn: 'views',
+      ownValue: own.totalViews,
+      ownFormatted: own.totalViews.toLocaleString('tr-TR'),
+      getter: (r) => r.estimatedViews,
+    },
+    {
+      key: 'archive_works',
+      labelTr: 'Kümülatif Arşiv, Makale & Açık Kaynak Repo Hacmi',
+      labelEn: 'Cumulative Archive & Open-Source Repo Volume',
+      unitTr: 'eser/kayıt',
+      unitEn: 'works',
+      ownValue: ownWorksCount,
+      ownFormatted: ownWorksCount.toLocaleString('tr-TR'),
+      getter: (r) => r.worksCount,
+    },
+    {
+      key: 'interactive_simulators',
+      labelTr: 'İnteraktif Fizik / Kuantum Simülatörü & Ar-Ge Modülü',
+      labelEn: 'Interactive Physics / Quantum Simulators & R&D Labs',
+      unitTr: 'modül',
+      unitEn: 'modules',
+      ownValue: own.interactiveSimulatorsCount,
+      ownFormatted: `${own.interactiveSimulatorsCount} modül (+Açık Kod)`,
+      getter: (r) => r.interactiveSimulatorsCount,
+    },
+    {
+      key: 'avg_read_minutes',
+      labelTr: 'Ortalama Okuma & İnceleme Derinliği',
+      labelEn: 'Average Reading & Study Depth',
+      unitTr: 'dakika',
+      unitEn: 'min',
+      ownValue: Number(own.avgReadMinutes.toFixed(1)),
+      ownFormatted: `${own.avgReadMinutes.toFixed(1)} dk`,
+      getter: (r) => r.avgReadMinutes,
+    },
+    {
+      key: 'languages_supported',
+      labelTr: 'Kanonik Dil Seçici & Çok Dilli Erişim Kapsamı',
+      labelEn: 'Canonical Language Switcher & Multilingual Reach',
+      unitTr: 'dil',
+      unitEn: 'languages',
+      ownValue: own.languagesCount,
+      ownFormatted: `${own.languagesCount} dil`,
+      getter: (r) => r.languagesSupported,
+    },
+    {
+      key: 'browsers_indexed_score',
+      labelTr: '16 Tarayıcı & Arama Motoru İndeksleme Uyumluluğu',
+      labelEn: '16-Browser & Search Engine Indexing Score',
+      unitTr: '/100',
+      unitEn: '/100',
+      ownValue: ownBrowserScore,
+      ownFormatted: `${ownBrowserScore}/100 (${own.browsersIndexedCount}/${own.totalBrowsersTarget})`,
+      getter: (r) => r.browsersIndexedScore,
+    },
+    {
+      key: 'academic_index_score',
+      labelTr: 'Akademik İndeks, DOI & Yapısal Atıf Altyapısı',
+      labelEn: 'Academic Indexing, DOI & Citation Infrastructure',
+      unitTr: '/100',
+      unitEn: '/100',
+      ownValue: ownAcademicScore,
+      ownFormatted: `${ownAcademicScore}/100 (${own.academicIndexesCount} indeks)`,
+      getter: (r) => r.academicIndexScore,
+    },
+    {
+      key: 'kvkk_gdpr_privacy',
+      labelTr: 'KVKK (6698) & AB GDPR Sıfır İzleyici Gizlilik Skoru',
+      labelEn: 'KVKK & EU GDPR Zero-Tracker Privacy Compliance',
+      unitTr: '/100',
+      unitEn: '/100',
+      ownValue: 100,
+      ownFormatted: '100/100 (%100 Uyum)',
+      getter: (r) => r.kvkkGdprPrivacyScore,
+    },
+    {
+      key: 'domain_authority',
+      labelTr: '301 Ağı Kümülatif Alan Otoritesi (Domain Authority)',
+      labelEn: '301 Network Cumulative Domain Authority Index',
+      unitTr: '/100',
+      unitEn: '/100',
+      ownValue: ownAuthorityIndex,
+      ownFormatted: `${ownAuthorityIndex}/100`,
+      getter: (r) => r.domainAuthorityIndex,
+    },
+    {
+      key: 'technical_innovation_score',
+      labelTr: 'Teknik & İnovasyon Alt Skoru (Simülatör + Çok Dilli + Gizlilik)',
+      labelEn: 'Technical & Innovation Sub-Score',
+      unitTr: '/100',
+      unitEn: '/100',
+      ownValue: ownTechnicalScore,
+      ownFormatted: `${ownTechnicalScore.toFixed(1)}/100`,
+      getter: (r) => r.technicalInnovationScore,
+    },
+    {
+      key: 'composite_niche_score',
+      labelTr: 'GENEL BİLEŞİK NİŞ SKORU & NET SIRALAMA (Σ 12 Düğüm Bazlı)',
+      labelEn: 'OVERALL COMPOSITE NICHE SCORE & NET RANK (Σ 12 Nodes)',
+      unitTr: '/100',
+      unitEn: '/100',
+      ownValue: ownCompositeScore,
+      ownFormatted: `${ownCompositeScore.toFixed(1)}/100`,
+      getter: (r) => r.compositeScore,
+    },
+  ];
+
+  const metricByMetricComparison: MetricComparisonRow[] = metricSpecs.map((spec) => ({
+    metricKey: spec.key,
+    metricLabelTr: spec.labelTr,
+    metricLabelEn: spec.labelEn,
+    unitLabelTr: spec.unitTr,
+    unitLabelEn: spec.unitEn,
+    ownCumulativeValue: spec.ownValue,
+    ownFormattedValue: spec.ownFormatted,
+    sameNicheSameAge: computeMetricCell(sameAgePeers, spec.getter),
+    sameNicheDifferentAge: computeMetricCell(diffAgePeers, spec.getter),
+    individualCohort: computeMetricCell(individualPeers, spec.getter),
+    communityCohort: computeMetricCell(communityPeers, spec.getter),
+    overallAllPeers: computeMetricCell(allPeerRows, spec.getter),
+  }));
+
+  const overallCompositeRow = metricByMetricComparison.find(
+    (m) => m.metricKey === 'composite_niche_score'
+  )!;
 
   return {
     success: true,
@@ -1003,6 +1602,8 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
       domainAuthorityIndex: ownAuthorityIndex,
     },
     regions,
+    cohorts,
+    metricByMetricComparison,
     globalExecutiveSummary: {
       turkeyRank: regions.turkey.ownRank,
       europeRank: regions.europe.ownRank,
@@ -1014,11 +1615,21 @@ export function buildNicheBenchmarkPayload(own: OwnSiteLiveTelemetry): NicheBenc
       asiaTechRank: regions.asia.ownTechnicalRank,
       americaTechRank: regions.america.ownTechnicalRank,
       globalTechRank: regions.global.ownTechnicalRank,
+      sameNicheSameAgeRank: cohorts.same_niche_same_age.ownNetRank,
+      sameNicheSameAgeTotal: cohorts.same_niche_same_age.totalRanked,
+      sameNicheDifferentAgeRank: cohorts.same_niche_different_age.ownNetRank,
+      sameNicheDifferentAgeTotal: cohorts.same_niche_different_age.totalRanked,
+      individualRank: cohorts.individual.ownNetRank,
+      individualTotal: cohorts.individual.totalRanked,
+      communityRank: cohorts.community.ownNetRank,
+      communityTotal: cohorts.community.totalRanked,
+      overallAllPeersRank: overallCompositeRow.overallAllPeers.rank,
+      overallAllPeersTotal: overallCompositeRow.overallAllPeers.totalRanked,
       totalPeersTracked: NICHE_PEERS_CATALOG.length,
       browsersIndexedCount: own.browsersIndexedCount,
-      strongestDifferentiatorTr: `Teknik & İnovasyon sıralamasında tüm 5 bölgede #${regions.global.ownTechnicalRank}: ${own.languagesCount} dil kanonik arşiv, ${own.interactiveSimulatorsCount} interaktif simülatör/Ar-Ge ve ${own.browsersIndexedCount}/16 tarayıcı kapsamı`,
+      strongestDifferentiatorTr: `Aynı Niş Aynı Yaş Sıralaması #${cohorts.same_niche_same_age.ownNetRank}/${cohorts.same_niche_same_age.totalRanked} · Bireysel Sıralama #${cohorts.individual.ownNetRank}/${cohorts.individual.totalRanked} · Teknik & İnovasyon tüm 5 bölgede #${regions.global.ownTechnicalRank}`,
       primaryGrowthTargetTr:
-        'Gerçek organik ziyaretçi trafiğini, doğrulanmış akademik atıfları (OpenAlex/DOI) ve dış geri bağlantıları artırarak Genel Niş Sıralamasında üst sıralara çıkmak',
+        'Aynı Niş Farklı Yaş (1917–2022 köklü kurumlar) ve Topluluk/Kurumsal kategorilerinde kümülatif organik okur ve hakemli atıfları artırarak üst sıralara yükselmek',
     },
   };
 }

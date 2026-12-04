@@ -8,6 +8,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type {
+  BenchmarkCohortKey,
   BenchmarkRegionKey,
   BenchmarkSiteRow,
   NicheBenchmarkPayload,
@@ -29,6 +30,12 @@ type SortKey =
   | 'kvkkGdprPrivacyScore';
 
 const REGION_ORDER: BenchmarkRegionKey[] = ['turkey', 'europe', 'asia', 'america', 'global'];
+const COHORT_ORDER: BenchmarkCohortKey[] = [
+  'same_niche_same_age',
+  'same_niche_different_age',
+  'individual',
+  'community',
+];
 const THIRTY_MIN_SECONDS = 30 * 60;
 
 export const NicheComparativeBenchmarkPanel: React.FC<NicheComparativeBenchmarkPanelProps> = ({
@@ -39,6 +46,7 @@ export const NicheComparativeBenchmarkPanel: React.FC<NicheComparativeBenchmarkP
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<BenchmarkRegionKey>('turkey');
+  const [selectedCohort, setSelectedCohort] = useState<BenchmarkCohortKey>('same_niche_same_age');
   const [sortKey, setSortKey] = useState<SortKey>('compositeScore');
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
   const [secondsUntilPoll, setSecondsUntilPoll] = useState<number>(THIRTY_MIN_SECONDS);
@@ -438,6 +446,253 @@ export const NicheComparativeBenchmarkPanel: React.FC<NicheComparativeBenchmarkP
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* 4-Boyutlu Kohort Kıyaslaması & Metrik Metrik Net Sıralama (Aynı Niş Aynı Yaş, Aynı Niş Farklı Yaş, Bireysel, Topluluk) */}
+      {data && data.cohorts && (
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                {isEn
+                  ? '4-Cohort & Metric-by-Metric Net Ranking (Based on 12-Node Cumulative Totals)'
+                  : 'Kümülatif Toplam Bazlı 4 Boyutlu Kıyaslama ve Metrik Metrik Net Sıralama (Aynı Niş Aynı Yaş · Aynı Niş Farklı Yaş · Bireysel · Topluluk)'}
+              </h4>
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                {isEn
+                  ? 'Compares the 301 network cumulative totals against peers across Same Niche Same Age (2023–2026), Same Niche Different Age (1917–2022), Individual Researcher, and Community/Institutional cohorts.'
+                  : '301 ağındaki 12 düğümün kümülatif toplamı baz alınarak; Aynı Niş Aynı Yaş (2023–2026), Aynı Niş Farklı Yaş (1917–2022), Bireysel (Tek Yazar/Araştırmacı) ve Topluluk (Çok Yazarlı/Kurumsal) kategorilerinde metrik metrik kıyaslama ve net sıralama.'}
+              </p>
+            </div>
+            <span className="font-mono text-[11px] font-semibold text-sky-700 dark:text-sky-400">
+              Σ 12 Düğüm Kümülatif Skoru: {data.ownSiteSnapshot.compositeScore.toFixed(1)}/100 · Teknik: {data.ownSiteSnapshot.technicalInnovationScore.toFixed(1)}/100
+            </span>
+          </div>
+
+          {/* 4 Cohort Net Ranking Summary Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {COHORT_ORDER.map((ck) => {
+              const c = data.cohorts[ck];
+              if (!c) return null;
+              const isSelected = selectedCohort === ck;
+              return (
+                <button
+                  key={ck}
+                  type="button"
+                  onClick={() => setSelectedCohort(ck)}
+                  className={`text-left rounded-lg border p-3.5 transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-slate-900 dark:border-sky-400 bg-slate-900 text-white dark:bg-slate-900 dark:text-white ring-1 ring-slate-900 dark:ring-sky-400'
+                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 text-slate-900 dark:text-slate-100 hover:border-slate-400 dark:hover:border-slate-600'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-mono uppercase tracking-wider opacity-80">
+                      {c.cohortBadgeTr}
+                    </span>
+                    <span className="text-[11px] font-mono tabular-nums text-emerald-500 dark:text-emerald-400 font-semibold">
+                      Teknik #{c.ownTechnicalRank}/{c.totalRanked}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-xs font-semibold line-clamp-1">
+                    {isEn ? c.cohortLabelEn : c.cohortLabelTr}
+                  </div>
+                  <div className="mt-2 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+                    <div>
+                      <span className="text-xs opacity-75 mr-1">Net Sıra:</span>
+                      <span className="text-2xl font-bold">#{c.ownNetRank}</span>
+                      <span className="text-xs opacity-75"> / {c.totalRanked}</span>
+                    </div>
+                    <span className="text-[11px] opacity-85">
+                      {c.aheadOfCohortAvgBy >= 0
+                        ? `Ort. +${c.aheadOfCohortAvgBy.toFixed(1)}`
+                        : `Ort. ${c.aheadOfCohortAvgBy.toFixed(1)}`}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-[11px] font-mono tabular-nums opacity-80 truncate">
+                    Lider: {c.leaderDomain} ({c.leaderScore.toFixed(1)}) · Kohort Ort: {c.cohortAverageScore.toFixed(1)}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Metric-by-Metric Comparison Table Across All 4 Cohorts & Overall */}
+          {data.metricByMetricComparison && data.metricByMetricComparison.length > 0 && (
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h5 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                  {isEn
+                    ? 'Metric-by-Metric Comparison & Net Ranking Table (12 Metrics × 4 Cohorts + Overall)'
+                    : 'Metrik Metrik Kıyaslama ve Net Sıralama Tablosu (Kümülatif Toplam Bazında 12 Metrik × 4 Boyut + Genel Sıralama)'}
+                </h5>
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  Her hücrede: Net Sıralama (#Sıra/Toplam) · Kohort Ortalaması · Kohort Lideri
+                </span>
+              </div>
+              <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left border-collapse text-[11px] font-mono tabular-nums">
+                  <thead className="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                    <tr>
+                      <th className="py-2 px-3 font-sans font-semibold">Kıyaslanan Metrik (301 Ağı Kümülatif)</th>
+                      <th className="py-2 px-2.5 text-right font-sans font-semibold">301 Kümülatif Değer (Σ 12 Düğüm)</th>
+                      <th className="py-2 px-2.5 text-center font-sans font-semibold">Aynı Niş · Aynı Yaş (2023–2026)</th>
+                      <th className="py-2 px-2.5 text-center font-sans font-semibold">Aynı Niş · Farklı Yaş (1917–2022)</th>
+                      <th className="py-2 px-2.5 text-center font-sans font-semibold">Bireysel (Tek Yazar / Araştırmacı)</th>
+                      <th className="py-2 px-2.5 text-center font-sans font-semibold">Topluluk &amp; Kurumsal (Çok Yazarlı)</th>
+                      <th className="py-2 px-2.5 text-center font-sans font-semibold">Tüm Niş Genel Net Sıra</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800/80">
+                    {data.metricByMetricComparison.map((row) => {
+                      const isOverallScore = row.metricKey === 'composite_niche_score';
+                      const renderCell = (cell: typeof row.sameNicheSameAge) => (
+                        <div className="flex flex-col items-center">
+                          <span
+                            className={`font-bold ${
+                              cell.rank === 1
+                                ? 'text-emerald-700 dark:text-emerald-400'
+                                : cell.rank <= 3
+                                  ? 'text-sky-700 dark:text-sky-400'
+                                  : 'text-slate-900 dark:text-slate-100'
+                            }`}
+                          >
+                            #{cell.rank} / {cell.totalRanked}
+                          </span>
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                            Ort: {fmtCompactReads(Math.round(cell.peerAverage), false)} · Lider: {cell.leaderDomain}
+                          </span>
+                        </div>
+                      );
+                      return (
+                        <tr
+                          key={row.metricKey}
+                          className={
+                            isOverallScore
+                              ? 'bg-slate-900/5 dark:bg-sky-950/40 font-semibold'
+                              : 'hover:bg-slate-50 dark:hover:bg-slate-900/40'
+                          }
+                        >
+                          <td className="py-2 px-3 font-sans text-slate-900 dark:text-slate-100">
+                            {isEn ? row.metricLabelEn : row.metricLabelTr}
+                          </td>
+                          <td className="py-2 px-2.5 text-right font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                            {row.ownFormattedValue}
+                          </td>
+                          <td className="py-2 px-2.5 text-center">{renderCell(row.sameNicheSameAge)}</td>
+                          <td className="py-2 px-2.5 text-center">{renderCell(row.sameNicheDifferentAge)}</td>
+                          <td className="py-2 px-2.5 text-center">{renderCell(row.individualCohort)}</td>
+                          <td className="py-2 px-2.5 text-center">{renderCell(row.communityCohort)}</td>
+                          <td className="py-2 px-2.5 text-center">{renderCell(row.overallAllPeers)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* Selected Cohort Peer Table */}
+          {data.cohorts[selectedCohort] && (
+            <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h5 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
+                    {isEn
+                      ? `${data.cohorts[selectedCohort].cohortLabelEn} — Net Ranking Table`
+                      : `${data.cohorts[selectedCohort].cohortLabelTr} — Kohort İçi Net Sıralama Tablosu`}
+                  </h5>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                    {isEn
+                      ? data.cohorts[selectedCohort].cohortDescriptionEn
+                      : data.cohorts[selectedCohort].cohortDescriptionTr}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1">
+                  {COHORT_ORDER.map((ck) => {
+                    const c = data.cohorts[ck];
+                    return (
+                      <button
+                        key={ck}
+                        type="button"
+                        onClick={() => setSelectedCohort(ck)}
+                        className={`rounded px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
+                          selectedCohort === ck
+                            ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+                            : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {c.cohortBadgeTr} (#{c.ownNetRank}/{c.totalRanked})
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                <table className="w-full text-left border-collapse text-[11px] font-mono tabular-nums">
+                  <thead className="bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                    <tr>
+                      <th className="py-2 px-2.5">Net Sıra</th>
+                      <th className="py-2 px-3 font-sans">Platform / Niş Odağı</th>
+                      <th className="py-2 px-2.5 text-center">Kuruluş / Yaş</th>
+                      <th className="py-2 px-2.5 text-center">Tür</th>
+                      <th className="py-2 px-2.5 text-right">Otorite</th>
+                      <th className="py-2 px-2.5 text-right">Okuma</th>
+                      <th className="py-2 px-2.5 text-right">Arşiv</th>
+                      <th className="py-2 px-2.5 text-right">Dil / Simülatör</th>
+                      <th className="py-2 px-2.5 text-right">Teknik Sıra</th>
+                      <th className="py-2 px-2.5 text-right">Genel Bileşik Skor</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                    {data.cohorts[selectedCohort].sites.map((site) => (
+                      <tr
+                        key={`${selectedCohort}-${site.id}`}
+                        className={
+                          site.isOwnSite
+                            ? 'bg-sky-50/90 dark:bg-sky-950/40 font-semibold'
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-900/40'
+                        }
+                      >
+                        <td className="py-2 px-2.5 font-bold text-slate-900 dark:text-slate-100">
+                          #{site.rank}
+                        </td>
+                        <td className="py-2 px-3 font-sans">
+                          <div className="font-semibold text-slate-900 dark:text-slate-100">
+                            {site.name}
+                          </div>
+                          <div className="text-[10px] text-slate-500 font-mono">
+                            {site.domain} · {site.country}
+                          </div>
+                        </td>
+                        <td className="py-2 px-2.5 text-center">
+                          {site.foundedYear} ({site.ageCohort === 'same_age' ? 'Aynı Yaş' : 'Farklı Yaş'})
+                        </td>
+                        <td className="py-2 px-2.5 text-center">
+                          {site.operatorType === 'individual' ? 'Bireysel' : 'Topluluk/Kurum'}
+                        </td>
+                        <td className="py-2 px-2.5 text-right">{site.domainAuthorityIndex}/100</td>
+                        <td className="py-2 px-2.5 text-right">{fmtNum(site.monthlyReads)}</td>
+                        <td className="py-2 px-2.5 text-right">{fmtNum(site.worksCount)}</td>
+                        <td className="py-2 px-2.5 text-right">
+                          {site.languagesSupported} dil / {site.interactiveSimulatorsCount} sim
+                        </td>
+                        <td className="py-2 px-2.5 text-right text-emerald-700 dark:text-emerald-400">
+                          #{site.technicalInnovationRank} ({site.technicalInnovationScore.toFixed(1)})
+                        </td>
+                        <td className="py-2 px-2.5 text-right font-bold text-slate-900 dark:text-white">
+                          {site.compositeScore.toFixed(1)}/100
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

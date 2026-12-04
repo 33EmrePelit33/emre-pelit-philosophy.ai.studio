@@ -1,5 +1,67 @@
 [
   {
+    "campaignId": "SOC-EP-92825A9068",
+    "language": "tr",
+    "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",
+    "defaultUsername": "@emrepelit109",
+    "createdAt": "2026-12-04T13:35:30.163Z",
+    "approvedCount": 1,
+    "directApiPublishedCount": 0,
+    "composerReadyCount": 1,
+    "results": [
+      {
+        "id": "soc-x-twitter",
+        "platformName": "X (Twitter)",
+        "username": "@emrepelit109",
+        "handleOrChannel": "@emrepelit109",
+        "directApiChannel": null,
+        "title": "Bilim & Felsefe",
+        "finalText": "352 eser ve 2 Ar-Ge projesi https://philosophy-emrepelit.ai.studio adresinde.\n\n— @emrepelit109\n\n#Bilim #Felsefe",
+        "charCount": 111,
+        "maxChars": 280,
+        "withinLimit": true,
+        "deliveryMode": "READY_FOR_AUTHENTICATED_COMPOSER",
+        "externalPostId": null,
+        "externalPostUrl": null,
+        "shareIntentUrl": "https://twitter.com/intent/tweet?text=Test",
+        "statusMessage": "Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.",
+        "requiredEnvVars": [],
+        "dispatchedAt": "2026-12-04T13:35:30.163Z"
+      }
+    ]
+  },
+  {
+    "campaignId": "SOC-EP-46945C6959",
+    "language": "tr",
+    "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",
+    "defaultUsername": "@emrepelit109",
+    "createdAt": "2026-12-04T09:36:59.517Z",
+    "approvedCount": 1,
+    "directApiPublishedCount": 0,
+    "composerReadyCount": 1,
+    "results": [
+      {
+        "id": "soc-x-twitter",
+        "platformName": "X (Twitter)",
+        "username": "@emrepelit109",
+        "handleOrChannel": "@emrepelit109",
+        "directApiChannel": null,
+        "title": "Bilim & Felsefe",
+        "finalText": "352 eser ve 2 Ar-Ge projesi https://philosophy-emrepelit.ai.studio adresinde.\n\n— @emrepelit109\n\n#Bilim #Felsefe",
+        "charCount": 111,
+        "maxChars": 280,
+        "withinLimit": true,
+        "deliveryMode": "READY_FOR_AUTHENTICATED_COMPOSER",
+        "externalPostId": null,
+        "externalPostUrl": null,
+        "shareIntentUrl": "https://twitter.com/intent/tweet?text=Test",
+        "statusMessage": "Platform yerel tarayıcı oturumunuzla tek tıkla paylaşıma hazır.",
+        "requiredEnvVars": [],
+        "dispatchedAt": "2026-12-04T09:36:59.517Z"
+      }
+    ]
+  },
+  {
     "campaignId": "SOC-EP-791AA2DD4B",
     "language": "tr",
     "canonicalMainHub": "https://philosophy-emrepelit.ai.studio",

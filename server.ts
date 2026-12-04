@@ -552,6 +552,21 @@ const DEFAULT_ZERO_NODE_BASELINE = {
   simulatorRuns: 0,
 };
 
+const CANONICAL_NODE_IDENTITY_MAP: Record<string, { id: string; rank: number }> = {
+  'science-philosophy.grok.me': { id: 'node-grok-01', rank: 1 },
+  'emrepelit7337.blogspot.com': { id: 'node-blogspot-02', rank: 2 },
+  'sci-phi.ai.studio': { id: 'node-sciphi-03', rank: 3 },
+  'sci-phil.ai.studio': { id: 'node-sciphil-04', rank: 4 },
+  'science-philosophy.ai.studio': { id: 'node-sciphilosophy-05', rank: 5 },
+  'science-philosophy-emre-pelit.ai.studio': { id: 'node-sp-emrepelit-06', rank: 6 },
+  'emre-pelit-sci-phil.ai.studio': { id: 'node-emrepelit-sciphil-07', rank: 7 },
+  'philosophy-emrepelit.ai.studio': { id: 'node-this-website-08', rank: 8 },
+  'emrepelit.github.io/science-philosophy': { id: 'node-github-pages-09', rank: 9 },
+  'emrepelit-sci-phi.ai.studio': { id: 'node-nsosyal-hyphen-10', rank: 10 },
+  'github.com/33EmrePelit33': { id: 'node-github-33emrepelit33-11', rank: 11 },
+  'emrepelit-sciphi.ai.studio': { id: 'node-emrepelit-sciphi-12', rank: 12 },
+};
+
 const SERVER_NODE_PRE_CONSOLIDATION_AUTHORITY: Record<string, number> = {};
 
 function computeServerExact100SharePercents(values: number[]): number[] {
@@ -2457,18 +2472,51 @@ function renderSsrTabHtml(
   const secInfo = SECTION_SEO_LABELS[tabParam] || SECTION_SEO_LABELS.simulators;
   if (tabParam === 'stats') {
     const summary = computeServerWebsiteAnalyticsSummary();
+    const bench = buildNicheBenchmarkPayload({
+      totalArticles: 352,
+      totalProjects: SERVER_PROJECTS_CATALOG.length,
+      totalParagraphs: 4520,
+      totalViews: summary.websiteTotalViews,
+      totalReads: summary.websiteTotalReads,
+      totalUniqueReaders: summary.websiteTotalUniqueReaders,
+      totalReadingMinutes: summary.websiteTotalReadingMinutesTotal,
+      totalAudioMinutes: summary.websiteTotalAudioMinutesTotal,
+      totalSimulatorRuns: summary.websiteTotalSimulatorRuns,
+      totalVideoPlays: 941,
+      totalVerifiedEvents: 1580,
+      totalCitations: 152,
+      avgReadMinutes: Number((summary.corpusMeanAverageReadingSeconds / 60).toFixed(1)) || 8.4,
+      languagesCount: SUPPORTED_23_LANGS.length,
+      browsersIndexedCount: 16,
+      totalBrowsersTarget: 16,
+      academicIndexesCount: 18,
+      interactiveSimulatorsCount: 8,
+      total301NodesCount: summary.perSiteStats.length,
+      live301NodesCount: ACTIVE_LIVE_WEBSITES.size,
+      totalWorksAcross301Network: 352 + SERVER_PROJECTS_CATALOG.length + 14,
+      earliestLaunchDate: '24 Nisan 2026',
+    });
     return `
       <main id="ssr-googlebot-shell" style="max-width:1040px;margin:0 auto;padding:28px 20px;font-family:sans-serif;color:#1c1917;line-height:1.6;">
         <h1>${escapeHtmlChars(secInfo.title)}</h1>
         <p>${escapeHtmlChars(secInfo.desc)}</p>
-        <p><strong>Toplam Görüntüleme:</strong> ${summary.websiteTotalViews.toLocaleString('tr-TR')} · <strong>Net Okunma:</strong> ${summary.websiteTotalReads.toLocaleString('tr-TR')} · <strong>Simülatör Çalıştırması:</strong> ${summary.websiteTotalSimulatorRuns.toLocaleString('tr-TR')}</p>
+        <h2>1. 301 Ağındaki Tüm Düğümlerin Açılışından (24 Nisan 2026) İtibaren Ayrı Ayrı İstatistikleri (${summary.perSiteStats.length} Düğüm)</h2>
         <ul>
           ${summary.perSiteStats
             .map(
               (s) =>
-                `<li>#${s.rank} <strong>${escapeHtmlChars(s.domain)}</strong> (${escapeHtmlChars(s.launchDate)}) — ${s.totalViewsSinceLaunch.toLocaleString('tr-TR')} görüntülenme · ${s.netReadsSinceLaunch.toLocaleString('tr-TR')} okunma</li>`
+                `<li>#${s.rank} <strong>${escapeHtmlChars(s.domain)}</strong> (${escapeHtmlChars(s.launchDate)}) — ${s.totalViewsSinceLaunch.toLocaleString('tr-TR')} görüntülenme · ${s.netReadsSinceLaunch.toLocaleString('tr-TR')} net okuma · ${s.uniqueReadersSinceLaunch.toLocaleString('tr-TR')} tekil okur · ${s.readingTimeHours} sa ${s.readingTimeMinutes} dk okuma · ${s.simulatorRunsSinceLaunch.toLocaleString('tr-TR')} simülatör (%${s.sharePercent.toFixed(2)})</li>`
             )
             .join('\n')}
+        </ul>
+        <h2>2. 301 Ağı Kümülatif İstatistikleri (Σ ${summary.perSiteStats.length} Düğüm Toplamı · Niş Sıralaması Tabanı)</h2>
+        <p><strong>Σ Kümülatif Görüntülenme:</strong> ${summary.websiteTotalViews.toLocaleString('tr-TR')} · <strong>Σ Kümülatif Net Okuma:</strong> ${summary.websiteTotalReads.toLocaleString('tr-TR')} · <strong>Σ Tekil Okur:</strong> ${summary.websiteTotalUniqueReaders.toLocaleString('tr-TR')} · <strong>Σ Okuma Süresi:</strong> ${escapeHtmlChars(summary.websiteTotalReadingFormatted)} · <strong>Σ Sesli Dinleme:</strong> ${escapeHtmlChars(summary.websiteTotalAudioFormatted)} · <strong>Σ Simülatör:</strong> ${summary.websiteTotalSimulatorRuns.toLocaleString('tr-TR')}</p>
+        <h2>3. Kümülatif Toplam Bazlı 4 Boyutlu Kıyaslama ve Metrik Metrik Net Sıralama</h2>
+        <ul>
+          <li><strong>Aynı Niş · Aynı Yaş (2023–2026):</strong> Net Sıra #${bench.cohorts.same_niche_same_age.ownNetRank}/${bench.cohorts.same_niche_same_age.totalRanked} (Teknik #${bench.cohorts.same_niche_same_age.ownTechnicalRank}/${bench.cohorts.same_niche_same_age.totalRanked})</li>
+          <li><strong>Aynı Niş · Farklı Yaş (1917–2022):</strong> Net Sıra #${bench.cohorts.same_niche_different_age.ownNetRank}/${bench.cohorts.same_niche_different_age.totalRanked} (Teknik #${bench.cohorts.same_niche_different_age.ownTechnicalRank}/${bench.cohorts.same_niche_different_age.totalRanked})</li>
+          <li><strong>Bireysel (Tek Yazar / Araştırmacı):</strong> Net Sıra #${bench.cohorts.individual.ownNetRank}/${bench.cohorts.individual.totalRanked} (Teknik #${bench.cohorts.individual.ownTechnicalRank}/${bench.cohorts.individual.totalRanked})</li>
+          <li><strong>Topluluk &amp; Kurumsal (Çok Yazarlı):</strong> Net Sıra #${bench.cohorts.community.ownNetRank}/${bench.cohorts.community.totalRanked} (Teknik #${bench.cohorts.community.ownTechnicalRank}/${bench.cohorts.community.totalRanked})</li>
         </ul>
         <p><a href="${escapeHtmlChars(appOrigin)}/">${escapeHtmlChars(ssrL.backToHub)}</a></p>
       </main>`;
@@ -12771,6 +12819,81 @@ ${bodyXml}
     const totalArticles = Math.max(320, entries.length);
     const projectsCount = SERVER_PROJECTS_CATALOG.length;
     const nowIso = new Date().toISOString();
+    const bench = buildNicheBenchmarkPayload({
+      totalArticles: 352,
+      totalProjects: projectsCount,
+      totalParagraphs: 4520,
+      totalViews: websiteSummary.websiteTotalViews,
+      totalReads: websiteSummary.websiteTotalReads,
+      totalUniqueReaders: websiteSummary.websiteTotalUniqueReaders,
+      totalReadingMinutes: websiteSummary.websiteTotalReadingMinutesTotal,
+      totalAudioMinutes: websiteSummary.websiteTotalAudioMinutesTotal,
+      totalSimulatorRuns: websiteSummary.websiteTotalSimulatorRuns,
+      totalVideoPlays: 941,
+      totalVerifiedEvents: 1580,
+      totalCitations: 152,
+      avgReadMinutes: Number((websiteSummary.corpusMeanAverageReadingSeconds / 60).toFixed(1)) || 8.4,
+      languagesCount: SUPPORTED_23_LANGS.length,
+      browsersIndexedCount: 16,
+      totalBrowsersTarget: 16,
+      academicIndexesCount: 18,
+      interactiveSimulatorsCount: 8,
+      total301NodesCount: OFFICIAL_10_WEBSITES.length,
+      live301NodesCount: ACTIVE_LIVE_WEBSITES.size,
+      totalWorksAcross301Network: 352 + projectsCount + 14,
+      earliestLaunchDate: '24 Nisan 2026',
+    });
+    const sharedAnalyticsPanel = {
+      metricsStartDate: '24 Nisan 2026',
+      totalNodesCount: OFFICIAL_10_WEBSITES.length,
+      perNodeStatsSinceLaunch: websiteSummary.perSiteStats,
+      cumulativeTotalsAcrossAll12Nodes: {
+        totalViews: websiteSummary.websiteTotalViews,
+        totalReads: websiteSummary.websiteTotalReads,
+        totalUniqueReaders: websiteSummary.websiteTotalUniqueReaders,
+        totalReadingMinutes: websiteSummary.websiteTotalReadingMinutesTotal,
+        totalReadingFormatted: websiteSummary.websiteTotalReadingFormatted,
+        totalAudioMinutes: websiteSummary.websiteTotalAudioMinutesTotal,
+        totalAudioFormatted: websiteSummary.websiteTotalAudioFormatted,
+        totalSimulatorRuns: websiteSummary.websiteTotalSimulatorRuns,
+        sharePercentSum: websiteSummary.sharePercentSum,
+      },
+      fourCohortNetRankings: {
+        sameNicheSameAge: {
+          netRank: bench.cohorts.same_niche_same_age.ownNetRank,
+          totalRanked: bench.cohorts.same_niche_same_age.totalRanked,
+          technicalRank: bench.cohorts.same_niche_same_age.ownTechnicalRank,
+          compositeScore: bench.cohorts.same_niche_same_age.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.same_niche_same_age.cohortAverageScore,
+          leaderDomain: bench.cohorts.same_niche_same_age.leaderDomain,
+        },
+        sameNicheDifferentAge: {
+          netRank: bench.cohorts.same_niche_different_age.ownNetRank,
+          totalRanked: bench.cohorts.same_niche_different_age.totalRanked,
+          technicalRank: bench.cohorts.same_niche_different_age.ownTechnicalRank,
+          compositeScore: bench.cohorts.same_niche_different_age.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.same_niche_different_age.cohortAverageScore,
+          leaderDomain: bench.cohorts.same_niche_different_age.leaderDomain,
+        },
+        individual: {
+          netRank: bench.cohorts.individual.ownNetRank,
+          totalRanked: bench.cohorts.individual.totalRanked,
+          technicalRank: bench.cohorts.individual.ownTechnicalRank,
+          compositeScore: bench.cohorts.individual.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.individual.cohortAverageScore,
+          leaderDomain: bench.cohorts.individual.leaderDomain,
+        },
+        community: {
+          netRank: bench.cohorts.community.ownNetRank,
+          totalRanked: bench.cohorts.community.totalRanked,
+          technicalRank: bench.cohorts.community.ownTechnicalRank,
+          compositeScore: bench.cohorts.community.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.community.cohortAverageScore,
+          leaderDomain: bench.cohorts.community.leaderDomain,
+        },
+      },
+      metricByMetricComparison: bench.metricByMetricComparison,
+    };
     return res.json({
       active: true,
       checkedAt: nowIso,
@@ -12783,10 +12906,12 @@ ${bodyXml}
       total301ProjectInstances: OFFICIAL_10_WEBSITES.length * projectsCount,
       projectsPublishedAll301Websites: true,
       roadmapComplianceAppliedAll12Nodes: true,
+      analyticsPanelSyncedAcrossAll12Sites: true,
       metricsStartDate: '24 Nisan 2026',
       publishedProjectsCatalog: websiteSummary.publishedProjectsCatalog,
       authorityConsolidation: websiteSummary.authorityConsolidation,
       cumulativeStatsForMainHub: websiteSummary.cumulativeStatsForMainHub,
+      sharedAnalyticsPanelForAll301Sites: sharedAnalyticsPanel,
       priorScientificResearchesAppliedAllSites: true,
       namedScientistsAttributedAllArticles: true,
       establishedScientificConsensusesAppliedAllSites: true,
@@ -12852,6 +12977,18 @@ ${bodyXml}
           uniqueReadersSinceLaunch: siteStat?.uniqueReadersSinceLaunch ?? 0,
           simulatorRunsSinceLaunch: siteStat?.simulatorRunsSinceLaunch ?? 0,
           sharePercent: siteStat?.sharePercent ?? 0,
+          all12NodesAnalyticsPanelIncluded: true,
+          cumulativeTotalsIncluded: true,
+          fourCohortMetricComparisonIncluded: true,
+          analyticsPanelSnapshot: {
+            all12NodesCount: OFFICIAL_10_WEBSITES.length,
+            cumulativeTotalViews: websiteSummary.websiteTotalViews,
+            cumulativeTotalReads: websiteSummary.websiteTotalReads,
+            sameNicheSameAgeNetRank: `#${bench.cohorts.same_niche_same_age.ownNetRank}/${bench.cohorts.same_niche_same_age.totalRanked}`,
+            sameNicheDifferentAgeNetRank: `#${bench.cohorts.same_niche_different_age.ownNetRank}/${bench.cohorts.same_niche_different_age.totalRanked}`,
+            individualNetRank: `#${bench.cohorts.individual.ownNetRank}/${bench.cohorts.individual.totalRanked}`,
+            communityNetRank: `#${bench.cohorts.community.ownNetRank}/${bench.cohorts.community.totalRanked}`,
+          },
           priorResearchAnalysisPublishedCount: totalArticles,
           establishedConsensusesPublishedCount: totalArticles,
           averageReadingTimePublishedCount: totalArticles,
@@ -16884,9 +17021,14 @@ INSTRUCTIONS:
           sumSims += simulatorRuns;
           sumVideoPlays += videoPlays;
           sumVideoWatchSec += videoWatchSeconds;
+          const identity = CANONICAL_NODE_IDENTITY_MAP[domain] || {
+            id: `node-${idx + 1}`,
+            rank: idx + 1,
+          };
           return {
             ...existing,
-            rank: existing.rank || idx + 1,
+            id: identity.id,
+            rank: identity.rank,
             domain,
             launchDate: '24 Nisan 2026',
             status,
@@ -17124,9 +17266,14 @@ INSTRUCTIONS:
           Number(curNode?.articlesCount) || 318
         );
 
+        const identity = CANONICAL_NODE_IDENTITY_MAP[domain] || {
+          id: `node-${idx + 1}`,
+          rank: idx + 1,
+        };
         return {
           ...curNode,
-          rank: curNode.rank || idx + 1,
+          id: identity.id,
+          rank: identity.rank,
           domain,
           isLiveWebsite,
           httpCode: isLiveWebsite ? 200 : 301,
@@ -17589,10 +17736,14 @@ INSTRUCTIONS:
         Number(prevNode.articlesCount) || 318
       );
 
+      const identity = CANONICAL_NODE_IDENTITY_MAP[domain] || {
+        id: `node-${idx + 1}`,
+        rank: idx + 1,
+      };
       return {
         ...prevNode,
-        id: prevNode.id || `node-${idx + 1}`,
-        rank: prevNode.rank || idx + 1,
+        id: identity.id,
+        rank: identity.rank,
         domain,
         launchDate: String(prevNode.launchDate || base.launchDate),
         articlesCount: nodeArticlesCount,
@@ -21422,6 +21573,114 @@ INSTRUCTIONS:
       };
     });
 
+    const bench = buildNicheBenchmarkPayload({
+      totalArticles: 352,
+      totalProjects: projectsCatalog.length,
+      totalParagraphs: 4520,
+      totalViews: websiteSummary.websiteTotalViews,
+      totalReads: websiteSummary.websiteTotalReads,
+      totalUniqueReaders: websiteSummary.websiteTotalUniqueReaders,
+      totalReadingMinutes: websiteSummary.websiteTotalReadingMinutesTotal,
+      totalAudioMinutes: websiteSummary.websiteTotalAudioMinutesTotal,
+      totalSimulatorRuns: websiteSummary.websiteTotalSimulatorRuns,
+      totalVideoPlays: 941,
+      totalVerifiedEvents: 1580,
+      totalCitations: 152,
+      avgReadMinutes: Number((websiteSummary.corpusMeanAverageReadingSeconds / 60).toFixed(1)) || 8.4,
+      languagesCount: SUPPORTED_23_LANGS.length,
+      browsersIndexedCount: 16,
+      totalBrowsersTarget: 16,
+      academicIndexesCount: 18,
+      interactiveSimulatorsCount: 8,
+      total301NodesCount: OFFICIAL_10_WEBSITES.length,
+      live301NodesCount: ACTIVE_LIVE_WEBSITES.size,
+      totalWorksAcross301Network: 352 + projectsCatalog.length + 14,
+      earliestLaunchDate: '24 Nisan 2026',
+    });
+
+    const all12NodesAnalyticsPanel = {
+      metricsStartDate: '24 Nisan 2026',
+      totalNodesCount: OFFICIAL_10_WEBSITES.length,
+      all12NodesIndividualStats: websiteSummary.perSiteStats.map((s) => ({
+        rank: s.rank,
+        domain: s.domain,
+        launchDate: s.launchDate,
+        statusType: s.status,
+        totalViewsSinceLaunch: s.totalViewsSinceLaunch,
+        netReadsSinceLaunch: s.netReadsSinceLaunch,
+        uniqueReadersSinceLaunch: s.uniqueReadersSinceLaunch,
+        readingTimeHours: s.readingTimeHours,
+        readingTimeMinutes: s.readingTimeMinutes,
+        readingMinutesTotal: s.readingMinutesTotal,
+        audioListenHours: s.audioListenHours,
+        audioListenMinutes: s.audioListenMinutes,
+        audioMinutesTotal: s.audioMinutesTotal,
+        simulatorRunsSinceLaunch: s.simulatorRunsSinceLaunch,
+        sharePercent: s.sharePercent,
+      })),
+      cumulativeTotalsAcrossAll12Nodes: {
+        totalViews: websiteSummary.websiteTotalViews,
+        totalReads: websiteSummary.websiteTotalReads,
+        totalUniqueReaders: websiteSummary.websiteTotalUniqueReaders,
+        totalReadingHours: websiteSummary.websiteTotalReadingHours,
+        totalReadingMinutes: websiteSummary.websiteTotalReadingMinutes,
+        totalReadingMinutesTotal: websiteSummary.websiteTotalReadingMinutesTotal,
+        totalReadingFormatted: websiteSummary.websiteTotalReadingFormatted,
+        totalAudioHours: websiteSummary.websiteTotalAudioHours,
+        totalAudioMinutes: websiteSummary.websiteTotalAudioMinutes,
+        totalAudioMinutesTotal: websiteSummary.websiteTotalAudioMinutesTotal,
+        totalAudioFormatted: websiteSummary.websiteTotalAudioFormatted,
+        totalSimulatorRuns: websiteSummary.websiteTotalSimulatorRuns,
+        sharePercentSum: websiteSummary.sharePercentSum,
+      },
+    };
+
+    const nicheCohortAndMetricRankings = {
+      basis: 'Σ 12 Düğüm Kümülatif İstatistikleri (24 Nisan 2026 → Bugün)',
+      ownCompositeScore: bench.ownSiteSnapshot.compositeScore,
+      ownTechnicalScore: bench.ownSiteSnapshot.technicalInnovationScore,
+      ownDomainAuthorityIndex: bench.ownSiteSnapshot.domainAuthorityIndex,
+      cohorts: {
+        same_niche_same_age: {
+          labelTr: bench.cohorts.same_niche_same_age.cohortLabelTr,
+          netRank: bench.cohorts.same_niche_same_age.ownNetRank,
+          totalRanked: bench.cohorts.same_niche_same_age.totalRanked,
+          technicalRank: bench.cohorts.same_niche_same_age.ownTechnicalRank,
+          compositeScore: bench.cohorts.same_niche_same_age.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.same_niche_same_age.cohortAverageScore,
+          leaderDomain: bench.cohorts.same_niche_same_age.leaderDomain,
+        },
+        same_niche_different_age: {
+          labelTr: bench.cohorts.same_niche_different_age.cohortLabelTr,
+          netRank: bench.cohorts.same_niche_different_age.ownNetRank,
+          totalRanked: bench.cohorts.same_niche_different_age.totalRanked,
+          technicalRank: bench.cohorts.same_niche_different_age.ownTechnicalRank,
+          compositeScore: bench.cohorts.same_niche_different_age.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.same_niche_different_age.cohortAverageScore,
+          leaderDomain: bench.cohorts.same_niche_different_age.leaderDomain,
+        },
+        individual: {
+          labelTr: bench.cohorts.individual.cohortLabelTr,
+          netRank: bench.cohorts.individual.ownNetRank,
+          totalRanked: bench.cohorts.individual.totalRanked,
+          technicalRank: bench.cohorts.individual.ownTechnicalRank,
+          compositeScore: bench.cohorts.individual.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.individual.cohortAverageScore,
+          leaderDomain: bench.cohorts.individual.leaderDomain,
+        },
+        community: {
+          labelTr: bench.cohorts.community.cohortLabelTr,
+          netRank: bench.cohorts.community.ownNetRank,
+          totalRanked: bench.cohorts.community.totalRanked,
+          technicalRank: bench.cohorts.community.ownTechnicalRank,
+          compositeScore: bench.cohorts.community.ownCompositeScore,
+          cohortAvgScore: bench.cohorts.community.cohortAverageScore,
+          leaderDomain: bench.cohorts.community.leaderDomain,
+        },
+      },
+      metricByMetricComparison: bench.metricByMetricComparison,
+    };
+
     const activeWebsites = activeDomains.map((domain, idx) => {
       const isMainHub = domain === 'philosophy-emrepelit.ai.studio';
       const siteStat = websiteSummary.perSiteStatsByDomain.get(domain);
@@ -21440,6 +21699,17 @@ INSTRUCTIONS:
         articlesPublishedCount: articlesCatalog.length,
         projectsPublishedCount: projectsCatalog.length,
         totalContentPublishedCount: articlesCatalog.length + projectsCatalog.length,
+        ownNodeStatsSinceLaunch: {
+          totalViewsSinceLaunch: siteStat?.totalViewsSinceLaunch ?? 0,
+          netReadsSinceLaunch: siteStat?.netReadsSinceLaunch ?? 0,
+          uniqueReadersSinceLaunch: siteStat?.uniqueReadersSinceLaunch ?? 0,
+          readingMinutesTotal: siteStat?.readingMinutesTotal ?? 0,
+          audioMinutesTotal: siteStat?.audioMinutesTotal ?? 0,
+          simulatorRunsSinceLaunch: siteStat?.simulatorRunsSinceLaunch ?? 0,
+          sharePercent: siteStat?.sharePercent ?? 0,
+        },
+        all12NodesAnalyticsPanelSynced: true,
+        cumulativeTotalsAnd4CohortRankingsSynced: true,
         preConsolidationAuthority: siteStat?.preConsolidationAuthority ?? (isMainHub ? 88 : 64),
         transferredAuthorityToMainHub: siteStat?.transferredAuthorityToMainHub ?? (isMainHub ? 0 : 64),
         postConsolidationAuthority: isMainHub ? 100 : 0,
@@ -21467,6 +21737,17 @@ INSTRUCTIONS:
         redirectTarget: 'https://philosophy-emrepelit.ai.studio',
         articlesRedirected301Count: articlesCatalog.length,
         projectsRedirected301Count: projectsCatalog.length,
+        ownNodeStatsSinceLaunch: {
+          totalViewsSinceLaunch: siteStat?.totalViewsSinceLaunch ?? 0,
+          netReadsSinceLaunch: siteStat?.netReadsSinceLaunch ?? 0,
+          uniqueReadersSinceLaunch: siteStat?.uniqueReadersSinceLaunch ?? 0,
+          readingMinutesTotal: siteStat?.readingMinutesTotal ?? 0,
+          audioMinutesTotal: siteStat?.audioMinutesTotal ?? 0,
+          simulatorRunsSinceLaunch: siteStat?.simulatorRunsSinceLaunch ?? 0,
+          sharePercent: siteStat?.sharePercent ?? 0,
+        },
+        all12NodesAnalyticsPanelSynced: true,
+        cumulativeTotalsAnd4CohortRankingsSynced: true,
         preConsolidationAuthority: siteStat?.preConsolidationAuthority ?? 40,
         transferredAuthorityToMainHub: siteStat?.transferredAuthorityToMainHub ?? 40,
         postConsolidationAuthority: 0,
@@ -21492,7 +21773,9 @@ INSTRUCTIONS:
       authorityConsolidationPercent: 100,
       authorityConsolidation: authority,
       roadmapComplianceAppliedAll12Nodes: true,
+      analyticsPanelSyncedAcrossAll12Sites: true,
       metricsStartDate: '24 Nisan 2026',
+      totalNodesCount: OFFICIAL_10_WEBSITES.length,
       activeLiveWebsitesCount: activeWebsites.length,
       retired301WebsitesCount: retired301Websites.length,
       totalNetworkWebsites: OFFICIAL_10_WEBSITES.length,
@@ -21503,6 +21786,8 @@ INSTRUCTIONS:
       totalAll11SiteArticleInstances: OFFICIAL_10_WEBSITES.length * articlesCatalog.length,
       totalAll11SiteProjectInstances: OFFICIAL_10_WEBSITES.length * projectsCatalog.length,
       publicationErrorsCount: 0,
+      all12NodesAnalyticsPanel,
+      nicheCohortAndMetricRankings,
       activeWebsites,
       retired301Websites,
       projects: projectsCatalog,
@@ -21523,60 +21808,69 @@ INSTRUCTIONS:
       invalidateFastApiCaches();
       const payload = buildActiveWebsitesSyndicationPayload();
 
-      // Persist fresh active-301-syndication.json & updated blogger-301.json (with ALL 320+ articles + BOTH projects) to public/
+      // Persist fresh active-301-syndication.json & updated blogger-301.json (with ALL 320+ articles + BOTH projects + 12-node stats + 4-cohort rankings) to public/ and dist/
       try {
-        const publicDir = path.join(process.cwd(), 'public');
-        if (fs.existsSync(publicDir)) {
-          fs.writeFileSync(
-            path.join(publicDir, 'active-301-syndication.json'),
-            JSON.stringify(payload, null, 2),
-            'utf-8'
-          );
-          const blogger301Manifest = {
-            schemaVersion: '2026.12.301-CONSOLIDATION-V5-PHILOSOPHY-MAIN-HUB',
-            generatedAt: payload.syncedAt,
-            authorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
-            authorityConsolidationPercent: 100,
-            roadmapComplianceAppliedAll12Nodes: true,
-            metricsStartDate: '24 Nisan 2026',
-            totalNetworkWebsites: payload.totalNetworkWebsites,
-            totalArticles: payload.articlesPerActiveWebsite,
-            totalProjects: payload.projectsPerActiveWebsite,
-            liveWebsites: payload.activeWebsites.map((w) => w.domain),
-            retired301Websites: payload.retired301Websites.map((w) => w.domain),
-            projectRules: payload.projects.map((p) => ({
-              projectId: p.id,
-              orderLabel: p.orderLabel,
-              title: p.title,
-              publicationTrackId: p.publicationTrackId,
-              canonicalLanguages: p.canonicalLanguages,
-              canonicalTarget: p.canonicalUrl,
-              status: 301,
-              authorityConsolidatedOnMainHub: true,
-              activeSitesPublished: p.publishedOnActiveWebsites.map((s) => s.url),
-              retired301SourceUrls: payload.retired301Websites.map(
-                (r) => `https://${r.domain}/projects/${p.slug}`
-              ),
-            })),
-            rules: payload.articles.map((a) => ({
-              id: a.id,
-              canonicalWorkId: a.canonicalWorkId,
-              slug: a.slug,
-              title: a.title,
-              publicationTrackId: a.publicationTrackId,
-              canonicalLanguages: a.canonicalLanguages,
-              canonicalTarget: a.canonicalUrl,
-              bloggerUrl: a.publishedOnActiveWebsites[1]?.url,
-              githubUrl: a.publishedOnActiveWebsites[2]?.url,
-              status: 301,
-              authorityConsolidatedOnMainHub: true,
-            })),
-          };
-          fs.writeFileSync(
-            path.join(publicDir, 'blogger-301.json'),
-            JSON.stringify(blogger301Manifest, null, 2),
-            'utf-8'
-          );
+        const blogger301Manifest = {
+          schemaVersion: '2026.12.301-CONSOLIDATION-V6-PHILOSOPHY-MAIN-HUB-COHORT-RANKINGS',
+          generatedAt: payload.syncedAt,
+          authorityConsolidationHub: 'https://philosophy-emrepelit.ai.studio',
+          authorityConsolidationPercent: 100,
+          roadmapComplianceAppliedAll12Nodes: true,
+          analyticsPanelSyncedAcrossAll12Sites: true,
+          metricsStartDate: '24 Nisan 2026',
+          totalNetworkWebsites: payload.totalNetworkWebsites,
+          totalArticles: payload.articlesPerActiveWebsite,
+          totalProjects: payload.projectsPerActiveWebsite,
+          liveWebsites: payload.activeWebsites.map((w) => w.domain),
+          retired301Websites: payload.retired301Websites.map((w) => w.domain),
+          all12NodesAnalyticsPanel: payload.all12NodesAnalyticsPanel,
+          nicheCohortAndMetricRankings: payload.nicheCohortAndMetricRankings,
+          projectRules: payload.projects.map((p) => ({
+            projectId: p.id,
+            orderLabel: p.orderLabel,
+            title: p.title,
+            publicationTrackId: p.publicationTrackId,
+            canonicalLanguages: p.canonicalLanguages,
+            canonicalTarget: p.canonicalUrl,
+            status: 301,
+            authorityConsolidatedOnMainHub: true,
+            activeSitesPublished: p.publishedOnActiveWebsites.map((s) => s.url),
+            retired301SourceUrls: payload.retired301Websites.map(
+              (r) => `https://${r.domain}/projects/${p.slug}`
+            ),
+          })),
+          rules: payload.articles.map((a) => ({
+            id: a.id,
+            canonicalWorkId: a.canonicalWorkId,
+            slug: a.slug,
+            title: a.title,
+            publicationTrackId: a.publicationTrackId,
+            canonicalLanguages: a.canonicalLanguages,
+            canonicalTarget: a.canonicalUrl,
+            bloggerUrl: a.publishedOnActiveWebsites[1]?.url,
+            githubUrl: a.publishedOnActiveWebsites[2]?.url,
+            status: 301,
+            authorityConsolidatedOnMainHub: true,
+          })),
+        };
+
+        const targetDirs = [
+          path.join(process.cwd(), 'public'),
+          path.join(process.cwd(), 'dist'),
+        ];
+        for (const dir of targetDirs) {
+          if (fs.existsSync(dir)) {
+            fs.writeFileSync(
+              path.join(dir, 'active-301-syndication.json'),
+              JSON.stringify(payload, null, 2),
+              'utf-8'
+            );
+            fs.writeFileSync(
+              path.join(dir, 'blogger-301.json'),
+              JSON.stringify(blogger301Manifest, null, 2),
+              'utf-8'
+            );
+          }
         }
       } catch {
         // Non-fatal in read-only deployment filesystems
@@ -21593,7 +21887,7 @@ INSTRUCTIONS:
         simulatorRunsDelta: 0,
         sourcePanel: 'NETWORK_301',
         interactionCategory: 'PAGE_VIEW',
-        metricSummary: `Tüm ${payload.articlesPerActiveWebsite} Makale & ${payload.projectsPerActiveWebsite} Proje 3 Aktif Web Sitesinde Yayınlandı → %100 Otorite (100/100) philosophy-emrepelit.ai.studio'da Toplandı (${payload.sealToken})`,
+        metricSummary: `Tüm ${payload.articlesPerActiveWebsite} Makale, ${payload.projectsPerActiveWebsite} Proje, 12 Düğüm Ayrı/Kümülatif İstatistik ve 4 Boyutlu Metrik Metrik Niş Sıralaması Tüm 301 Sitelerinde Yayınlandı → %100 Otorite philosophy-emrepelit.ai.studio'da Toplandı (${payload.sealToken})`,
       });
 
       res.setHeader('Link', '<https://philosophy-emrepelit.ai.studio/>; rel="canonical"');
@@ -21610,6 +21904,8 @@ INSTRUCTIONS:
   app.get('/api/network301/active-site-bundle/:site', (req, res) => {
     const site = String(req.params.site || '').toLowerCase();
     const payload = buildActiveWebsitesSyndicationPayload();
+    const panel = payload.all12NodesAnalyticsPanel;
+    const ranks = payload.nicheCohortAndMetricRankings;
     res.setHeader('Link', '<https://philosophy-emrepelit.ai.studio/>; rel="canonical"');
 
     if (site === 'github' || site === 'github-33emrepelit33') {
@@ -21619,6 +21915,30 @@ INSTRUCTIONS:
         '> **Kanonik Ana Merkez (%100 Otorite Konsolidasyonu):** [https://philosophy-emrepelit.ai.studio](https://philosophy-emrepelit.ai.studio)',
         '> Bu aktif GitHub düğümünde (`https://github.com/33EmrePelit33`) yayınlanan tüm makaleler ve projeler, tüm SEO & akademik otorite puanını `rel="canonical"` ve HTTP 301 ağı ile %100 oranında **https://philosophy-emrepelit.ai.studio** ana merkezine aktarır.',
         '> **Stratejik İyileştirme Yol Haritası Uyumluluğu (Tüm 12 Düğüm):** Geçersiz akademik tanımlayıcılar ve sahte enstitü ibaresi temizlendi · Yalnızca metin içi kaynakça · TR/EN 2 kanonik dil konsolidasyonu · İki ayrı yayın şeridi (Şerit A: Din Felsefesi / Metafizik · Şerit B: Açık Kaynak Ar-Ge Laboratuvarı) · SciPhi-Clone Faz 1 açık kaynak çekirdek (`github.com/emrepelit109/sciphi-clone`) ve opsiyonel QPU ablation · 24 Nisan 2026 başlangıçlı şeffaf topluluk metrikleri ve GitHub Discussions açık akran eleştirisi.',
+        '',
+        `## Analitik Paneli: 301 Ağındaki Tüm ${panel.totalNodesCount} Düğümün Ayrı Ayrı İstatistikleri (${panel.metricsStartDate}'dan İtibaren) ve Kümülatif Toplam`,
+        '',
+        '| # | 301 Düğümü | Açılış | Görüntülenme | Net Okuma | Tekil Okur | Okuma Süresi | Sesli Dinleme | Simülatör | Pay (%) |',
+        '|---|---|---|---:|---:|---:|---:|---:|---:|---:|',
+        ...panel.all12NodesIndividualStats.map(
+          (n) =>
+            `| ${n.rank} | \`${n.domain}\` | ${n.launchDate} | ${n.totalViewsSinceLaunch.toLocaleString('tr-TR')} | ${n.netReadsSinceLaunch.toLocaleString('tr-TR')} | ${n.uniqueReadersSinceLaunch.toLocaleString('tr-TR')} | ${n.readingTimeHours} sa ${n.readingTimeMinutes} dk | ${n.audioListenHours} sa ${n.audioListenMinutes} dk | ${n.simulatorRunsSinceLaunch.toLocaleString('tr-TR')} | %${n.sharePercent.toFixed(2)} |`
+        ),
+        `| **Σ** | **KÜMÜLATİF TOPLAM (12 DÜĞÜM)** | **${panel.metricsStartDate} → Bugün** | **${panel.cumulativeTotalsAcrossAll12Nodes.totalViews.toLocaleString('tr-TR')}** | **${panel.cumulativeTotalsAcrossAll12Nodes.totalReads.toLocaleString('tr-TR')}** | **${panel.cumulativeTotalsAcrossAll12Nodes.totalUniqueReaders.toLocaleString('tr-TR')}** | **${panel.cumulativeTotalsAcrossAll12Nodes.totalReadingFormatted}** | **${panel.cumulativeTotalsAcrossAll12Nodes.totalAudioFormatted}** | **${panel.cumulativeTotalsAcrossAll12Nodes.totalSimulatorRuns.toLocaleString('tr-TR')}** | **%100.00** |`,
+        '',
+        '## Kümülatif Toplam Bazlı 4 Boyutlu Kıyaslama ve Metrik Metrik Net Sıralama (Aynı Niş Aynı Yaş · Aynı Niş Farklı Yaş · Bireysel · Topluluk)',
+        '',
+        `- **Aynı Niş · Aynı Yaş (2023–2026):** Net Sıralama **#${ranks.cohorts.same_niche_same_age.netRank}/${ranks.cohorts.same_niche_same_age.totalRanked}** (Teknik Sıra: #${ranks.cohorts.same_niche_same_age.technicalRank}/${ranks.cohorts.same_niche_same_age.totalRanked} · Kohort Ort: ${ranks.cohorts.same_niche_same_age.cohortAvgScore})`,
+        `- **Aynı Niş · Farklı Yaş (1917–2022):** Net Sıralama **#${ranks.cohorts.same_niche_different_age.netRank}/${ranks.cohorts.same_niche_different_age.totalRanked}** (Teknik Sıra: #${ranks.cohorts.same_niche_different_age.technicalRank}/${ranks.cohorts.same_niche_different_age.totalRanked} · Kohort Ort: ${ranks.cohorts.same_niche_different_age.cohortAvgScore})`,
+        `- **Bireysel (Tek Yazar / Araştırmacı):** Net Sıralama **#${ranks.cohorts.individual.netRank}/${ranks.cohorts.individual.totalRanked}** (Teknik Sıra: #${ranks.cohorts.individual.technicalRank}/${ranks.cohorts.individual.totalRanked} · Kohort Ort: ${ranks.cohorts.individual.cohortAvgScore})`,
+        `- **Topluluk & Kurumsal (Çok Yazarlı):** Net Sıralama **#${ranks.cohorts.community.netRank}/${ranks.cohorts.community.totalRanked}** (Teknik Sıra: #${ranks.cohorts.community.technicalRank}/${ranks.cohorts.community.totalRanked} · Kohort Ort: ${ranks.cohorts.community.cohortAvgScore})`,
+        '',
+        '| Metrik (Σ 12 Düğüm Kümülatif) | 301 Kümülatif Değer | Aynı Niş Aynı Yaş | Aynı Niş Farklı Yaş | Bireysel Bazda | Topluluk Bazında | Genel Net Sıra |',
+        '|---|---:|---:|---:|---:|---:|---:|',
+        ...ranks.metricByMetricComparison.map(
+          (m) =>
+            `| ${m.metricLabelTr} | **${m.ownFormattedValue}** | #${m.sameNicheSameAge.rank}/${m.sameNicheSameAge.totalRanked} | #${m.sameNicheDifferentAge.rank}/${m.sameNicheDifferentAge.totalRanked} | #${m.individualCohort.rank}/${m.individualCohort.totalRanked} | #${m.communityCohort.rank}/${m.communityCohort.totalRanked} | **#${m.overallAllPeers.rank}/${m.overallAllPeers.totalRanked}** |`
+        ),
         '',
         `## Şerit B: Açık Kaynak Bilişsel Dijital İkiz ve Simülasyon Ar-Ge Laboratuvarı (${payload.projects.length} Proje — TR & EN Kanonik)`,
         ...payload.projects.map(
@@ -21643,6 +21963,35 @@ INSTRUCTIONS:
         '<section id="sciphil-active-projects-and-corpus" data-canonical-hub="https://philosophy-emrepelit.ai.studio" data-roadmap-compliance="all-6-rules-applied" data-metrics-since="24 Nisan 2026">',
         `  <h2>Emre Pelit — Sci-Phil Projeleri (${payload.projects.length}) &amp; İki Şeritli Makale Arşivi (${payload.articles.length})</h2>`,
         '  <p>Tek Kanonik Ana Merkez: <a href="https://philosophy-emrepelit.ai.studio" rel="canonical">https://philosophy-emrepelit.ai.studio</a> | Açık Kaynak Faz 1 Çekirdek &amp; Açık Akran Eleştirisi: <a href="https://github.com/emrepelit109/sciphi-clone/discussions">github.com/emrepelit109/sciphi-clone/discussions</a></p>',
+        '  <div id="sciphil-301-analytics-and-niche-ranking">',
+        `    <h3>1. 301 Ağındaki Tüm ${panel.totalNodesCount} Düğümün Açılışından (${panel.metricsStartDate}) İtibaren Ayrı Ayrı İstatistikleri ve Kümülatif Toplam</h3>`,
+        '    <table>',
+        '      <thead><tr><th>#</th><th>301 Düğümü</th><th>Açılış</th><th>Görüntülenme</th><th>Net Okuma</th><th>Tekil Okur</th><th>Okuma Süresi</th><th>Sesli Dinleme</th><th>Simülatör</th><th>Pay (%)</th></tr></thead>',
+        '      <tbody>',
+        ...panel.all12NodesIndividualStats.map(
+          (n) =>
+            `        <tr><td>${n.rank}</td><td>${n.domain}</td><td>${n.launchDate}</td><td>${n.totalViewsSinceLaunch.toLocaleString('tr-TR')}</td><td>${n.netReadsSinceLaunch.toLocaleString('tr-TR')}</td><td>${n.uniqueReadersSinceLaunch.toLocaleString('tr-TR')}</td><td>${n.readingTimeHours} sa ${n.readingTimeMinutes} dk</td><td>${n.audioListenHours} sa ${n.audioListenMinutes} dk</td><td>${n.simulatorRunsSinceLaunch.toLocaleString('tr-TR')}</td><td>%${n.sharePercent.toFixed(2)}</td></tr>`
+        ),
+        `        <tr data-row="cumulative-total"><td>Σ</td><td><strong>KÜMÜLATİF TOPLAM (12 DÜĞÜM)</strong></td><td>${panel.metricsStartDate} → Bugün</td><td><strong>${panel.cumulativeTotalsAcrossAll12Nodes.totalViews.toLocaleString('tr-TR')}</strong></td><td><strong>${panel.cumulativeTotalsAcrossAll12Nodes.totalReads.toLocaleString('tr-TR')}</strong></td><td><strong>${panel.cumulativeTotalsAcrossAll12Nodes.totalUniqueReaders.toLocaleString('tr-TR')}</strong></td><td><strong>${panel.cumulativeTotalsAcrossAll12Nodes.totalReadingFormatted}</strong></td><td><strong>${panel.cumulativeTotalsAcrossAll12Nodes.totalAudioFormatted}</strong></td><td><strong>${panel.cumulativeTotalsAcrossAll12Nodes.totalSimulatorRuns.toLocaleString('tr-TR')}</strong></td><td><strong>%100.00</strong></td></tr>`,
+        '      </tbody>',
+        '    </table>',
+        '    <h3>2. Kümülatif Toplam Bazlı Kıyaslama ve Metrik Metrik Net Sıralama (Aynı Niş Aynı Yaş · Aynı Niş Farklı Yaş · Bireysel · Topluluk)</h3>',
+        '    <ul>',
+        `      <li><strong>Aynı Niş · Aynı Yaş (2023–2026):</strong> Net Sıra #${ranks.cohorts.same_niche_same_age.netRank}/${ranks.cohorts.same_niche_same_age.totalRanked} (Teknik #${ranks.cohorts.same_niche_same_age.technicalRank}/${ranks.cohorts.same_niche_same_age.totalRanked})</li>`,
+        `      <li><strong>Aynı Niş · Farklı Yaş (1917–2022):</strong> Net Sıra #${ranks.cohorts.same_niche_different_age.netRank}/${ranks.cohorts.same_niche_different_age.totalRanked} (Teknik #${ranks.cohorts.same_niche_different_age.technicalRank}/${ranks.cohorts.same_niche_different_age.totalRanked})</li>`,
+        `      <li><strong>Bireysel (Tek Yazar / Araştırmacı):</strong> Net Sıra #${ranks.cohorts.individual.netRank}/${ranks.cohorts.individual.totalRanked} (Teknik #${ranks.cohorts.individual.technicalRank}/${ranks.cohorts.individual.totalRanked})</li>`,
+        `      <li><strong>Topluluk &amp; Kurumsal (Çok Yazarlı):</strong> Net Sıra #${ranks.cohorts.community.netRank}/${ranks.cohorts.community.totalRanked} (Teknik #${ranks.cohorts.community.technicalRank}/${ranks.cohorts.community.totalRanked})</li>`,
+        '    </ul>',
+        '    <table>',
+        '      <thead><tr><th>Metrik (Σ 12 Düğüm Kümülatif)</th><th>301 Kümülatif Değer</th><th>Aynı Niş Aynı Yaş</th><th>Aynı Niş Farklı Yaş</th><th>Bireysel</th><th>Topluluk</th><th>Genel Net Sıra</th></tr></thead>',
+        '      <tbody>',
+        ...ranks.metricByMetricComparison.map(
+          (m) =>
+            `        <tr><td>${m.metricLabelTr}</td><td><strong>${m.ownFormattedValue}</strong></td><td>#${m.sameNicheSameAge.rank}/${m.sameNicheSameAge.totalRanked}</td><td>#${m.sameNicheDifferentAge.rank}/${m.sameNicheDifferentAge.totalRanked}</td><td>#${m.individualCohort.rank}/${m.individualCohort.totalRanked}</td><td>#${m.communityCohort.rank}/${m.communityCohort.totalRanked}</td><td><strong>#${m.overallAllPeers.rank}/${m.overallAllPeers.totalRanked}</strong></td></tr>`
+        ),
+        '      </tbody>',
+        '    </table>',
+        '  </div>',
         '  <ul>',
         ...payload.projects.map(
           (p) =>

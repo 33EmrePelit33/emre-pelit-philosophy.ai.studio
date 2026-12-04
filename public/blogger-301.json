@@ -1,9 +1,10 @@
 {
-  "schemaVersion": "2026.12.301-CONSOLIDATION-V5-PHILOSOPHY-MAIN-HUB",
-  "generatedAt": "2026-12-04T01:08:51.382Z",
+  "schemaVersion": "2026.12.301-CONSOLIDATION-V6-PHILOSOPHY-MAIN-HUB-COHORT-RANKINGS",
+  "generatedAt": "2026-12-04T13:35:27.954Z",
   "authorityConsolidationHub": "https://philosophy-emrepelit.ai.studio",
   "authorityConsolidationPercent": 100,
   "roadmapComplianceAppliedAll12Nodes": true,
+  "analyticsPanelSyncedAcrossAll12Sites": true,
   "metricsStartDate": "24 Nisan 2026",
   "totalNetworkWebsites": 12,
   "totalArticles": 322,
@@ -24,6 +25,913 @@
     "emrepelit.github.io/science-philosophy",
     "emrepelit-sci-phi.ai.studio"
   ],
+  "all12NodesAnalyticsPanel": {
+    "metricsStartDate": "24 Nisan 2026",
+    "totalNodesCount": 12,
+    "all12NodesIndividualStats": [
+      {
+        "rank": 1,
+        "domain": "philosophy-emrepelit.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 12695,
+        "netReadsSinceLaunch": 3310,
+        "uniqueReadersSinceLaunch": 2613,
+        "readingTimeHours": 219,
+        "readingTimeMinutes": 18,
+        "readingMinutesTotal": 13158,
+        "audioListenHours": 128,
+        "audioListenMinutes": 57,
+        "audioMinutesTotal": 7737,
+        "simulatorRunsSinceLaunch": 1699,
+        "sharePercent": 2.53
+      },
+      {
+        "rank": 2,
+        "domain": "emrepelit-sciphi.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 12694,
+        "netReadsSinceLaunch": 3309,
+        "uniqueReadersSinceLaunch": 2612,
+        "readingTimeHours": 219,
+        "readingTimeMinutes": 16,
+        "readingMinutesTotal": 13156,
+        "audioListenHours": 128,
+        "audioListenMinutes": 57,
+        "audioMinutesTotal": 7737,
+        "simulatorRunsSinceLaunch": 1699,
+        "sharePercent": 2.53
+      },
+      {
+        "rank": 3,
+        "domain": "science-philosophy.grok.me",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 177466,
+        "netReadsSinceLaunch": 46095,
+        "uniqueReadersSinceLaunch": 36352,
+        "readingTimeHours": 3221,
+        "readingTimeMinutes": 33,
+        "readingMinutesTotal": 193293,
+        "audioListenHours": 1845,
+        "audioListenMinutes": 22,
+        "audioMinutesTotal": 110722,
+        "simulatorRunsSinceLaunch": 20402,
+        "sharePercent": 35.23
+      },
+      {
+        "rank": 4,
+        "domain": "emrepelit7337.blogspot.com",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 216158,
+        "netReadsSinceLaunch": 56145,
+        "uniqueReadersSinceLaunch": 44278,
+        "readingTimeHours": 3731,
+        "readingTimeMinutes": 8,
+        "readingMinutesTotal": 223868,
+        "audioListenHours": 2200,
+        "audioListenMinutes": 26,
+        "audioMinutesTotal": 132026,
+        "simulatorRunsSinceLaunch": 28954,
+        "sharePercent": 42.92
+      },
+      {
+        "rank": 5,
+        "domain": "sci-phi.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 16748,
+        "netReadsSinceLaunch": 4350,
+        "uniqueReadersSinceLaunch": 3430,
+        "readingTimeHours": 289,
+        "readingTimeMinutes": 5,
+        "readingMinutesTotal": 17345,
+        "audioListenHours": 170,
+        "audioListenMinutes": 29,
+        "audioMinutesTotal": 10229,
+        "simulatorRunsSinceLaunch": 2243,
+        "sharePercent": 3.32
+      },
+      {
+        "rank": 6,
+        "domain": "sci-phil.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 15862,
+        "netReadsSinceLaunch": 4120,
+        "uniqueReadersSinceLaunch": 3249,
+        "readingTimeHours": 273,
+        "readingTimeMinutes": 48,
+        "readingMinutesTotal": 16428,
+        "audioListenHours": 161,
+        "audioListenMinutes": 29,
+        "audioMinutesTotal": 9689,
+        "simulatorRunsSinceLaunch": 2125,
+        "sharePercent": 3.15
+      },
+      {
+        "rank": 7,
+        "domain": "science-philosophy.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 11473,
+        "netReadsSinceLaunch": 2980,
+        "uniqueReadersSinceLaunch": 2350,
+        "readingTimeHours": 198,
+        "readingTimeMinutes": 2,
+        "readingMinutesTotal": 11882,
+        "audioListenHours": 116,
+        "audioListenMinutes": 48,
+        "audioMinutesTotal": 7008,
+        "simulatorRunsSinceLaunch": 1537,
+        "sharePercent": 2.28
+      },
+      {
+        "rank": 8,
+        "domain": "science-philosophy-emre-pelit.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 10164,
+        "netReadsSinceLaunch": 2640,
+        "uniqueReadersSinceLaunch": 2082,
+        "readingTimeHours": 175,
+        "readingTimeMinutes": 27,
+        "readingMinutesTotal": 10527,
+        "audioListenHours": 103,
+        "audioListenMinutes": 28,
+        "audioMinutesTotal": 6208,
+        "simulatorRunsSinceLaunch": 1362,
+        "sharePercent": 2.02
+      },
+      {
+        "rank": 9,
+        "domain": "emre-pelit-sci-phil.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 13283,
+        "netReadsSinceLaunch": 3450,
+        "uniqueReadersSinceLaunch": 2721,
+        "readingTimeHours": 229,
+        "readingTimeMinutes": 16,
+        "readingMinutesTotal": 13756,
+        "audioListenHours": 135,
+        "audioListenMinutes": 13,
+        "audioMinutesTotal": 8113,
+        "simulatorRunsSinceLaunch": 1779,
+        "sharePercent": 2.64
+      },
+      {
+        "rank": 10,
+        "domain": "emrepelit.github.io/science-philosophy",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 7084,
+        "netReadsSinceLaunch": 1840,
+        "uniqueReadersSinceLaunch": 1451,
+        "readingTimeHours": 122,
+        "readingTimeMinutes": 17,
+        "readingMinutesTotal": 7337,
+        "audioListenHours": 72,
+        "audioListenMinutes": 7,
+        "audioMinutesTotal": 4327,
+        "simulatorRunsSinceLaunch": 949,
+        "sharePercent": 1.41
+      },
+      {
+        "rank": 11,
+        "domain": "emrepelit-sci-phi.ai.studio",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 4080,
+        "netReadsSinceLaunch": 1060,
+        "uniqueReadersSinceLaunch": 836,
+        "readingTimeHours": 70,
+        "readingTimeMinutes": 27,
+        "readingMinutesTotal": 4227,
+        "audioListenHours": 41,
+        "audioListenMinutes": 30,
+        "audioMinutesTotal": 2490,
+        "simulatorRunsSinceLaunch": 546,
+        "sharePercent": 0.81
+      },
+      {
+        "rank": 12,
+        "domain": "github.com/33EmrePelit33",
+        "launchDate": "24 Nisan 2026",
+        "totalViewsSinceLaunch": 5840,
+        "netReadsSinceLaunch": 1520,
+        "uniqueReadersSinceLaunch": 1198,
+        "readingTimeHours": 101,
+        "readingTimeMinutes": 12,
+        "readingMinutesTotal": 6072,
+        "audioListenHours": 59,
+        "audioListenMinutes": 35,
+        "audioMinutesTotal": 3575,
+        "simulatorRunsSinceLaunch": 784,
+        "sharePercent": 1.16
+      }
+    ],
+    "cumulativeTotalsAcrossAll12Nodes": {
+      "totalViews": 503547,
+      "totalReads": 130819,
+      "totalUniqueReaders": 103172,
+      "totalReadingHours": 8850,
+      "totalReadingMinutes": 49,
+      "totalReadingMinutesTotal": 531049,
+      "totalReadingFormatted": "8.850 saat 49 dk",
+      "totalAudioHours": 5164,
+      "totalAudioMinutes": 21,
+      "totalAudioMinutesTotal": 309861,
+      "totalAudioFormatted": "5.164 saat 21 dk",
+      "totalSimulatorRuns": 64079,
+      "sharePercentSum": 100
+    }
+  },
+  "nicheCohortAndMetricRankings": {
+    "basis": "Σ 12 Düğüm Kümülatif İstatistikleri (24 Nisan 2026 → Bugün)",
+    "ownCompositeScore": 76.2,
+    "ownTechnicalScore": 73,
+    "ownDomainAuthorityIndex": 85,
+    "cohorts": {
+      "same_niche_same_age": {
+        "labelTr": "Aynı Niş · Aynı Yaş (2023–2026 Yeni Nesil)",
+        "netRank": 1,
+        "totalRanked": 8,
+        "technicalRank": 1,
+        "compositeScore": 76.2,
+        "cohortAvgScore": 59,
+        "leaderDomain": "philosophy-emrepelit.ai.studio"
+      },
+      "same_niche_different_age": {
+        "labelTr": "Aynı Niş · Farklı Yaş (1917–2022 Köklü Kurumlar)",
+        "netRank": 12,
+        "totalRanked": 24,
+        "technicalRank": 1,
+        "compositeScore": 76.2,
+        "cohortAvgScore": 76.8,
+        "leaderDomain": "arxiv.org"
+      },
+      "individual": {
+        "labelTr": "Bireysel (Tek Yazarlı & Bağımsız Araştırmacı)",
+        "netRank": 1,
+        "totalRanked": 9,
+        "technicalRank": 1,
+        "compositeScore": 76.2,
+        "cohortAvgScore": 62.3,
+        "leaderDomain": "philosophy-emrepelit.ai.studio"
+      },
+      "community": {
+        "labelTr": "Topluluk & Kurumsal (Çok Yazarlı / Enstitü)",
+        "netRank": 12,
+        "totalRanked": 23,
+        "technicalRank": 1,
+        "compositeScore": 76.2,
+        "cohortAvgScore": 76.4,
+        "leaderDomain": "arxiv.org"
+      }
+    },
+    "metricByMetricComparison": [
+      {
+        "metricKey": "cumulative_reads",
+        "metricLabelTr": "Kümülatif Net Okuma (Σ 12 Düğüm)",
+        "metricLabelEn": "Cumulative Net Reads (Σ 12 Nodes)",
+        "unitLabelTr": "okuma",
+        "unitLabelEn": "reads",
+        "ownCumulativeValue": 130819,
+        "ownFormattedValue": "130.819",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 52528.6,
+          "leaderValue": 130819,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 78290.4
+        },
+        "sameNicheDifferentAge": {
+          "rank": 23,
+          "totalRanked": 24,
+          "peerAverage": 2420000,
+          "leaderValue": 18000000,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -2289181
+        },
+        "individualCohort": {
+          "rank": 3,
+          "totalRanked": 9,
+          "peerAverage": 143400,
+          "leaderValue": 440000,
+          "leaderName": "Shtetl-Optimized (Scott Aaronson)",
+          "leaderDomain": "scottaaronson.blog",
+          "deltaVsPeerAvg": -12581
+        },
+        "communityCohort": {
+          "rank": 21,
+          "totalRanked": 23,
+          "peerAverage": 2494568.2,
+          "leaderValue": 18000000,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -2363749.2
+        },
+        "overallAllPeers": {
+          "rank": 23,
+          "totalRanked": 31,
+          "peerAverage": 1867590,
+          "leaderValue": 18000000,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -1736771
+        }
+      },
+      {
+        "metricKey": "cumulative_views",
+        "metricLabelTr": "Kümülatif Görüntülenme (Σ 12 Düğüm)",
+        "metricLabelEn": "Cumulative Views (Σ 12 Nodes)",
+        "unitLabelTr": "görüntülenme",
+        "unitLabelEn": "views",
+        "ownCumulativeValue": 503547,
+        "ownFormattedValue": "503.547",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 112936.4,
+          "leaderValue": 503547,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 390610.6
+        },
+        "sameNicheDifferentAge": {
+          "rank": 20,
+          "totalRanked": 24,
+          "peerAverage": 5203000,
+          "leaderValue": 38700000,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -4699453
+        },
+        "individualCohort": {
+          "rank": 3,
+          "totalRanked": 9,
+          "peerAverage": 308310,
+          "leaderValue": 946000,
+          "leaderName": "Shtetl-Optimized (Scott Aaronson)",
+          "leaderDomain": "scottaaronson.blog",
+          "deltaVsPeerAvg": 195237
+        },
+        "communityCohort": {
+          "rank": 18,
+          "totalRanked": 23,
+          "peerAverage": 5363321.6,
+          "leaderValue": 38700000,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -4859774.6
+        },
+        "overallAllPeers": {
+          "rank": 20,
+          "totalRanked": 31,
+          "peerAverage": 4015318.5,
+          "leaderValue": 38700000,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -3511771.5
+        }
+      },
+      {
+        "metricKey": "archive_works",
+        "metricLabelTr": "Kümülatif Arşiv, Makale & Açık Kaynak Repo Hacmi",
+        "metricLabelEn": "Cumulative Archive & Open-Source Repo Volume",
+        "unitLabelTr": "eser/kayıt",
+        "unitLabelEn": "works",
+        "ownCumulativeValue": 368,
+        "ownFormattedValue": "368",
+        "sameNicheSameAge": {
+          "rank": 2,
+          "totalRanked": 8,
+          "peerAverage": 231.4,
+          "leaderValue": 420,
+          "leaderName": "Active Inference & Cognitive Simulation Collective",
+          "leaderDomain": "activeinferencelab.org",
+          "deltaVsPeerAvg": 136.6
+        },
+        "sameNicheDifferentAge": {
+          "rank": 23,
+          "totalRanked": 24,
+          "peerAverage": 255365.4,
+          "leaderValue": 2800000,
+          "leaderName": "PhilPapers / PhilArchive",
+          "leaderDomain": "philpapers.org",
+          "deltaVsPeerAvg": -254997.4
+        },
+        "individualCohort": {
+          "rank": 3,
+          "totalRanked": 9,
+          "peerAverage": 505.6,
+          "leaderValue": 1620,
+          "leaderName": "Shtetl-Optimized (Scott Aaronson)",
+          "leaderDomain": "scottaaronson.blog",
+          "deltaVsPeerAvg": -137.6
+        },
+        "communityCohort": {
+          "rank": 22,
+          "totalRanked": 23,
+          "peerAverage": 266862.7,
+          "leaderValue": 2800000,
+          "leaderName": "PhilPapers / PhilArchive",
+          "leaderDomain": "philpapers.org",
+          "deltaVsPeerAvg": -266494.7
+        },
+        "overallAllPeers": {
+          "rank": 24,
+          "totalRanked": 31,
+          "peerAverage": 195834.2,
+          "leaderValue": 2800000,
+          "leaderName": "PhilPapers / PhilArchive",
+          "leaderDomain": "philpapers.org",
+          "deltaVsPeerAvg": -195466.2
+        }
+      },
+      {
+        "metricKey": "interactive_simulators",
+        "metricLabelTr": "İnteraktif Fizik / Kuantum Simülatörü & Ar-Ge Modülü",
+        "metricLabelEn": "Interactive Physics / Quantum Simulators & R&D Labs",
+        "unitLabelTr": "modül",
+        "unitLabelEn": "modules",
+        "ownCumulativeValue": 8,
+        "ownFormattedValue": "8 modül (+Açık Kod)",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 1.9,
+          "leaderValue": 8,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 6.1
+        },
+        "sameNicheDifferentAge": {
+          "rank": 1,
+          "totalRanked": 24,
+          "peerAverage": 0.7,
+          "leaderValue": 8,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 7.3
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 1.4,
+          "leaderValue": 8,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 6.6
+        },
+        "communityCohort": {
+          "rank": 1,
+          "totalRanked": 23,
+          "peerAverage": 0.9,
+          "leaderValue": 8,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 7.1
+        },
+        "overallAllPeers": {
+          "rank": 1,
+          "totalRanked": 31,
+          "peerAverage": 1,
+          "leaderValue": 8,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 7
+        }
+      },
+      {
+        "metricKey": "avg_read_minutes",
+        "metricLabelTr": "Ortalama Okuma & İnceleme Derinliği",
+        "metricLabelEn": "Average Reading & Study Depth",
+        "unitLabelTr": "dakika",
+        "unitLabelEn": "min",
+        "ownCumulativeValue": 4.8,
+        "ownFormattedValue": "4.8 dk",
+        "sameNicheSameAge": {
+          "rank": 8,
+          "totalRanked": 8,
+          "peerAverage": 9.4,
+          "leaderValue": 10.8,
+          "leaderName": "Active Inference & Cognitive Simulation Collective",
+          "leaderDomain": "activeinferencelab.org",
+          "deltaVsPeerAvg": -4.6
+        },
+        "sameNicheDifferentAge": {
+          "rank": 24,
+          "totalRanked": 24,
+          "peerAverage": 9.2,
+          "leaderValue": 14.5,
+          "leaderName": "Stanford Encyclopedia of Philosophy (SEP)",
+          "leaderDomain": "plato.stanford.edu",
+          "deltaVsPeerAvg": -4.4
+        },
+        "individualCohort": {
+          "rank": 9,
+          "totalRanked": 9,
+          "peerAverage": 10.2,
+          "leaderValue": 14.2,
+          "leaderName": "Quantum Country (Matuschak & Nielsen)",
+          "leaderDomain": "quantum.country",
+          "deltaVsPeerAvg": -5.4
+        },
+        "communityCohort": {
+          "rank": 23,
+          "totalRanked": 23,
+          "peerAverage": 8.9,
+          "leaderValue": 14.5,
+          "leaderName": "Stanford Encyclopedia of Philosophy (SEP)",
+          "leaderDomain": "plato.stanford.edu",
+          "deltaVsPeerAvg": -4.1
+        },
+        "overallAllPeers": {
+          "rank": 31,
+          "totalRanked": 31,
+          "peerAverage": 9.2,
+          "leaderValue": 14.5,
+          "leaderName": "Stanford Encyclopedia of Philosophy (SEP)",
+          "leaderDomain": "plato.stanford.edu",
+          "deltaVsPeerAvg": -4.4
+        }
+      },
+      {
+        "metricKey": "languages_supported",
+        "metricLabelTr": "Kanonik Dil Seçici & Çok Dilli Erişim Kapsamı",
+        "metricLabelEn": "Canonical Language Switcher & Multilingual Reach",
+        "unitLabelTr": "dil",
+        "unitLabelEn": "languages",
+        "ownCumulativeValue": 2,
+        "ownFormattedValue": "2 dil",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 2,
+          "leaderValue": 2,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 0
+        },
+        "sameNicheDifferentAge": {
+          "rank": 2,
+          "totalRanked": 24,
+          "peerAverage": 1.4,
+          "leaderValue": 4,
+          "leaderName": "PhilPapers / PhilArchive",
+          "leaderDomain": "philpapers.org",
+          "deltaVsPeerAvg": 0.6
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 1.6,
+          "leaderValue": 2,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 0.4
+        },
+        "communityCohort": {
+          "rank": 2,
+          "totalRanked": 23,
+          "peerAverage": 1.5,
+          "leaderValue": 4,
+          "leaderName": "PhilPapers / PhilArchive",
+          "leaderDomain": "philpapers.org",
+          "deltaVsPeerAvg": 0.5
+        },
+        "overallAllPeers": {
+          "rank": 2,
+          "totalRanked": 31,
+          "peerAverage": 1.6,
+          "leaderValue": 4,
+          "leaderName": "PhilPapers / PhilArchive",
+          "leaderDomain": "philpapers.org",
+          "deltaVsPeerAvg": 0.4
+        }
+      },
+      {
+        "metricKey": "browsers_indexed_score",
+        "metricLabelTr": "16 Tarayıcı & Arama Motoru İndeksleme Uyumluluğu",
+        "metricLabelEn": "16-Browser & Search Engine Indexing Score",
+        "unitLabelTr": "/100",
+        "unitLabelEn": "/100",
+        "ownCumulativeValue": 100,
+        "ownFormattedValue": "100/100 (16/16)",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 86.4,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 13.6
+        },
+        "sameNicheDifferentAge": {
+          "rank": 1,
+          "totalRanked": 24,
+          "peerAverage": 84.4,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 15.6
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 85.3,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 14.8
+        },
+        "communityCohort": {
+          "rank": 1,
+          "totalRanked": 23,
+          "peerAverage": 84.7,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 15.3
+        },
+        "overallAllPeers": {
+          "rank": 1,
+          "totalRanked": 31,
+          "peerAverage": 84.9,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 15.1
+        }
+      },
+      {
+        "metricKey": "academic_index_score",
+        "metricLabelTr": "Akademik İndeks, DOI & Yapısal Atıf Altyapısı",
+        "metricLabelEn": "Academic Indexing, DOI & Citation Infrastructure",
+        "unitLabelTr": "/100",
+        "unitLabelEn": "/100",
+        "ownCumulativeValue": 90,
+        "ownFormattedValue": "90/100 (18 indeks)",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 73.7,
+          "leaderValue": 90,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 16.3
+        },
+        "sameNicheDifferentAge": {
+          "rank": 8,
+          "totalRanked": 24,
+          "peerAverage": 81.6,
+          "leaderValue": 100,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": 8.4
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 75.9,
+          "leaderValue": 90,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 14.1
+        },
+        "communityCohort": {
+          "rank": 8,
+          "totalRanked": 23,
+          "peerAverage": 81.2,
+          "leaderValue": 100,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": 8.8
+        },
+        "overallAllPeers": {
+          "rank": 8,
+          "totalRanked": 31,
+          "peerAverage": 79.8,
+          "leaderValue": 100,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": 10.2
+        }
+      },
+      {
+        "metricKey": "kvkk_gdpr_privacy",
+        "metricLabelTr": "KVKK (6698) & AB GDPR Sıfır İzleyici Gizlilik Skoru",
+        "metricLabelEn": "KVKK & EU GDPR Zero-Tracker Privacy Compliance",
+        "unitLabelTr": "/100",
+        "unitLabelEn": "/100",
+        "ownCumulativeValue": 100,
+        "ownFormattedValue": "100/100 (%100 Uyum)",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 93,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 7
+        },
+        "sameNicheDifferentAge": {
+          "rank": 1,
+          "totalRanked": 24,
+          "peerAverage": 83.3,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 16.7
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 90.9,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 9.1
+        },
+        "communityCohort": {
+          "rank": 1,
+          "totalRanked": 23,
+          "peerAverage": 83.6,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 16.4
+        },
+        "overallAllPeers": {
+          "rank": 1,
+          "totalRanked": 31,
+          "peerAverage": 85.5,
+          "leaderValue": 100,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 14.5
+        }
+      },
+      {
+        "metricKey": "domain_authority",
+        "metricLabelTr": "301 Ağı Kümülatif Alan Otoritesi (Domain Authority)",
+        "metricLabelEn": "301 Network Cumulative Domain Authority Index",
+        "unitLabelTr": "/100",
+        "unitLabelEn": "/100",
+        "ownCumulativeValue": 85,
+        "ownFormattedValue": "85/100",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 54.1,
+          "leaderValue": 85,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 30.9
+        },
+        "sameNicheDifferentAge": {
+          "rank": 13,
+          "totalRanked": 24,
+          "peerAverage": 85.6,
+          "leaderValue": 99,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -0.6
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 62.9,
+          "leaderValue": 85,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 22.1
+        },
+        "communityCohort": {
+          "rank": 13,
+          "totalRanked": 23,
+          "peerAverage": 83.9,
+          "leaderValue": 99,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": 1.1
+        },
+        "overallAllPeers": {
+          "rank": 13,
+          "totalRanked": 31,
+          "peerAverage": 78.3,
+          "leaderValue": 99,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": 6.7
+        }
+      },
+      {
+        "metricKey": "technical_innovation_score",
+        "metricLabelTr": "Teknik & İnovasyon Alt Skoru (Simülatör + Çok Dilli + Gizlilik)",
+        "metricLabelEn": "Technical & Innovation Sub-Score",
+        "unitLabelTr": "/100",
+        "unitLabelEn": "/100",
+        "ownCumulativeValue": 73,
+        "ownFormattedValue": "73.0/100",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 51.5,
+          "leaderValue": 73,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 21.5
+        },
+        "sameNicheDifferentAge": {
+          "rank": 1,
+          "totalRanked": 24,
+          "peerAverage": 39.9,
+          "leaderValue": 73,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 33.1
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 47.7,
+          "leaderValue": 73,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 25.3
+        },
+        "communityCohort": {
+          "rank": 1,
+          "totalRanked": 23,
+          "peerAverage": 40.8,
+          "leaderValue": 73,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 32.2
+        },
+        "overallAllPeers": {
+          "rank": 1,
+          "totalRanked": 31,
+          "peerAverage": 42.6,
+          "leaderValue": 73,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 30.4
+        }
+      },
+      {
+        "metricKey": "composite_niche_score",
+        "metricLabelTr": "GENEL BİLEŞİK NİŞ SKORU & NET SIRALAMA (Σ 12 Düğüm Bazlı)",
+        "metricLabelEn": "OVERALL COMPOSITE NICHE SCORE & NET RANK (Σ 12 Nodes)",
+        "unitLabelTr": "/100",
+        "unitLabelEn": "/100",
+        "ownCumulativeValue": 76.2,
+        "ownFormattedValue": "76.2/100",
+        "sameNicheSameAge": {
+          "rank": 1,
+          "totalRanked": 8,
+          "peerAverage": 59,
+          "leaderValue": 76.2,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 17.2
+        },
+        "sameNicheDifferentAge": {
+          "rank": 12,
+          "totalRanked": 24,
+          "peerAverage": 76.8,
+          "leaderValue": 91.2,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -0.6
+        },
+        "individualCohort": {
+          "rank": 1,
+          "totalRanked": 9,
+          "peerAverage": 62.3,
+          "leaderValue": 76.2,
+          "leaderName": "Emre Pelit — 301 Ağı Ana Hub (12 Düğüm · philosophy-emrepelit.ai.studio)",
+          "leaderDomain": "philosophy-emrepelit.ai.studio",
+          "deltaVsPeerAvg": 13.9
+        },
+        "communityCohort": {
+          "rank": 12,
+          "totalRanked": 23,
+          "peerAverage": 76.4,
+          "leaderValue": 91.2,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": -0.2
+        },
+        "overallAllPeers": {
+          "rank": 12,
+          "totalRanked": 31,
+          "peerAverage": 72.6,
+          "leaderValue": 91.2,
+          "leaderName": "arXiv (Cornell University)",
+          "leaderDomain": "arxiv.org",
+          "deltaVsPeerAvg": 3.6
+        }
+      }
+    ]
+  },
   "projectRules": [
     {
       "projectId": "sciphi-clone",
